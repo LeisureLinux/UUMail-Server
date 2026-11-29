@@ -120,7 +120,7 @@ This vulnerability was discovered by [Researcher Name / Organization].
 
 For questions or concerns regarding this advisory, please contact:
 
-**Security Team:** hello@stalw.art  
+**Security Team:** contact@freelamp.com  
 **Website:** https://stalw.art
 
 To report security vulnerabilities in Stalwart, please follow our [responsible disclosure policy](https://github.com/stalwartlabs/stalwart/security/policy).

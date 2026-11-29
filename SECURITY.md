@@ -47,7 +47,7 @@ Instead, please use one of these secure channels:
 
 1. **Email** (preferred): Send details to `security@stalw.art`
 2. **GitHub Security Advisories**: Use the "Report a vulnerability" button in the Security tab
-3. **Backup contact**: If no response within 48 hours, email `hello@stalw.art`
+3. **Backup contact**: If no response within 48 hours, email `contact@freelamp.com`
 
 ### What to Include
 
@@ -164,7 +164,7 @@ We believe in recognizing security researchers who help keep Stalwart secure:
 ## Contact Information
 
 - **Security reports**: security@stalw.art
-- **General inquiries**: hello@stalw.art
+- **General inquiries**: contact@freelamp.com
 - **PGP Key**: Available upon request for sensitive communications
 
 ## Additional Resources

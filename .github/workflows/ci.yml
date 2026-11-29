@@ -76,7 +76,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            build-essential pkg-config libclang-dev cmake dpkg-deb
+            build-essential pkg-config libclang-dev cmake
 
       - name: Install Rust target and cargo-zigbuild
         run: |

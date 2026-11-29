@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use crate::{
@@ -501,8 +501,6 @@ impl Failure {
     fn of(err: &trc::Error) -> Self {
         match err.as_ref() {
             EventType::Limit(LimitEvent::Quota) => Failure::Quota,
-            #[cfg(feature = "enterprise")]
-            EventType::Limit(LimitEvent::TenantQuota) => Failure::Quota,
             EventType::MessageIngest(MessageIngestEvent::Error) => Failure::Rejection,
             _ => Failure::Fatal,
         }

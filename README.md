@@ -1,36 +1,36 @@
 <p align="center">
-    <a href="https://stalw.art">
     <img src="./img/logo-red.svg" height="150">
-    </a>
 </p>
 
+<h1 align="center">
+  悠邮（UUMail）
+</h1>
+
 <h3 align="center">
-  Secure, scalable mail & collaboration server with comprehensive protocol support 🛡️ <br/>(IMAP, JMAP, SMTP, CalDAV, CardDAV, WebDAV, Microsoft Exchange)
+  为中小企业构建的单二进制全栈邮件服务器 🛡️
 </h3>
 
 <br>
 
 <p align="center">
-  <a href="https://github.com/stalwartlabs/stalwart/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/stalwartlabs/stalwart/ci.yml?style=flat-square" alt="continuous integration"></a>
+  <a href="https://github.com/LeisureLinux/UUMail-Server/actions"><img src="https://img.shields.io/github/actions/workflow/status/LeisureLinux/UUMail-Server/ci.yml?style=flat-square" alt="continuous integration"></a>
   &nbsp;
   <a href="https://www.gnu.org/licenses/agpl-3.0"><img src="https://img.shields.io/badge/License-AGPL_v3-blue.svg?label=license&style=flat-square" alt="License: AGPL v3"></a>
   &nbsp;
-  <a href="https://stalw.art/docs/install/get-started"><img src="https://img.shields.io/badge/read_the-docs-red?style=flat-square" alt="Documentation"></a>
-  &nbsp;
-  <a href="https://github.com/stalwartlabs/stalwart/releases"><img src="https://img.shields.io/github/downloads/stalwartlabs/stalwart/total?style=flat-square" alt="downloads"></a
+  <a href="https://github.com/LeisureLinux/UUMail-Server#readme"><img src="https://img.shields.io/badge/read_the-docs-red?style=flat-square" alt="Documentation"></a>
 </p>
-<p align="center">
-  <a href="https://mastodon.social/@stalwartlabs"><img src="https://img.shields.io/mastodon/follow/109929667531941122?style=flat-square&logo=mastodon&color=%236364ff&label=Mastodon" alt="Mastodon"></a>
-  &nbsp;
-  <a href="https://twitter.com/stalwartlabs"><img src="https://img.shields.io/twitter/follow/stalwartlabs?style=flat-square&logo=x&label=Twitter" alt="Twitter"></a>
-  <a href="https://discord.gg/vhqRgdhguq"><img src="https://img.shields.io/discord/923615863037390889?label=Discord&logo=discord&style=flat-square" alt="Discord"></a>
-  &nbsp;
-  <a href="https://www.reddit.com/r/stalwartlabs/"><img src="https://img.shields.io/reddit/subreddit-subscribers/stalwartlabs?label=%2Fr%2Fstalwartlabs&logo=reddit&style=flat-square" alt="Reddit"></a>
-</p>
+
+## 关于
+
+**悠邮（UUMail）** 是为中小企业构建的单二进制全栈邮件服务器。它基于 [Stalwart](https://github.com/stalwartlabs/stalwart) 社区版 fork 而来，使用 Rust 编写，一个可执行文件即可提供完整的邮件与协作服务，无需依赖外部组件即可运行。
+
+- **支持协议**：SMTP、IMAP4rev2 / IMAP4rev1、POP3、JMAP、ManageSieve、CalDAV、CardDAV、WebDAV，以及 Microsoft Exchange 协议族（MAPI over HTTP、EWS、Exchange ActiveSync 14.1 / 16.1、Autodiscover）。
+- **内置功能**：AntiSpamming（DMARC / DKIM / SPF / ARC 邮件认证、DNSBL 黑名单、Pyzor、贝叶斯统计过滤、灰名单、钓鱼防护、发件人信誉）、全文搜索、Sieve 脚本、OpenPGP / S/MIME 加密、ACME 自动 TLS 证书、Web 管理后台（简体中文 / English）、OAuth 2.0 / OpenID Connect / LDAP / 两步验证 / Passkey 认证、Prometheus / OpenTelemetry 指标。
+- **存储**：默认 RocksDB 单文件部署，另可选择 PostgreSQL、MySQL、SQLite、FoundationDB、S3、Redis 等后端。
 
 ## Features
 
-**Stalwart** is an open-source mail & collaboration server with JMAP, IMAP4, POP3, SMTP, CalDAV, CardDAV, WebDAV and Microsoft Exchange support and a wide range of modern features. It is written in Rust and designed to be secure, fast, robust and scalable.
+The following features are inherited from the upstream Stalwart Community Edition. Enterprise-only features have been removed — see [与上游 Stalwart 的区别](#与上游-stalwart-的区别).
 
 Key features:
 
@@ -74,7 +74,6 @@ Key features:
     - [JMAP Sharing](https://datatracker.ietf.org/doc/html/rfc9670) support.
 - **Spam** and **Phishing** built-in filter:
   - Comprehensive set of filtering **rules** on par with popular solutions.
-  - AI spam classifier with support for OpenAI-compatible, Anthropic, Google Gemini and Ollama models.
   - Statistical **spam classifier** with collaborative filtering, automatic training capabilities and address book integration.
   - DNS Blocklists (**DNSBLs**) checking of IP addresses, domains, and hashes.
   - Collaborative digest-based spam filtering with **Pyzor**.
@@ -91,8 +90,7 @@ Key features:
   - Email aliases, mailing lists, subaddressing and catch-all addresses support.
   - Automated DNS management.
   - Automatic account configuration and discovery with [PACC](https://datatracker.ietf.org/doc/draft-ietf-mailmaint-pacc/), [autoconfig](https://datatracker.ietf.org/doc/draft-ietf-mailmaint-autoconfig/) and [autodiscover](https://learn.microsoft.com/en-us/exchange/architecture/client-access/autodiscover?view=exchserver-2019) for Exchange and Outlook clients.
-  - Multi-tenancy support with domain and tenant isolation.
-  - Disk quotas per user and tenant.
+  - Disk quotas per user.
 - **Encryption** with **OpenPGP** and **S/MIME**:
   - Encryption at rest of each user's mailbox with their own OpenPGP key or S/MIME certificate.
   - Encryption gateway that encrypts outgoing mail for remote recipients, with opportunistic or required policies and no software needed on the sender's side.
@@ -116,14 +114,12 @@ Key features:
   - Built with **fault tolerance** and **high availability** in mind, recovers from hardware or software failures with minimal operational impact. 
   - Peer-to-peer cluster coordination or with **Kafka**, **Redpanda**, **NATS** or **Redis**.
   - **Kubernetes**, **Apache Mesos** and **Docker Swarm** support for automated scaling and container orchestration.
-  - Read replicas, sharded blob storage and in-memory data stores for high performance and low latency.
   - Tiered caching with snapshots that can be swapped to disk, Redis or the blob store.
 - **Authentication and Authorization**:
   - **OpenID Connect** authentication.
   - OAuth 2.0 authorization with [authorization code](https://www.rfc-editor.org/rfc/rfc8628) and [device authorization](https://www.rfc-editor.org/rfc/rfc8628) flows.
   - OAuth scopes, connected applications management and [Client ID Metadata Documents](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/).
   - **LDAP**, **OIDC**, **SQL** or built-in authentication backend support.
-  - System for Cross-domain Identity Management ([SCIM](https://www.rfc-editor.org/info/rfc7643/)) v2 for automated provisioning.
   - Two-factor authentication with Time-based One-Time Passwords (`2FA-TOTP`) 
   - Passkeys ([WebAuthn](https://www.w3.org/TR/webauthn-3/)) for passwordless, phishing-resistant sign-in.
   - Application passwords (App Passwords).
@@ -133,86 +129,68 @@ Key features:
   - Logging and tracing with **OpenTelemetry**, journald, log files and console support.
   - Metrics with **OpenTelemetry** and **Prometheus** integration.
   - Webhooks for event-driven automation.
-  - Alerts with email and webhook notifications.
-  - Live tracing and metrics.
+  - Metrics with Prometheus integration.
 - **Web-based administration**:
-  - Dashboard with real-time statistics and monitoring.
+  - Simplified Chinese and English interface, switchable from the user menu.
   - Account, domain, group and mailing list management.
   - SMTP queue management for messages and outbound DMARC and TLS reports.
   - Report visualization interface for received DMARC, TLS-RPT and Failure (ARF) reports.
   - Configuration of every aspect of the mail server.
-  - Log viewer with search and filtering capabilities.
   - Self-service portal for password reset and encryption-at-rest key management.
 
 ## Screenshots
 
 <img src="./img/demo.gif">
 
-## Presentation
+## 架构说明
 
-Whether you are evaluating options, presenting Stalwart to your team or your boss, or just curious about how it works under the hood, the [slides](https://stalw.art/slides) walk you through its key features, architecture and benefits.
+关于协议支持、部署架构与许可取舍的中文说明，见 [UUMAIL-LICENSE-AND-FORK.md](./UUMAIL-LICENSE-AND-FORK.md)。
 
-## Get Started
+## 快速开始
 
-Install Stalwart on your server by following the instructions for your platform:
+```bash
+# 构建 Web 管理界面（含简体中文）
+cd webui && ./uumail-build.sh && cd ..
 
-- [Linux / MacOS / FreeBSD](https://stalw.art/docs/install/platform/linux)
-- [Windows](https://stalw.art/docs/install/platform/windows)
-- [Docker](https://stalw.art/docs/install/platform/docker)
+# 编译并运行服务端（单二进制）
+cargo run --release -p stalwart
+```
 
-All documentation is available at [stalw.art/docs](https://stalw.art/docs/install/get-started).
+服务端首次启动时会加载仓库内的 `webui/webui.zip` 作为管理后台，访问 `/admin` 即可在用户菜单中切换「简体中文 / English」。
 
-## Where do I get support?
+> 如果从上游 Stalwart 迁移已有数据，请在管理界面把 `Application.resourceUrl` 改为 `file://webui/webui.zip`（bootstrap 默认值只在首次启动时写入）。
 
-If you run into a problem, find a bug or have a question, head to the [Stalwart Support Portal](https://support.stalw.art). It is free for everyone, and our team answers.
+## 支持
 
-Organizations that need more can purchase an [Enterprise license](https://stalw.art/enterprise) for priority support from Stalwart Labs LLC, with response-time commitments and a private Priority Support area on the portal.
+这是社区维护的独立 fork，问题请通过 [GitHub Issues](https://github.com/LeisureLinux/UUMail-Server/issues) 反馈。上游 Stalwart 的商业支持与企业版请自行联系 Stalwart Labs LLC。
 
-## Why isn't everything AGPL?
+## 与上游 Stalwart 的区别
 
-About 85% of Stalwart's features are free and open source under the AGPL-3.0. The rest make up the [Enterprise edition](https://stalw.art/enterprise/), and are mostly features that matter to large organizations and hosting providers running Stalwart at scale, such as multi-tenancy, SCIM provisioning, sharded storage and live telemetry. The full breakdown is on the [comparison page](https://stalw.art/compare/).
+悠邮是 [Stalwart](https://github.com/stalwartlabs/stalwart) 的独立 fork，为了得到一份**完全开源、无商业授权依赖**的邮件服务器，我们做了以下取舍：
 
-Stalwart is built by a full-time professional team, not as a side project, and open source sponsorship covers only a small fraction of what that costs. Enterprise subscriptions pay for the work that every Stalwart user benefits from:
+| 项目 | 上游 Stalwart | 悠邮 UUMail |
+|---|---|---|
+| 许可 | AGPL-3.0 与 **SELv2 专有许可**双许可 | **纯 AGPL-3.0**，全部专有代码已移除 |
+| 企业功能 | 含 license key、多租户、SCIM、AI 垃圾邮件过滤、仪表盘、实时追踪、分片/只读副本存储等 | 全部删除；不再需要 license key，无商业授权功能 |
+| 默认编译 | `default = [..., "enterprise", ...]` | `default = ["rocks", "keep", "exchange"]` |
+| 管理后台 | 运行时从 `stalwartlabs/webui` 下载 `webui.zip` | 内置本地 bundle，默认简体中文，可在用户菜单切换中英文 |
+| 版权声明 | Stalwart Labs LLC | 保留上游归属；fork 及本地化改动遵循 AGPL-3.0 |
 
-- The engineers who maintain and extend the Community edition, with a new release every week.
-- Security fixes within 24 hours of a report, and an independent security audit every time a large part of Stalwart is rewritten.
-- Free community support at [support.stalw.art](https://support.stalw.art).
-- Stress tests and benchmarks on dozens of cloud servers at a time across many regions.
-- Work on email standards at the IETF, where we are the authors of multiple Internet-Drafts in progress.
+具体来说：
 
-The Community edition is complete and open source, and it will stay that way:
+- 删除了 66 个纯 SEL 专有源文件与 2123 个企业代码片段（license key 校验、AI 分类、SCIM、多租户、分片存储、archived items 等）。
+- 删除了 WebUI 中的 32 个企业功能源文件（实时仪表盘、Live Tracing）。
+- 所有源文件的 SPDX 标记统一为 `AGPL-3.0-only`；所有 Cargo `enterprise` feature 已移除。
+- 保留并增强了社区版功能：全协议支持、反垃圾邮件、加密、搜索、Web 管理等一应俱全。
+- 管理后台新增简体中文（676 条文案完整翻译），并内置于仓库，开箱即用。
 
-- Stalwart remains licensed under the AGPL-3.0.
-- No existing open source feature will ever be moved to the Enterprise edition.
-- Most new features go to the Community edition.
-
-If you find Stalwart useful, there are two ways to help keep it free. If your organization needs Enterprise features, [subscribe to the Enterprise edition](https://stalw.art/pricing/). Otherwise, you can [become a sponsor on OpenCollective](https://opencollective.com/stalwart): sponsors who contribute $5 per month or more automatically receive an Enterprise license, and those who contribute $30 per month or more also get access to [Premium Support](https://stalw.art/support) from Stalwart Labs. Thank you!
-
-## How can I contribute?
-
-Contributions are welcome, with a few rules that keep the project maintainable:
-
-- Because of the high volume of low-quality, AI-generated submissions, only vouched contributors can open pull requests. To be added to the list, post at [support.stalw.art](https://support.stalw.art) describing the change you would like to submit, with a link to it.
-- For now, only bug fixes and translations are accepted. New features are not, unless they are just a few lines of code.
-
-The full guidelines are in [CONTRIBUTING.md](CONTRIBUTING.md). You can also help without writing code: report bugs, answer questions on the support portal, or tell others about Stalwart.
-
-## Funding
-
-Part of the development of this project was funded through:
-
-- [NGI0 Entrust Fund](https://nlnet.nl/entrust), a fund established by [NLnet](https://nlnet.nl/) with financial support from the European Commission's [Next Generation Internet](https://ngi.eu/) programme, under the aegis of DG Communications Networks, Content and Technology under grant agreement No 101069594.
-- [NGI Zero Core](https://nlnet.nl/NGI0/), a fund established by [NLnet](https://nlnet.nl/) with financial support from the European Commission's programme, under the aegis of DG Communications Networks, Content and Technology under grant agreement No 101092990.
+详细分析见 [UUMAIL-LICENSE-AND-FORK.md](./UUMAIL-LICENSE-AND-FORK.md)。
 
 ## License
 
-This project is dual-licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0; as published by the Free Software Foundation) and the **Stalwart Enterprise License v2 (SELv2)**:
-
-- The [GNU Affero General Public License v3.0](./LICENSES/AGPL-3.0-only.txt) is a free software license that ensures your freedom to use, modify, and distribute the software, with the condition that any modified versions of the software must also be distributed under the same license. 
-- The [Stalwart Enterprise License v2 (SELv2)](./LICENSES/LicenseRef-SEL.txt) is a proprietary license designed for commercial use. It offers additional features and greater flexibility for businesses that do not wish to comply with the AGPL-3.0 license requirements. 
-
-Each file in this project contains a license notice at the top, indicating the applicable license(s). The license notice follows the [REUSE guidelines](https://reuse.software/) to ensure clarity and consistency. The full text of each license is available in the [LICENSES](./LICENSES/) directory.
+本项目全部源码采用 [GNU Affero General Public License v3.0](./LICENSES/AGPL-3.0-only.txt)（AGPL-3.0）授权。原有的 Stalwart Enterprise License v2（SELv2）专有代码已从本 fork 中彻底移除。每个源文件头部均按 [REUSE](https://reuse.software/) 规范标注许可。
 
 ## Copyright
 
-Copyright (C) 2020, Stalwart Labs LLC
+Copyright (C) 2020, Stalwart Labs LLC（上游代码）
+Copyright (C) 2026, UUMail 悠邮贡献者（fork、本地化与企业功能移除）

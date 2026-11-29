@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use super::{
@@ -1197,8 +1197,6 @@ pub(super) fn write_error(err: trc::Error) -> RopError {
     match err.as_ref() {
         EventType::Limit(LimitEvent::SizeRequest) => RopError::Code(ErrorCode::TOO_BIG),
         EventType::Limit(LimitEvent::Quota) => RopError::Code(ErrorCode::QUOTA_EXCEEDED),
-        #[cfg(feature = "enterprise")]
-        EventType::Limit(LimitEvent::TenantQuota) => RopError::Code(ErrorCode::QUOTA_EXCEEDED),
         _ => RopError::Internal(err.caused_by(trc::location!())),
     }
 }

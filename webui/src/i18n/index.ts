@@ -1,0 +1,74 @@
+/*
+ * UUMail 悠邮 — Simplified Chinese localization.
+ * SPDX-FileCopyrightText: 2026 UUMail contributors
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import en from './en.json';
+import zhCN from './zh-CN.json';
+
+const RTL_LANGUAGES = ['ar', 'he', 'fa', 'ur'];
+
+export const UI_LANGUAGES = [
+  { code: 'en', name: 'English' },
+  { code: 'zh-CN', name: '简体中文' },
+] as const;
+
+export type UiLanguage = (typeof UI_LANGUAGES)[number]['code'];
+
+const STORAGE_KEY = 'uumail-ui-language';
+
+export function normalizeUiLanguage(locale: string): UiLanguage {
+  const tag = locale.toLowerCase().replace('_', '-');
+  if (tag === 'zh-cn' || tag === 'zh-hans' || tag === 'zh-sg' || tag === 'zh' || tag.startsWith('zh-')) {
+    return 'zh-CN';
+  }
+  return 'en';
+}
+
+function initialLanguage(): UiLanguage {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) return normalizeUiLanguage(stored);
+  } catch {
+    // localStorage may be blocked; fall back to the browser locale.
+  }
+  return normalizeUiLanguage(navigator.language || 'en');
+}
+
+function applyDirection(lang: string) {
+  const isRtl = RTL_LANGUAGES.includes(lang.split('-')[0]);
+  document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+  document.documentElement.lang = lang;
+}
+
+i18n.use(initReactI18next).init({
+  resources: {
+    en: { translation: en },
+    'zh-CN': { translation: zhCN },
+  },
+  lng: initialLanguage(),
+  fallbackLng: 'en',
+  supportedLngs: UI_LANGUAGES.map((l) => l.code),
+  nonExplicitSupportedLngs: true,
+  interpolation: { escapeValue: false },
+});
+
+applyDirection(i18n.language);
+
+/** Apply a language chosen by the user. */
+export function setLocale(locale: string) {
+  const lang = normalizeUiLanguage(locale);
+  i18n.changeLanguage(lang);
+  applyDirection(lang);
+  try {
+    localStorage.setItem(STORAGE_KEY, lang);
+  } catch {
+    // Ignore storage failures.
+  }
+}
+
+export default i18n;

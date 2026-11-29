@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use calcard::icalendar::{
@@ -903,19 +903,7 @@ async fn build_template(
         account_info.name().to_string()
     };
 
-    // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-    // SPDX-License-Identifier: LicenseRef-SEL
-    #[cfg(feature = "enterprise")]
-    let template = server
-        .core
-        .enterprise
-        .as_ref()
-        .and_then(|e| e.template_calendar_alarm.as_ref())
-        .unwrap_or(&server.core.groupware.alarms_template);
-    // SPDX-SnippetEnd
 
-    #[cfg(not(feature = "enterprise"))]
     let template = &server.core.groupware.alarms_template;
     let formatter = TextFormatter::new(account_info.locale().as_str())?;
     let locale = formatter.locale;

@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 mod fai;
@@ -111,8 +111,6 @@ impl ConfigError {
         match err.as_ref() {
             EventType::Limit(LimitEvent::SizeRequest) => Ok(ConfigError::TooLarge),
             EventType::Limit(LimitEvent::Quota) => Ok(ConfigError::Quota),
-            #[cfg(feature = "enterprise")]
-            EventType::Limit(LimitEvent::TenantQuota) => Ok(ConfigError::Quota),
             _ => Err(err),
         }
     }

@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use crate::api::session::JmapAccount;
@@ -61,12 +61,6 @@ impl PrincipalGet for Server {
 
         // Return all principals
         let query = RegistryQuery::new(ObjectType::Account);
-        // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-        // SPDX-License-Identifier: LicenseRef-SEL
-        #[cfg(feature = "enterprise")]
-        let query = query.with_tenant(access_token.tenant_id());
-        // SPDX-SnippetEnd
         let ids = match ids {
             Some(ids) => ids,
             None if allow_directory_query => all_ids(
@@ -198,10 +192,7 @@ impl PrincipalGet for Server {
         Ok(response)
     }
 
-    #[cfg_attr(
-        not(feature = "enterprise"),
-        allow(unused_variables, clippy::let_and_return)
-    )]
+    #[allow(unused_variables)]
     async fn visible_principal(
         &self,
         access_token: &AccessToken,
@@ -211,18 +202,6 @@ impl PrincipalGet for Server {
             .try_account(principal_id)
             .await
             .caused_by(trc::location!());
-        // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-        // SPDX-License-Identifier: LicenseRef-SEL
-        #[cfg(feature = "enterprise")]
-        let account = account.map(|account| {
-            account.filter(|account| {
-                access_token
-                    .tenant_id()
-                    .is_none_or(|tenant_id| account.tenant_id() == Some(tenant_id))
-            })
-        });
-        // SPDX-SnippetEnd
         account
     }
 }

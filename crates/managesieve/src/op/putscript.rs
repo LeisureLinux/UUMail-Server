@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use crate::core::{Command, ResponseCode, Session, StatusResponse};
@@ -50,15 +50,6 @@ impl<T: SessionStream> Session<T> {
         let access_token = self.state.access_token();
         let account_id = access_token.account_id();
         let account = self.server.account(account_id).await?;
-        // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-        // SPDX-License-Identifier: LicenseRef-SEL
-        #[cfg(feature = "enterprise")]
-        self.server
-            .has_available_tenant_quota(&account, script_bytes.len() as u64)
-            .await
-            .caused_by(trc::location!())?;
-        // SPDX-SnippetEnd
 
         if self
             .server

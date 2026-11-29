@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use super::AuthResult;
@@ -980,12 +980,6 @@ impl<T: SessionStream> Session<T> {
             metadata: Default::default(),
             received_from_ip: self.data.remote_ip,
             received_via_port: self.data.local_port,
-            // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-            // SPDX-License-Identifier: LicenseRef-SEL
-            #[cfg(feature = "enterprise")]
-            tenant_ids: Default::default(),
-            // SPDX-SnippetEnd
         };
 
         // Add recipients

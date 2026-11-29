@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use crate::{
@@ -757,7 +757,6 @@ impl ItipIngest for Server {
         Ok(None)
     }
 
-    #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     async fn itip_create_event(
         &self,
         account_info: &AccountInfo,
@@ -768,19 +767,6 @@ impl ItipIngest for Server {
     ) -> Result<(), ItipIngestError> {
         let account_id = account_info.account_id();
         let account = self.account(account_id).await?;
-        // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-        // SPDX-License-Identifier: LicenseRef-SEL
-        // Validate quota
-        #[cfg(feature = "enterprise")]
-        if self
-            .has_available_tenant_quota(&account, itip_message.len() as u64)
-            .await
-            .is_err()
-        {
-            return Err(ItipIngestError::Message(ItipError::QuotaExceeded));
-        }
-        // SPDX-SnippetEnd
 
         // Obtain parent calendar
         let Some(parent_id) = self
@@ -949,22 +935,6 @@ impl ItipIngest for Server {
         }
 
         let account = self.account(account_id).await?;
-        // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-        // SPDX-License-Identifier: LicenseRef-SEL
-        // Validate quota
-        #[cfg(feature = "enterprise")]
-        let extra_bytes = (new_size as u64).saturating_sub(event_.inner.size.to_native() as u64);
-        #[cfg(feature = "enterprise")]
-        if extra_bytes > 0
-            && self
-                .has_available_tenant_quota(&account, extra_bytes)
-                .await
-                .is_err()
-        {
-            return Err(ItipIngestError::Message(ItipError::QuotaExceeded));
-        }
-        // SPDX-SnippetEnd
 
         // Build event
         let now = now() as i64;

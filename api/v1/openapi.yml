@@ -9,7 +9,7 @@ info:
     live (Server-Sent Events) telemetry streams.
   version: "1.0"
   license:
-    name: AGPL-3.0-only OR LicenseRef-SEL
+    name: AGPL-3.0-only
 servers:
   - url: https://{host}
     description: Stalwart server

@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use super::encoding_data::{ENCODINGS, FIRST_CODE, NO_GLYPH, STD_NAMES, STD_OFFSETS, STD_UNICODE};

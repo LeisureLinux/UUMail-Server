@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use crate::{Inner, network::memory::MemoryClass};
@@ -10,15 +10,7 @@ use trc::{Collector, MetricType};
 pub mod otel;
 pub mod prometheus;
 
-// SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-// SPDX-License-Identifier: LicenseRef-SEL
-#[cfg(feature = "enterprise")]
-pub mod store;
-// SPDX-SnippetEnd
 
-#[cfg(all(feature = "enterprise", any(feature = "dev_mode", stalwart_tests)))]
-pub mod test_data;
 
 impl Inner {
     pub fn refresh_live_gauges(&self) {

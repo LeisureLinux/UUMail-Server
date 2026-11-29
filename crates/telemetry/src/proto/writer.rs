@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use super::{MAX_VARINT_LEN, WIRE_I32, WIRE_I64, WIRE_LEN, WIRE_VARINT, encode_varint, varint_len};

@@ -4,7 +4,6 @@ version = "1.2.1"
 edition = "2024"
 
 [dependencies]
-scim-proto = { path = "../scim-proto" }
 common = { path = "../common" }
 jmap = { path = "../jmap" }
 services = { path = "../services" }
@@ -27,7 +26,6 @@ icu_locale = "2.4.0"
 
 [features]
 dev_mode = []
-enterprise = ["common/enterprise", "jmap/enterprise", "services/enterprise", "store/enterprise", "directory/enterprise", "trc/enterprise", "registry/enterprise", "http_proto/enterprise", "jmap_proto/enterprise", "utils/enterprise"]
 
 [lints]
 workspace = true

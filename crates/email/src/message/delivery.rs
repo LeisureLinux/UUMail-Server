@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use super::ingest::{EmailIngest, IngestEmail, IngestSource};
@@ -286,16 +286,6 @@ impl MailDelivery for Server {
                                 reason: "Mailbox over quota.".into(),
                             }
                         }
-                        // SPDX-SnippetBegin
-                        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-                        // SPDX-License-Identifier: LicenseRef-SEL
-                        #[cfg(feature = "enterprise")]
-                        trc::EventType::Limit(trc::LimitEvent::TenantQuota) => {
-                            LocalDeliveryStatus::TemporaryFailure {
-                                reason: "Organization over quota.".into(),
-                            }
-                        }
-                        // SPDX-SnippetEnd
                         trc::EventType::Security(trc::SecurityEvent::Unauthorized) => {
                             LocalDeliveryStatus::PermanentFailure {
                                 code: [5, 5, 0],

@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use super::{
@@ -855,8 +855,6 @@ fn copy_trouble(details: String) {
 pub(super) fn ingest_error(err: trc::Error) -> trc::Result<ItemError> {
     match err.as_ref() {
         trc::EventType::Limit(trc::LimitEvent::Quota) => Ok(ItemError::Quota),
-        #[cfg(feature = "enterprise")]
-        trc::EventType::Limit(trc::LimitEvent::TenantQuota) => Ok(ItemError::Quota),
         trc::EventType::Limit(trc::LimitEvent::SizeRequest) => Ok(ItemError::TooLarge),
         trc::EventType::MessageIngest(trc::MessageIngestEvent::Error) => Ok(ItemError::Unparsable),
         _ => Err(err),

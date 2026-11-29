@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use crate::{BlobStore, CacheSwapStore, InMemoryStore, registry::bootstrap::Bootstrap};
@@ -127,14 +127,6 @@ impl TryFrom<InMemoryStore> for CacheSwapStore {
         match store {
             #[cfg(feature = "redis")]
             InMemoryStore::Redis(store) => Ok(CacheSwapStore::Redis(store)),
-            // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-            // SPDX-License-Identifier: LicenseRef-SEL
-            #[cfg(all(feature = "enterprise", feature = "redis"))]
-            InMemoryStore::Sharded(store) if store.stores.iter().all(InMemoryStore::is_redis) => {
-                Ok(CacheSwapStore::Sharded(store))
-            }
-            // SPDX-SnippetEnd
             _ => Err(NO_CHUNKED_KEYS.to_string()),
         }
     }

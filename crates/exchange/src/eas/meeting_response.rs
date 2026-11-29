@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use super::{
@@ -530,8 +530,6 @@ fn store_status(err: trc::Error) -> trc::Result<MeetingResponseStatus> {
         EventType::Limit(LimitEvent::Quota) | EventType::Store(StoreEvent::AssertValueFailed) => {
             Ok(MeetingResponseStatus::MAILBOX_ERROR)
         }
-        #[cfg(feature = "enterprise")]
-        EventType::Limit(LimitEvent::TenantQuota) => Ok(MeetingResponseStatus::MAILBOX_ERROR),
         _ => Err(err),
     }
 }

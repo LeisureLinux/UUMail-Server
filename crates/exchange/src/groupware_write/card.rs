@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use calcard::vcard::{VCard, VCardEntry, VCardProperty, VCardValue};
@@ -41,8 +41,6 @@ pub fn card_failure(err: CardWriteError) -> trc::Result<WriteFailure> {
 pub fn store_failure(err: trc::Error) -> trc::Result<WriteFailure> {
     match err.as_ref() {
         EventType::Limit(LimitEvent::Quota) => Ok(WriteFailure::Quota),
-        #[cfg(feature = "enterprise")]
-        EventType::Limit(LimitEvent::TenantQuota) => Ok(WriteFailure::Quota),
         EventType::Store(StoreEvent::AssertValueFailed) => Ok(WriteFailure::Conflict),
         _ => Err(err),
     }

@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use crate::{
@@ -13,9 +13,6 @@ use store::{
 };
 use trc::AddContext;
 
-#[cfg(feature = "enterprise")]
-const OTHER_EDITION: &str = "AGPL3-only";
-#[cfg(not(feature = "enterprise"))]
 const OTHER_EDITION: &str = "AGPL3/SEL";
 
 impl Server {

@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use common::{
@@ -297,7 +297,6 @@ pub enum ShareValidationError {
 }
 
 impl JmapAcl for Server {
-    #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     async fn acl_validate<G: AclGrantLookup + Sync + ?Sized>(
         &self,
         access_token: &AccessToken,
@@ -311,17 +310,10 @@ impl JmapAcl for Server {
             ));
         }
 
-        // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-        // SPDX-License-Identifier: LicenseRef-SEL
-        #[cfg(feature = "enterprise")]
-        let mut owner_tenant_id = None;
-        // SPDX-SnippetEnd
         for grant in grants {
             if !current.grants_of(grant.account_id).is_empty() {
                 continue;
             }
-            #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
             let grantee = match self.try_account(grant.account_id).await {
                 Ok(Some(grantee)) => grantee,
                 Ok(None) => {
@@ -334,32 +326,6 @@ impl JmapAcl for Server {
                     return Err(ShareValidationError::Unavailable);
                 }
             };
-            // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-            // SPDX-License-Identifier: LicenseRef-SEL
-            #[cfg(feature = "enterprise")]
-            {
-                let grantee_tenant_id = grantee.tenant_id();
-                let owner_tenant_id = match owner_tenant_id {
-                    Some(tenant_id) => tenant_id,
-                    None if access_token.is_account_id(owner_id) => {
-                        *owner_tenant_id.insert(access_token.tenant_id())
-                    }
-                    None => match self.account(owner_id).await {
-                        Ok(owner) => *owner_tenant_id.insert(owner.tenant_id()),
-                        Err(err) => {
-                            trc::error!(err.caused_by(trc::location!()));
-                            return Err(ShareValidationError::Unavailable);
-                        }
-                    },
-                };
-                if grantee_tenant_id != owner_tenant_id {
-                    return Err(ShareValidationError::InvalidAccountId(Id::from(
-                        grant.account_id,
-                    )));
-                }
-            }
-            // SPDX-SnippetEnd
         }
 
         Ok(())

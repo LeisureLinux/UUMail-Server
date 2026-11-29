@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use crate::{jmap::RegistryValue, schema::prelude::Property, types::EnumImpl};
@@ -60,18 +60,6 @@ impl jmap_tools::Element for RegistryValue {
                         Id::from_str(value).map(RegistryValue::Id).ok()
                     }
                 }
-                // SPDX-SnippetBegin
-                // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-                // SPDX-License-Identifier: LicenseRef-SEL
-                #[cfg(feature = "enterprise")]
-                Property::MemberTenantId | Property::DefaultTenantRoleIds | Property::ModelId => {
-                    if let Some(reference) = value.strip_prefix('#') {
-                        Some(RegistryValue::IdReference(reference.to_string()))
-                    } else {
-                        Id::from_str(value).map(RegistryValue::Id).ok()
-                    }
-                }
-                // SPDX-SnippetEnd
                 Property::BlobId => {
                     if let Some(reference) = value.strip_prefix('#') {
                         Some(RegistryValue::IdReference(reference.to_string()))

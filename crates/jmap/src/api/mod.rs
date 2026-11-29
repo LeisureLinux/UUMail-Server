@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use crate::blob::UploadResponse;
@@ -142,12 +142,6 @@ impl ToRequestError for trc::Error {
                     trc::LimitEvent::MemoryBudget => {
                         RequestError::unavailable().with_retry_after(MEMORY_RETRY_AFTER)
                     }
-                    // SPDX-SnippetBegin
-                    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-                    // SPDX-License-Identifier: LicenseRef-SEL
-                    #[cfg(feature = "enterprise")]
-                    trc::LimitEvent::TenantQuota => RequestError::tenant_over_quota(),
-                    // SPDX-SnippetEnd
                     trc::LimitEvent::BlobQuota => {
                         let mut err = RequestError::over_blob_quota(
                             total.unwrap_or(0) as usize,

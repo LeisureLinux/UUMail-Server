@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use crate::registry::mapping::{ObjectResponse, RegistrySetResponse, ValidationResult};
@@ -28,7 +28,6 @@ use utils::outbound::{OutboundError, OutboundPolicy};
 const MAX_HOSTNAME_LEN: usize = 253;
 const MAX_LABEL_LEN: usize = 63;
 
-#[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
 pub(crate) async fn validate_domain(
     set: &RegistrySetResponse<'_>,
     domain: &mut Domain,
@@ -36,19 +35,6 @@ pub(crate) async fn validate_domain(
     outbound_policy: OutboundPolicy,
     tasks: &mut Vec<Task>,
 ) -> ValidationResult {
-    // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-    // SPDX-License-Identifier: LicenseRef-SEL
-    #[cfg(feature = "enterprise")]
-    if let Some(logo) = &domain.logo
-        && old_domain.is_none_or(|old| old.logo.as_ref() != Some(logo))
-        && let Err(err) = common::enterprise::logo::LogoSource::parse(logo, outbound_policy)
-    {
-        return Ok(Err(SetError::invalid_properties()
-            .with_property(Property::Logo)
-            .with_description(err.as_str())));
-    }
-    // SPDX-SnippetEnd
 
     let response = ObjectResponse::default();
 
@@ -244,16 +230,7 @@ fn is_issuable_name(name: &str, domain: &Domain) -> bool {
                 && psl::domain(hostname.as_bytes()).is_some_and(|d| d.suffix().typ().is_some())))
 }
 
-// SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-// SPDX-License-Identifier: LicenseRef-SEL
-#[cfg(feature = "enterprise")]
-fn tenant_id(domain: &Domain) -> Option<Id> {
-    domain.member_tenant_id
-}
-// SPDX-SnippetEnd
 
-#[cfg(not(feature = "enterprise"))]
 fn tenant_id(_domain: &Domain) -> Option<Id> {
     None
 }

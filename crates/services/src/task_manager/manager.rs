@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 use crate::task_manager::lock::TaskLockManager;
@@ -501,12 +501,6 @@ fn is_enabled(task_type: TaskType, roles: &ClusterRoles) -> bool {
         TaskType::AccountMaintenance | TaskType::DestroyAccount | TaskType::ShareRevokeCleanup => {
             roles.account_maintenance
         }
-        // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-        // SPDX-License-Identifier: LicenseRef-SEL
-        #[cfg(feature = "enterprise")]
-        TaskType::TenantMaintenance => roles.account_maintenance,
-        // SPDX-SnippetEnd
         TaskType::StoreMaintenance | TaskType::BlobRecode => roles.store_maintenance,
         TaskType::SpamFilterMaintenance => roles.spam_training,
         TaskType::CalendarAlarmEmail
@@ -521,12 +515,6 @@ fn is_enabled(task_type: TaskType, roles: &ClusterRoles) -> bool {
         | TaskType::DkimManagement
         | TaskType::DnsManagement
         | TaskType::ExternalPublicKeyMaintenance => true,
-        // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
-        // SPDX-License-Identifier: LicenseRef-SEL
-        #[cfg(feature = "enterprise")]
-        TaskType::RestoreArchivedItem => true,
-        // SPDX-SnippetEnd
     }
 }
 

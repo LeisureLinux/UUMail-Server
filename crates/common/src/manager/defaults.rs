@@ -17,7 +17,7 @@ use registry::{
     },
     types::{EnumImpl, duration::Duration, error::Error, id::ObjectId, list::List, map::Map},
 };
-use std::str::FromStr;
+use std::{env, str::FromStr};
 use store::{
     rand::{RngExt, distr::Alphanumeric, rng},
     registry::{
@@ -56,15 +56,19 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
 
     #[cfg(not(stalwart_tests))]
     if bp.registry.count_object(ObjectType::Application).await? == 0 {
+        // UUMail: serve the bundled WebUI (with Simplified Chinese support) by
+        // default. Override with UUMAIL_WEBUI_URL if you want a different bundle.
+        let webui_url = env::var("UUMAIL_WEBUI_URL")
+            .ok()
+            .filter(|url| !url.is_empty())
+            .unwrap_or_else(|| "file://webui/webui.zip".to_string());
         bp.registry
             .write(RegistryWrite::insert(
                 &Application {
-                    description: "Stalwart Web Interface".to_string(),
+                    description: "UUMail Web Interface".to_string(),
                     enable: true,
                     #[cfg(not(feature = "dev_mode"))]
-                    resource_url:
-                        "https://github.com/stalwartlabs/webui/releases/download/v2/webui.zip"
-                            .into(),
+                    resource_url: webui_url.into(),
                     #[cfg(feature = "dev_mode")]
                     resource_url: "file://../webui/.ignore/webui.zip".into(),
                     url_prefix: Map::new(vec!["/admin".into(), "/account".into()]),

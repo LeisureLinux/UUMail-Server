@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+    "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+    <dict>
+        <key>Label</key>
+        <string>uumail.mail</string>
+        <key>ServiceDescription</key>
+        <string>UUMail 悠邮 — Mail &amp; Collaboration Server</string>
+        <key>ProgramArguments</key>
+        <array>
+            <string>__PATH__/bin/uumail</string>
+            <string>--config=__PATH__/etc/config.json</string>
+        </array>
+        <key>EnvironmentVariables</key>
+        <dict>
+            <key>CONFIG_PATH</key>
+            <string>__PATH__/etc/config.json</string>
+        </dict>
+        <key>RunAtLoad</key>
+        <true/>
+        <key>KeepAlive</key>
+        <true/>
+        <key>StandardErrorPath</key>
+        <string>__PATH__/logs/uumail.log</string>
+        <key>StandardOutPath</key>
+        <string>__PATH__/logs/uumail.log</string>
+    </dict>
+</plist>

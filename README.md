@@ -113,7 +113,6 @@ Key features:
   - Designed to handle growth seamlessly, from small setups to large-scale deployments of thousands of nodes.
   - Built with **fault tolerance** and **high availability** in mind, recovers from hardware or software failures with minimal operational impact. 
   - Peer-to-peer cluster coordination or with **Kafka**, **Redpanda**, **NATS** or **Redis**.
-  - **Kubernetes**, **Apache Mesos** and **Docker Swarm** support for automated scaling and container orchestration.
   - Tiered caching with snapshots that can be swapped to disk, Redis or the blob store.
 - **Authentication and Authorization**:
   - **OpenID Connect** authentication.
@@ -148,17 +147,17 @@ Key features:
 
 ## 快速开始
 
-```bash
-# 构建 Web 管理界面（含简体中文）
-cd webui && ./uumail-build.sh && cd ..
+一键安装（自动下载预编译二进制与中文 WebUI，创建 `uumail` 系统用户和 systemd 服务，开箱即用，无需本地编译）：
 
-# 编译并运行服务端（单二进制）
-cargo run --release -p stalwart
+```bash
+curl -fsSL https://raw.githubusercontent.com/LeisureLinux/UUMail-Server/main/install.sh | sudo sh
 ```
 
-服务端首次启动时会加载仓库内的 `webui/webui.zip` 作为管理后台，访问 `/admin` 即可在用户菜单中切换「简体中文 / English」。
+安装后访问 `https://<你的服务器>/admin`，首次启动进入 bootstrap 初始化流程；管理后台左上角用户菜单可切换「简体中文 / English」。
 
-> 如果从上游 Stalwart 迁移已有数据，请在管理界面把 `Application.resourceUrl` 改为 `file://webui/webui.zip`（bootstrap 默认值只在首次启动时写入）。
+脚本把二进制装到 `/usr/local/bin/uumail`，配置在 `/etc/uumail/config.json`，中文 WebUI 包在 `/etc/uumail/webui.zip`，日志在 `/var/log/uumail/`。
+
+> 从上游 Stalwart 迁移已有数据时，请在管理界面把 `Application.resourceUrl` 改为 `file:///etc/uumail/webui.zip`（bootstrap 默认值只在首次启动时写入）。
 
 ## 支持
 

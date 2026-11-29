@@ -53,11 +53,12 @@ i18n.use(initReactI18next).init({
   },
   lng: initialLanguage(),
   fallbackLng: 'en',
-  supportedLngs: UI_LANGUAGES.map((l) => l.code),
-  nonExplicitSupportedLngs: true,
   interpolation: { escapeValue: false },
 });
 
+// i18next 在 supportedLngs + fallbackLng 组合下可能把 resolvedLanguage 解析为
+// fallback（en），显式 changeLanguage 确保真正使用简体中文资源。
+i18n.changeLanguage(initialLanguage());
 applyDirection(i18n.language);
 
 /** Apply a language chosen by the user. */

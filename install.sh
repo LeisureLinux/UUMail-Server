@@ -113,13 +113,11 @@ main() {
     # Create directories
     ensure mkdir -p "$_bin_dir" "$_conf_dir" "$_log_dir" "$_data_dir"
 
-    # Download and install the binary
-    say "⏳ 正在下载 UUMail（${_arch}）..."
-    local _tmp _tar
+    # Download and install the static musl binary (works on any glibc >= 2.28)
+    say "⏳ 正在下载 UUMail 静态二进制（${_arch}）..."
+    local _tmp
     _tmp="$(mktemp -d)"
-    _tar="${_tmp}/uumail.tar.gz"
-    ensure downloader "${BASE_URL}/uumail-${_arch}.tar.gz" "$_tar" "$_arch"
-    ensure tar zxf "$_tar" -C "$_tmp"
+    ensure downloader "${BASE_URL}/uumail" "${_tmp}/uumail" "x86_64-linux-musl"
     ensure cp "${_tmp}/uumail" "${_bin_file}.new"
     ensure chmod 0755 "${_bin_file}.new"
     ensure mv -f "${_bin_file}.new" "$_bin_file"

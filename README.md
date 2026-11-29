@@ -131,6 +131,12 @@
   - 可配置邮件服务器的方方面面。
   - 自助服务门户：密码重置与静态加密密钥管理。
 
+## 界面预览
+
+Web 管理后台（简体中文，右上角用户菜单可切换 English）：
+
+<img src="./img/admin-zh.png" width="860" alt="UUMail 悠邮管理后台：中文账户管理界面" />
+
 ## 架构说明
 
 关于协议支持、部署架构与许可取舍的中文说明，见 [UUMAIL-LICENSE-AND-FORK.md](./UUMAIL-LICENSE-AND-FORK.md)。

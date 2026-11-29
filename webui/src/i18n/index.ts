@@ -34,9 +34,10 @@ function initialLanguage(): UiLanguage {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) return normalizeUiLanguage(stored);
   } catch {
-    // localStorage may be blocked; fall back to the browser locale.
+    // localStorage may be blocked.
   }
-  return normalizeUiLanguage(navigator.language || 'en');
+  // UUMail 悠邮默认使用简体中文；用户可在菜单中切换为 English。
+  return 'zh-CN';
 }
 
 function applyDirection(lang: string) {
@@ -61,6 +62,17 @@ applyDirection(i18n.language);
 
 /** Apply a language chosen by the user. */
 export function setLocale(locale: string) {
+  // 服务器账户 locale 默认 en-US；若用户未显式选择语言则保留简体中文。
+  if (locale && normalizeUiLanguage(locale) === 'en') {
+    try {
+      if (!localStorage.getItem(STORAGE_KEY)) {
+        const lang0: UiLanguage = 'zh-CN';
+        i18n.changeLanguage(lang0);
+        applyDirection(lang0);
+        return;
+      }
+    } catch {}
+  }
   const lang = normalizeUiLanguage(locale);
   i18n.changeLanguage(lang);
   applyDirection(lang);

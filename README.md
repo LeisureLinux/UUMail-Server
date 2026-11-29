@@ -38,7 +38,7 @@
   - IMAP：
     * [IMAP4rev2](https://datatracker.ietf.org/doc/html/rfc9051) 与 [IMAP4rev1](https://datatracker.ietf.org/doc/html/rfc3501) 服务端。
     * [ManageSieve](https://datatracker.ietf.org/doc/html/rfc5804) 服务端。
-    * 支持大量[扩展](https://stalw.art/docs/development/rfcs#imap4-and-extensions)。
+    * 支持大量 IMAP 协议扩展。
   - POP3：
     * [POP3](https://datatracker.ietf.org/doc/html/rfc1939) 服务端。
     * 支持 [STLS](https://datatracker.ietf.org/doc/html/rfc2595)、[SASL](https://datatracker.ietf.org/doc/html/rfc5034) 及其它[扩展](https://datatracker.ietf.org/doc/html/rfc2449)。
@@ -102,7 +102,7 @@
   - 自动封禁攻击、滥用或扫描服务器漏洞的 IP 地址。
   - 对外发请求提供 SSRF 防护。
   - 速率限制。
-  - 经过安全审计（阅读[审计报告](https://stalw.art/blog/security-audit)）。
+  - 经过独立安全审计。
   - 内存安全（得益于 Rust）。
 - **可扩展、高可用**：
   - 从小型部署到数千节点的大规模部署，都能平滑增长。
@@ -130,10 +130,6 @@
   - 收到的 DMARC、TLS-RPT 和故障报告（ARF）的可视化界面。
   - 可配置邮件服务器的方方面面。
   - 自助服务门户：密码重置与静态加密密钥管理。
-
-## 截图
-
-<img src="./img/demo.gif" alt="UUMail Server 管理后台截图">
 
 ## 架构说明
 

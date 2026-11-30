@@ -114,6 +114,71 @@ jobs:
           path: artifacts/*.tar.zstd
           if-no-files-found: error
 
+  build-musl-arm64:
+    name: Build / aarch64 musl 静态二进制
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run sccache-cache
+        uses: mozilla-actions/sccache-action@v0.0.11
+        with:
+          disable_annotations: true
+
+      - name: Install Zig (for cargo-zigbuild)
+        run: |
+          ZIG_VERSION=0.17.0
+          curl --retry 5 -fsSLo /tmp/zig.tar.xz \
+            "https://ziglang.org/download/${ZIG_VERSION}/zig-x86_64-linux-${ZIG_VERSION}.tar.xz"
+          echo "1cbe9df9f27e6b78d14ccbca43b6703a404ef79ef1c463de901d7f088d4e2026  /tmp/zig.tar.xz" | sha256sum -c -
+          sudo tar -J -x -C /usr/local -f /tmp/zig.tar.xz
+          sudo ln -s "/usr/local/zig-x86_64-linux-${ZIG_VERSION}/zig" /usr/local/bin/zig
+          zig version
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config libclang-dev cmake
+
+      - name: Install Rust target and cargo-zigbuild
+        run: |
+          rustup target add aarch64-unknown-linux-musl
+          cargo install --locked --git https://github.com/rust-cross/cargo-zigbuild --rev d9f7fd32fbac13cc26d23847835f7f23a5ed3a25 cargo-zigbuild
+
+      - name: Build static aarch64 binary
+        run: |
+          cargo zigbuild --release --target aarch64-unknown-linux-musl -p uumail \
+            --no-default-features \
+            --features "sqlite postgres mysql rocks foundationdb s3 redis keep azure nats exchange"
+          mkdir -p artifacts
+          cp target/aarch64-unknown-linux-musl/release/uumail artifacts/uumail
+          file artifacts/uumail
+          ldd artifacts/uumail 2>&1 || echo "静态二进制：ldd 无输出即正常"
+
+      - name: Package static binary (tar.zstd)
+        run: |
+          cd artifacts
+          VERSION="${UUMAIL_VERSION}"
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          tar --zstd -cf "uumail-${VERSION}-linux-aarch64.tar.zstd" uumail
+          rm -f uumail
+          ls -lh *.tar.zstd
+          tar --zstd -tvf "uumail-${VERSION}-linux-aarch64.tar.zstd"
+
+      - name: Upload binary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: uumail-static-aarch64
+          path: artifacts/*.tar.zstd
+          if-no-files-found: error
+
   package:
     name: Package / .deb
     runs-on: ubuntu-latest
@@ -170,7 +235,7 @@ jobs:
   release:
     name: Release
     if: github.event_name == 'push' || inputs.Release
-    needs: [package]
+    needs: [package, build-musl-arm64]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -179,6 +244,12 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: uumail-release-assets
+          path: release
+
+      - name: Download aarch64 binary
+        uses: actions/download-artifact@v4
+        with:
+          name: uumail-static-aarch64
           path: release
 
       - name: Publish release

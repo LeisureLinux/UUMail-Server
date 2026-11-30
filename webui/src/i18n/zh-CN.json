@@ -23,7 +23,7 @@
     "finishSetup": "完成设置",
     "loadingSetup": "正在加载设置...",
     "nextStepBody": "重启悠邮使新配置生效。重启后，使用上面的凭据登录以继续管理服务器。",
-    "nextStepBodyNoCredentials": "重启悠邮使新配置生效。由于账户来自外部目录，未创建管理员账户。重启后，使用 STALWART_RECOVERY_ADMIN 中设置的恢复管理员登录，并为目录账户分配管理员角色。",
+    "nextStepBodyNoCredentials": "重启悠邮使新配置生效。由于账户来自外部目录，未创建管理员账户。重启后，使用 UUMAIL_RECOVERY_ADMIN 中设置的恢复管理员登录，并为目录账户分配管理员角色。",
     "nextStepLabel": "下一步：",
     "noConfirm": "服务器未确认更新。",
     "stepOf": "第 {{current}} 步，共 {{total}} 步",

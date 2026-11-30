@@ -174,7 +174,7 @@ main() {
     # Completion message
     local _host _port
     _host="$(hostname -f 2>/dev/null || hostname)"
-    _port="$(sed -n 's/^STALWART_RECOVERY_MODE_PORT=\([0-9][0-9]*\).*/\1/p' "$_env_file" 2>/dev/null | tail -n 1)"
+    _port="$(sed -n 's/^UUMAIL_RECOVERY_MODE_PORT=\([0-9][0-9]*\).*/\1/p' "$_env_file" 2>/dev/null | tail -n 1)"
     say ""
     if [ -n "$_upgrade" ]; then
         say "🎉 Upgrade complete! The service was restarted with the new binary."
@@ -202,7 +202,7 @@ main() {
             ;;
     esac
     say ""
-    say "   Or set STALWART_RECOVERY_ADMIN=admin:<password> in"
+    say "   Or set UUMAIL_RECOVERY_ADMIN=admin:<password> in"
     say "   ${_env_file} and restart the service to pin a credential."
     say ""
     say "   Finish setup at: http://${_host}:${_port:-8080}/admin"
@@ -246,33 +246,33 @@ write_env_file() {
 UUMAIL_WEBUI_URL=file://${_webui_path}
 
 # Override the hostname used in HTTP responses
-#STALWART_HOSTNAME=mail.example.com
+#UUMAIL_HOSTNAME=mail.example.com
 
 # Override the public base URL published in OAuth, OIDC, and JMAP discovery
 # documents. Accepts scheme, host and optional port; serving UUMail under a
 # path prefix is not supported.
-#STALWART_PUBLIC_URL=https://mail.example.com
+#UUMAIL_PUBLIC_URL=https://mail.example.com
 
 # Enable bootstrap / recovery mode on startup. Accepted: 1, true. Default: false.
-#STALWART_RECOVERY_MODE=true
+#UUMAIL_RECOVERY_MODE=true
 
 # Log level while in recovery mode. Default: info.
-#STALWART_RECOVERY_MODE_LOG_LEVEL=debug
+#UUMAIL_RECOVERY_MODE_LOG_LEVEL=debug
 
 # HTTP port used in recovery mode. Default: 8080.
-#STALWART_RECOVERY_MODE_PORT=9090
+#UUMAIL_RECOVERY_MODE_PORT=9090
 
 # Fixed administrator credentials — format: username:password
 # Default: a temporary random password is generated and printed to the logs.
-#STALWART_RECOVERY_ADMIN=admin:changeme
+#UUMAIL_RECOVERY_ADMIN=admin:changeme
 
 # Cluster role assigned to this node. Must match a role name defined in the
 # cluster registry. Leave unset for a standalone (non-clustered) deployment.
-#STALWART_ROLE=primary
+#UUMAIL_ROLE=primary
 
 # Push-notification shard this node is responsible for, when running in a
 # cluster.
-#STALWART_PUSH_SHARD=1
+#UUMAIL_PUSH_SHARD=1
 EOF
 }
 

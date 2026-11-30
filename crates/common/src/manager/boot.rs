@@ -42,11 +42,11 @@ pub struct IpcReceivers {
 }
 
 const HELP: &str = concat!(
-    "Stalwart Server v",
+    "UUMail 悠邮 Server v",
     env!("CARGO_PKG_VERSION"),
     r#"
 
-Usage: stalwart [OPTIONS]
+Usage: uumail [OPTIONS]
 
 Options:
   -c, --config <PATH>              Start server with the specified configuration file

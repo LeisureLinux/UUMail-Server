@@ -28,13 +28,13 @@ install -m 0755 "$BIN" "$PKG/usr/bin/uumail"
 install -m 0644 "$WEBUI_ZIP" "$PKG/usr/lib/uumail/webui.zip"
 install -m 0644 "$ROOT/resources/systemd/uumail-mail.service" "$PKG/lib/systemd/system/uumail.service"
 
-# Environment file template (STALWART_* env names kept for binary compatibility).
+# Environment file template (UUMAIL_* env names kept for binary compatibility).
 cat > "$PKG/etc/uumail/uumail.env" <<EOF
 # UUMail 悠邮 服务环境变量
 # WebUI bundle（简体中文 / English）
 UUMAIL_WEBUI_URL=file:///usr/lib/uumail/webui.zip
 
-# 详见 README：STALWART_HOSTNAME、STALWART_RECOVERY_ADMIN 等变量仍然兼容。
+# 详见 README：UUMAIL_HOSTNAME、UUMAIL_RECOVERY_ADMIN 等变量仍然兼容。
 EOF
 
 cat > "$PKG/usr/share/doc/uumail/copyright" <<EOF

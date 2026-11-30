@@ -85,11 +85,11 @@ jobs:
 
       - name: Build static musl binary
         run: |
-          cargo zigbuild --release --target x86_64-unknown-linux-musl -p stalwart \
+          cargo zigbuild --release --target x86_64-unknown-linux-musl -p uumail \
             --no-default-features \
             --features "sqlite postgres mysql rocks foundationdb s3 redis keep azure nats exchange"
           mkdir -p artifacts
-          cp target/x86_64-unknown-linux-musl/release/stalwart artifacts/uumail
+          cp target/x86_64-unknown-linux-musl/release/uumail artifacts/uumail
           file artifacts/uumail
           ldd artifacts/uumail 2>&1 || echo "静态二进制：ldd 无输出即正常"
 

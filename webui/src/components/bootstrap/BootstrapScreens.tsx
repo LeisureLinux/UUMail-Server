@@ -111,7 +111,7 @@ export function SuccessScreen({
               )
             : t(
                 'bootstrap.nextStepBodyNoCredentials',
-                'restart UUMail for the new configuration to take effect. No administrator account was created because accounts come from the external directory. Once restarted, sign in with the recovery administrator set in STALWART_RECOVERY_ADMIN and assign an administrator role to a directory account.',
+                'restart UUMail for the new configuration to take effect. No administrator account was created because accounts come from the external directory. Once restarted, sign in with the recovery administrator set in UUMAIL_RECOVERY_ADMIN and assign an administrator role to a directory account.',
               )}
         </p>
       </div>

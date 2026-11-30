@@ -248,7 +248,7 @@ impl BlobSlot {
 impl SwapKey {
     pub fn blob_hash(&self) -> BlobHash {
         BlobHash::generate(format!(
-            "STALWART_SWAP_{}_{}_{}",
+            "UUMAIL_SWAP_{}_{}_{}",
             self.account_id,
             u8::from(self.collection),
             self.part.code()
@@ -257,7 +257,7 @@ impl SwapKey {
 
     pub fn slot_hash(&self, slot: BlobSlot) -> BlobHash {
         BlobHash::generate(format!(
-            "STALWART_SWAP_{}_{}_{}_{}",
+            "UUMAIL_SWAP_{}_{}_{}_{}",
             self.account_id,
             u8::from(self.collection),
             self.part.code(),

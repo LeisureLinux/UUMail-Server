@@ -39,7 +39,7 @@ use trc::{AddContext, Key};
 use types::{blob_hash::BlobHash, id::Id, semver::Semver};
 use zip::{ZipArchive, result::ZipError};
 
-const APP_BLOB_PREFIX: &str = "STALWART_APP_";
+const APP_BLOB_PREFIX: &str = "UUMAIL_APP_";
 const MAX_APP_SIZE: usize = 100 * 1024 * 1024;
 const INDEX_PAGE: &str = "index.html";
 const BASE_HREF: &str = "<base href=\"/\"";

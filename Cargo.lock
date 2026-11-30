@@ -7058,37 +7058,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "stalwart"
-version = "26.11.1"
-dependencies = [
- "common",
- "coordinator",
- "dav",
- "directory",
- "email",
- "groupware",
- "http 26.11.1",
- "http_proto",
- "imap",
- "jmap",
- "libc",
- "managesieve",
- "pop3",
- "registry",
- "rustls",
- "services",
- "smtp",
- "smtp-proto",
- "spam-filter",
- "store",
- "tikv-jemallocator",
- "tokio",
- "trc",
- "types",
- "utils",
-]
-
-[[package]]
 name = "static_assertions"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8093,6 +8062,37 @@ dependencies = [
  "js-sys",
  "sha1_smol",
  "wasm-bindgen",
+]
+
+[[package]]
+name = "uumail"
+version = "26.11.1"
+dependencies = [
+ "common",
+ "coordinator",
+ "dav",
+ "directory",
+ "email",
+ "groupware",
+ "http 26.11.1",
+ "http_proto",
+ "imap",
+ "jmap",
+ "libc",
+ "managesieve",
+ "pop3",
+ "registry",
+ "rustls",
+ "services",
+ "smtp",
+ "smtp-proto",
+ "spam-filter",
+ "store",
+ "tikv-jemallocator",
+ "tokio",
+ "trc",
+ "types",
+ "utils",
 ]
 
 [[package]]

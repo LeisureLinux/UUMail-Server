@@ -51,7 +51,7 @@ profile stalwart flags=(attach_disconnected) {
   network inet6 dgram bind port 7911,
 
   # Basic system access
-  /usr/bin/stalwart rix,
+  /usr/bin/uumail rix,
   /etc/stalwart/** r,
   /var/log/stalwart/** w,
 

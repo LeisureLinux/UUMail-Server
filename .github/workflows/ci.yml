@@ -17,6 +17,7 @@ env:
   CARGO_TERM_COLOR: always
   CARGO_NET_RETRY: 10
   CARGO_NET_GIT_FETCH_WITH_CLI: true
+  UUMAIL_VERSION: "26.11.1"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -93,11 +94,24 @@ jobs:
           file artifacts/uumail
           ldd artifacts/uumail 2>&1 || echo "静态二进制：ldd 无输出即正常"
 
+      - name: Package static binary (tar.zstd)
+        run: |
+          cd artifacts
+          VERSION="${UUMAIL_VERSION}"
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          tar --zstd -cf "uumail-${VERSION}-linux-x86_64.tar.zstd" uumail
+          rm -f uumail
+          ls -lh *.tar.zstd
+          tar --zstd -tvf "uumail-${VERSION}-linux-x86_64.tar.zstd"
+
       - name: Upload binary artifact
         uses: actions/upload-artifact@v4
         with:
           name: uumail-static-x86_64
-          path: artifacts/uumail
+          path: artifacts/*.tar.zstd
           if-no-files-found: error
 
   package:
@@ -122,15 +136,18 @@ jobs:
           name: webui-bundle
           path: dist
 
-      - name: Fix permissions
-        run: chmod +x dist/uumail
+      - name: Extract static binary
+        run: |
+          cd dist
+          tar --zstd -xf uumail-*.tar.zstd
+          chmod +x uumail
+          ls -lh uumail
 
       - name: Build .deb
         run: |
+          VERSION="${UUMAIL_VERSION}"
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             VERSION="${GITHUB_REF_NAME#v}"
-          else
-            VERSION="26.11.1"
           fi
           echo "Package version: $VERSION"
           UUMAIL_VERSION="$VERSION" packaging/build-deb.sh dist/uumail dist/webui.zip "dist/uumail_${VERSION}_amd64.deb"
@@ -146,7 +163,7 @@ jobs:
           name: uumail-release-assets
           path: |
             dist/*.deb
-            dist/uumail
+            dist/*.tar.zstd
             dist/webui.zip
           if-no-files-found: error
 
@@ -169,7 +186,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'nightly' }}
         run: |
-          gh release upload "$TAG" release/*.deb release/uumail release/webui.zip \
+          gh release upload "$TAG" release/*.deb release/*.tar.zstd release/webui.zip \
             --clobber --repo "${{ github.repository }}" || \
-          gh release create "$TAG" release/*.deb release/uumail release/webui.zip \
+          gh release create "$TAG" release/*.deb release/*.tar.zstd release/webui.zip \
             --title "UUMail 悠邮 $TAG" --generate-notes --repo "${{ github.repository }}"

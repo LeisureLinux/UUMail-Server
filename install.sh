@@ -13,6 +13,7 @@ set -e
 set -u
 
 readonly BASE_URL="https://github.com/LeisureLinux/UUMail-Server/releases/latest/download"
+readonly UUMAIL_VERSION="26.11.1"
 
 main() {
     local _arg
@@ -36,6 +37,7 @@ main() {
     need_cmd cp
     need_cmd mv
     need_cmd hostname
+    need_cmd zstd
 
     # Require root
     if [ "$(id -u)" -ne 0 ]; then
@@ -117,7 +119,9 @@ main() {
     say "⏳ 正在下载 UUMail 静态二进制（${_arch}）..."
     local _tmp
     _tmp="$(mktemp -d)"
-    ensure downloader "${BASE_URL}/uumail" "${_tmp}/uumail" "x86_64-linux-musl"
+    ensure downloader "${BASE_URL}/uumail-${UUMAIL_VERSION}-linux-x86_64.tar.zstd" \
+        "${_tmp}/uumail.tar.zstd" "x86_64-linux-musl"
+    ensure tar --zstd -xf "${_tmp}/uumail.tar.zstd" -C "$_tmp"
     ensure cp "${_tmp}/uumail" "${_bin_file}.new"
     ensure chmod 0755 "${_bin_file}.new"
     ensure mv -f "${_bin_file}.new" "$_bin_file"

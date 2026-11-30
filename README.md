@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LeisureLinux/UUMail-Server/actions"><img src="https://img.shields.io/github/actions/workflow/status/LeisureLinux/UUMail-Server/ci.yml?style=flat-square" alt="持续集成"></a>
+  <a href="https://github.com/LeisureLinux/UUMail-Server/actions"><img src="https://img.shields.io/github/actions/workflow/status/LeisureLinux/UUMail-Server/ci.yml?style=flat-square" alt="构建状态"></a>
   &nbsp;
   <a href="https://www.gnu.org/licenses/agpl-3.0"><img src="https://img.shields.io/badge/许可证-AGPL_v3-blue.svg?label=license&style=flat-square" alt="许可证：AGPL v3"></a>
   &nbsp;
@@ -19,7 +19,7 @@
 
 ## 关于
 
-**悠邮（UUMail）** 是为中小企业构建的单二进制全栈邮件服务器。它基于 [Stalwart](https://github.com/stalwartlabs/stalwart) 社区版 fork 而来，使用 Rust 编写，一个可执行文件即可提供完整的邮件与协作服务，无需依赖外部组件即可运行。
+**悠邮（UUMail）** 是为中小企业构建的单二进制全栈邮件服务器。它基于 [Stalwart](https://github.com/stalwartlabs/stalwart) 社区版 fork 而来，使用 Rust 编写，一个可执行文件即可提供完整的邮件与协作服务，默认 RocksDB 存储无需外部数据库。运行需要可用的 DNS 解析（反垃圾邮件的 RBL/SPF/DKIM 校验依赖外部 DNS 查询）。
 
 - **支持协议**：SMTP、IMAP4rev2 / IMAP4rev1、POP3、JMAP、ManageSieve、CalDAV、CardDAV、WebDAV，以及 Microsoft Exchange 协议族（MAPI over HTTP、EWS、Exchange ActiveSync 14.1 / 16.1、Autodiscover）。
 - **内置功能**：反垃圾邮件（DMARC / DKIM / SPF / ARC 邮件认证、DNSBL 黑名单、Pyzor、贝叶斯统计过滤、灰名单、钓鱼防护、发件人信誉）、全文搜索、Sieve 脚本、OpenPGP / S/MIME 加密、ACME 自动 TLS 证书、Web 管理后台（简体中文 / English）、OAuth 2.0 / OpenID Connect / LDAP / 两步验证 / Passkey 认证、Prometheus / OpenTelemetry 指标。
@@ -79,7 +79,7 @@
   - **垃圾邮件陷阱**，用诱饵邮箱捕获并分析垃圾邮件。
 - **灵活**：
   - 可插拔存储后端：**RocksDB**、**FoundationDB**、**PostgreSQL**、**MySQL**、**SQLite**、**S3 兼容**、**Azure** 和 **Redis**。
-  - 内置搜索引擎支持 17 种语言全文检索，也可使用 **Meilisearch**、**ElasticSearch**、**OpenSearch**、**PostgreSQL** 或 **MySQL** 后端。
+  - 内置搜索引擎支持多语言全文检索（含中文、日文分词），也可使用 **Meilisearch**、**ElasticSearch**、**OpenSearch**、**PostgreSQL** 或 **MySQL** 后端。
   - 对 **PDF**、**Microsoft Office**、**OpenDocument**、**EPUB** 和 **RTF** 文档进行文本提取与索引。
   - Sieve 脚本语言，支持所有[已注册扩展](https://www.iana.org/assignments/sieve-extensions/sieve-extensions.xhtml)。
   - 支持邮件别名、邮件列表、子地址和 catch-all 地址。
@@ -102,7 +102,7 @@
   - 自动封禁攻击、滥用或扫描服务器漏洞的 IP 地址。
   - 对外发请求提供 SSRF 防护。
   - 速率限制。
-  - 经过独立安全审计。
+  - 上游 Stalwart 代码经过独立安全审计；本 fork 的改动尚未单独审计。
   - 内存安全（得益于 Rust）。
 - **可扩展、高可用**：
   - 从小型部署到数千节点的大规模部署，都能平滑增长。
@@ -143,7 +143,7 @@ Web 管理后台（简体中文，右上角用户菜单可切换 English）：
 
 ## 快速开始
 
-一键安装（自动下载预编译二进制与中文 WebUI，创建 `uumail` 系统用户和 systemd 服务，开箱即用，无需本地编译）：
+一键安装（自动下载预编译二进制与中文 WebUI，创建 `uumail` 系统用户和 systemd 服务，开箱即用，无需本地编译）。前置依赖：`curl` 或 `wget`、`tar`、`zstd`（Debian/Ubuntu 可执行 `sudo apt-get install -y zstd`）：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LeisureLinux/UUMail-Server/main/install.sh | sudo sh
@@ -153,7 +153,9 @@ curl -fsSL https://raw.githubusercontent.com/LeisureLinux/UUMail-Server/main/ins
 
 脚本把二进制装到 `/usr/local/bin/uumail`，配置在 `/etc/uumail/config.json`，中文 WebUI 包在 `/etc/uumail/webui.zip`，日志在 `/var/log/uumail/`。
 
-> 从上游 Stalwart 迁移已有数据时，请在管理界面把 `Application.resourceUrl` 改为 `file:///etc/uumail/webui.zip`（bootstrap 默认值只在首次启动时写入）。
+> 从上游 Stalwart 或旧版悠邮迁移数据时请注意：
+> 1. 首次启动前在管理界面把 `Application.resourceUrl` 改为 `file:///etc/uumail/webui.zip`（bootstrap 默认值只在首次启动时写入）。
+> 2. 悠邮改用了 `UUMAIL_*` 缓存键前缀，WebUI bundle 缓存、磁盘 swap 缓存和垃圾邮件训练模型不会沿用旧数据，会在启动后自动重建；垃圾邮件贝叶斯分类器需要重新训练。
 
 ## 支持
 

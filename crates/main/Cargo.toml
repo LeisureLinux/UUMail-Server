@@ -1,9 +1,9 @@
 [package]
 name = "uumail"
-description = "Stalwart Mail and Collaboration Server"
-authors = [ "Stalwart Labs LLC <contact@freelamp.com>"]
-repository = "https://github.com/stalwartlabs/stalwart"
-homepage = "https://stalw.art"
+description = "UUMail 悠邮 — 单二进制全栈邮件服务器"
+authors = [ "UUMail contributors <contact@freelamp.com>"]
+repository = "https://github.com/LeisureLinux/UUMail-Server"
+homepage = "https://github.com/LeisureLinux/UUMail-Server"
 keywords = ["imap", "jmap", "smtp", "email", "mail", "webdav", "server"]
 categories = ["email"]
 license = "AGPL-3.0-only"

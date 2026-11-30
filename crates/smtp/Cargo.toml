@@ -1,9 +1,9 @@
 [package]
 name = "smtp"
-description = "Stalwart SMTP Server"
-authors = [ "Stalwart Labs LLC <contact@freelamp.com>"]
-repository = "https://github.com/stalwartlabs/smtp-server"
-homepage = "https://stalw.art/smtp"
+description = "UUMail SMTP Server"
+authors = [ "UUMail contributors <contact@freelamp.com>"]
+repository = "https://github.com/LeisureLinux/UUMail-Server"
+homepage = "https://github.com/LeisureLinux/UUMail-Server"
 keywords = ["smtp", "email", "mail", "server"]
 categories = ["email"]
 license = "AGPL-3.0-only"

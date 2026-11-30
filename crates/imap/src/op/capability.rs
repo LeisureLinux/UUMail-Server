@@ -82,8 +82,8 @@ impl<T: SessionStream> Session<T> {
                 .with_tag(arguments.tag)
                 .serialize(
                     concat!(
-                        "* ID (\"name\" \"Stalwart\" \"version\" \"1.0.0\" \"vendor\" \"Stalwart Labs LLC\" ",
-                        "\"support-url\" \"https://stalw.art\")\r\n"
+                        "* ID (\"name\" \"UUMail\" \"version\" \"26.11.1\" \"vendor\" \"UUMail contributors\" ",
+                        "\"support-url\" \"https://github.com/LeisureLinux/UUMail-Server\")\r\n"
                     )
                     .as_bytes()
                     .to_vec(),

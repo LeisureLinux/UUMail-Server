@@ -82,7 +82,7 @@ impl<T: SessionStream> Session<T> {
                 .with_tag(arguments.tag)
                 .serialize(
                     concat!(
-                        "* ID (\"name\" \"UUMail\" \"version\" \"26.11.1\" \"vendor\" \"UUMail contributors\" ",
+                        "* ID (\"name\" \"UUMail\" \"version\" \"26.11.2\" \"vendor\" \"UUMail contributors\" ",
                         "\"support-url\" \"https://github.com/LeisureLinux/UUMail-Server\")\r\n"
                     )
                     .as_bytes()

@@ -1,6 +1,6 @@
 {
-  "client_name": "Stalwart Web Interface",
-  "client_uri": "https://stalw.art",
+  "client_name": "UUMail 悠邮后台",
+  "client_uri": "https://github.com/LeisureLinux/UUMail-Server",
   "logo_uri": "logo.svg",
   "redirect_uris": ["oauth/callback"],
   "post_logout_redirect_uris": ["login"],

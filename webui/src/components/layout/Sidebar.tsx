@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight, Lock } from 'lucide-react';
@@ -50,7 +50,7 @@ function NavLink({ node, depth }: { node: Extract<NavNode, { kind: 'link' }>; de
 
   if (nav.isLocked(node.viewName)) {
     return (
-      <button type="button" className={className} onClick={nav.openUpsell} aria-describedby={nav.lockedHintId}>
+      <button type="button" className={className} onClick={nav.openUpsell}>
         {content}
         <Lock aria-hidden="true" className="ml-auto h-3 w-3 text-muted-foreground" />
       </button>
@@ -168,7 +168,6 @@ export function Sidebar() {
   const setSidebarOpen = useUIStore((s) => s.setSidebarOpen);
   const { layouts, isVisible, isLocked } = useLayoutNavigation();
   const [upsellOpen, setUpsellOpen] = useState(false);
-  const lockedHintId = useId();
 
   useEffect(() => {
     if (window.matchMedia('(max-width: 767px)').matches) setSidebarOpen(false);
@@ -186,7 +185,6 @@ export function Sidebar() {
     isVisible,
     isLocked,
     openUpsell: () => setUpsellOpen(true),
-    lockedHintId,
   };
 
   return (
@@ -201,9 +199,6 @@ export function Sidebar() {
         aria-label={t('sidebar.label', 'Sidebar')}
         className="fixed bottom-3 left-3 top-16 z-30 flex w-60 flex-col tile overflow-hidden"
       >
-        <span id={lockedHintId} className="sr-only">
-          {t('enterprise.featureHint', 'Enterprise feature')}
-        </span>
         <div className="flex-1 overflow-y-auto py-2.5 [scrollbar-width:thin]">
           <nav aria-label={layout.name} className="flex flex-col gap-0.5 px-2.5">
             <SidebarNavContext value={nav}>

@@ -15,19 +15,19 @@
   },
   "bootstrap": {
     "complete": "设置完成",
-    "configuredSuccessfully": "Stalwart 已成功配置。",
+    "configuredSuccessfully": "悠邮已成功配置。",
     "credentialsCreated": "管理员账户已创建。请立即记录下来：密码不会再次显示。",
     "emptyForm": "设置表单为空。服务器未返回任何初始化字段。",
     "failedToComplete": "完成设置失败。",
     "failedToLoad": "加载初始化状态失败。",
     "finishSetup": "完成设置",
     "loadingSetup": "正在加载设置...",
-    "nextStepBody": "重启 Stalwart 使新配置生效。重启后，使用上面的凭据登录以继续管理服务器。",
-    "nextStepBodyNoCredentials": "重启 Stalwart 使新配置生效。由于账户来自外部目录，未创建管理员账户。重启后，使用 STALWART_RECOVERY_ADMIN 中设置的恢复管理员登录，并为目录账户分配管理员角色。",
+    "nextStepBody": "重启悠邮使新配置生效。重启后，使用上面的凭据登录以继续管理服务器。",
+    "nextStepBodyNoCredentials": "重启悠邮使新配置生效。由于账户来自外部目录，未创建管理员账户。重启后，使用 STALWART_RECOVERY_ADMIN 中设置的恢复管理员登录，并为目录账户分配管理员角色。",
     "nextStepLabel": "下一步：",
     "noConfirm": "服务器未确认更新。",
     "stepOf": "第 {{current}} 步，共 {{total}} 步",
-    "welcome": "欢迎使用 Stalwart",
+    "welcome": "欢迎使用悠邮",
     "welcomeSubtitle": "让我们开始配置您的服务器。"
   },
   "common": {
@@ -403,7 +403,7 @@
     "label": "语言"
   },
   "version": {
-    "label": "Stalwart WebUI v{{version}}"
+    "label": "悠邮后台 v{{version}}"
   },
   "oauth": {
     "backToLogin": "返回登录",

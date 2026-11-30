@@ -23,17 +23,17 @@ interface OtpAuthValue {
   otpCode?: string | null;
 }
 
-const STALWART_IMAGE_URL = 'https://stalw.art/img/favicon-32x32.png';
+const UUMAIL_IMAGE_URL = `${window.location.origin}${import.meta.env.BASE_URL}logo.svg`;
 
 function buildOtpAuthUrl(totp: OTPAuth.TOTP): string {
   const base = totp.toString();
   const sep = base.includes('?') ? '&' : '?';
-  return `${base}${sep}image=${encodeURIComponent(STALWART_IMAGE_URL)}`;
+  return `${base}${sep}image=${encodeURIComponent(UUMAIL_IMAGE_URL)}`;
 }
 
 function generateTotp(): { totp: OTPAuth.TOTP; url: string } {
   const totp = new OTPAuth.TOTP({
-    issuer: 'Stalwart',
+    issuer: 'UUMail',
     label: 'account',
     algorithm: 'SHA1',
     digits: 6,

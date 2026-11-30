@@ -6,6 +6,7 @@
 
 import { create } from 'zustand';
 import { layoutViewFor } from '@/lib/layout';
+import { translateSchema } from '@/i18n/translateSchema';
 import type { Schema, LayoutSubItem } from '@/types/schema';
 
 export interface SearchIndexEntry {
@@ -168,7 +169,9 @@ export const useSchemaStore = create<SchemaState>()((set) => ({
   viewToSection: {},
   searchIndex: [],
 
-  setSchema: (schema) => {
+  setSchema: (rawSchema) => {
+    // 服务端 schema 的 label/description 为英文；中文环境下递归翻译。
+    const schema = translateSchema(rawSchema);
     const { viewToSection, linkEntries } = walkLayouts(schema);
     const searchIndex = buildSearchIndex(schema, viewToSection, linkEntries);
     set({

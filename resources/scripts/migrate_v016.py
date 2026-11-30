@@ -529,7 +529,7 @@ def write_unmigrated_summary(unmigrated: list[str], path: str) -> None:
             "These v0.15 settings were not migrated by the script and must be\n"
             "reviewed manually. The list below is grouped by the first two\n"
             "segments of the setting key. Each prefix maps to one or more v0.16\n"
-            "objects; consult UPGRADING/v0_16.md and the v0.16 reference docs\n"
+            "objects; consult the v0.16 reference documentation\n"
             "to identify the equivalent on the new schema.\n"
             "\n"
             f"Total unmigrated keys: {len(unmigrated)} across "

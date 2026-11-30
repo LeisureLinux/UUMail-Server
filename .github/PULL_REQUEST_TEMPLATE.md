@@ -1,18 +1,12 @@
-> [!IMPORTANT]
-> **If you are not an approved contributor, this pull request will be closed automatically.**
->
-> Stalwart only accepts pull requests from approved contributors, and LLM-generated code is not accepted. Please read [CONTRIBUTING.md](https://github.com/stalwartlabs/stalwart/blob/main/CONTRIBUTING.md) before going further.
->
-> **Discuss your change first at [support.stalw.art](https://support.stalw.art).** You can sign in with your GitHub account. If a maintainer approves the change, you will be added to the list of approved contributors and can open the pull request.
->
-> **If this is a bug fix, also report the bug at [support.stalw.art](https://support.stalw.art).** Once a maintainer confirms it, an issue is created on your behalf.
+## 这个 PR 做了什么？
 
-## What does this change and why?
+## 为什么要改？
 
-## Link to the support.stalw.art discussion
+## 如何测试？
 
-## How was it tested?
+## 检查清单
 
-- [ ] I have read CONTRIBUTING.md.
-- [ ] I am an approved contributor and have discussed this change at [support.stalw.art](https://support.stalw.art).
-- [ ] Every line in this pull request was written or reviewed by me, and I can explain it.
+- [ ] 改动遵循本仓库的 AGPL-3.0 许可
+- [ ] 保留上游版权声明（如适用）
+- [ ] 已通过 `cargo check -p uumail`（如涉及 Rust 代码）
+- [ ] 已通过 `npm run typecheck`（如涉及 WebUI 代码）

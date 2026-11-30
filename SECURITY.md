@@ -45,7 +45,7 @@ A report written by a person who has reproduced the issue against a running, sup
 
 Instead, please use one of these secure channels:
 
-1. **Email** (preferred): Send details to `security@stalw.art`
+1. **Email** (preferred): Send details to `security@freelamp.com`
 2. **GitHub Security Advisories**: Use the "Report a vulnerability" button in the Security tab
 3. **Backup contact**: If no response within 48 hours, email `contact@freelamp.com`
 
@@ -163,7 +163,7 @@ We believe in recognizing security researchers who help keep Stalwart secure:
 
 ## Contact Information
 
-- **Security reports**: security@stalw.art
+- **Security reports**: security@freelamp.com
 - **General inquiries**: contact@freelamp.com
 - **PGP Key**: Available upon request for sensitive communications
 

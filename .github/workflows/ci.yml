@@ -130,7 +130,7 @@ jobs:
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             VERSION="${GITHUB_REF_NAME#v}"
           else
-            VERSION="0.0.0+$(git rev-parse --short HEAD)"
+            VERSION="26.11.1"
           fi
           echo "Package version: $VERSION"
           UUMAIL_VERSION="$VERSION" packaging/build-deb.sh dist/uumail dist/webui.zip "dist/uumail_${VERSION}_amd64.deb"

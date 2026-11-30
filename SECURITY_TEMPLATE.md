@@ -1,4 +1,4 @@
-# Stalwart Security Advisory
+# UUMail Security Advisory
 
 **CVE ID:** CVE-YYYY-NNNNN
 **Publication Date:** YYYY-MM-DD  
@@ -10,7 +10,7 @@
 
 ## Affected Products and Versions
 
-**Product:** Stalwart Mail and Collaboration Server
+**Product:** UUMail 悠邮 — 单二进制全栈邮件服务器
 
 **Affected Versions:**
 - Version X.X.X through Y.Y.Y
@@ -75,7 +75,7 @@
 
 ```bash
 # Example upgrade commands
-[Provide specific upgrade instructions for Stalwart]
+[Provide specific upgrade instructions for UUMail]
 ```
 
 ### Workarounds
@@ -111,7 +111,7 @@ This vulnerability was discovered by [Researcher Name / Organization].
 
 ## References
 
-- Stalwart Mail Server: https://stalw.art/
+- UUMail Server: https://github.com/LeisureLinux/UUMail-Server
 - CVE Entry: https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-YYYY-NNNNN
 - GitHub Advisory: [Link to GitHub Security Advisory if applicable]
 - Release Notes: [Link to release notes with fix]
@@ -121,9 +121,9 @@ This vulnerability was discovered by [Researcher Name / Organization].
 For questions or concerns regarding this advisory, please contact:
 
 **Security Team:** contact@freelamp.com  
-**Website:** https://stalw.art
+**Website:** https://github.com/LeisureLinux/UUMail-Server
 
-To report security vulnerabilities in Stalwart, please follow our [responsible disclosure policy](https://github.com/stalwartlabs/stalwart/security/policy).
+To report security vulnerabilities in UUMail, please follow our [responsible disclosure policy](SECURITY.md).
 
 ## Disclaimer
 

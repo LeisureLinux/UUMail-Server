@@ -1,73 +1,44 @@
 <p align="center">
-    <a href="https://stalw.art">
-    <img src="./img/logo-red.svg" height="150">
-    </a>
+  <img src="../../img/uumail-app-icon.svg" width="112" alt="UUMail 悠邮 Logo" />
 </p>
 
 <h3 align="center">
-  Web-based User Interface for Stalwart 🛡️
+  悠邮（UUMail）Web 管理后台 🛡️
 </h3>
 
 <br>
 
 <p align="center">
-  <a href="https://github.com/stalwartlabs/webui/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/stalwartlabs/webui/build.yml?style=flat-square" alt="continuous integration"></a>
-  &nbsp;
-  <a href="https://www.gnu.org/licenses/agpl-3.0"><img src="https://img.shields.io/badge/License-AGPL_v3-blue.svg?label=license&style=flat-square" alt="License: AGPL v3"></a>
-  &nbsp;
-  <a href="https://stalw.art/docs/get-started/"><img src="https://img.shields.io/badge/read_the-docs-red?style=flat-square" alt="Documentation"></a>
-</p>
-<p align="center">
-  <a href="https://mastodon.social/@stalwartlabs"><img src="https://img.shields.io/mastodon/follow/109929667531941122?style=flat-square&logo=mastodon&color=%236364ff&label=Follow%20on%20Mastodon" alt="Mastodon"></a>
-  &nbsp;
-  <a href="https://twitter.com/stalwartlabs"><img src="https://img.shields.io/twitter/follow/stalwartlabs?style=flat-square&logo=x&label=Follow%20on%20Twitter" alt="Twitter"></a>
-</p>
-<p align="center">
-  <a href="https://discord.gg/jtgtCNj66U"><img src="https://img.shields.io/discord/923615863037390889?label=Join%20Discord&logo=discord&style=flat-square" alt="Discord"></a>
-  &nbsp;
-  <a href="https://matrix.to/#/#stalwart:matrix.org"><img src="https://img.shields.io/matrix/stalwartmail%3Amatrix.org?label=Join%20Matrix&logo=matrix&style=flat-square" alt="Matrix"></a>
+  <a href="https://www.gnu.org/licenses/agpl-3.0"><img src="https://img.shields.io/badge/许可证-AGPL_v3-blue.svg?style=flat-square" alt="许可证：AGPL v3"></a>
 </p>
 
-## Features
+悠邮 WebUI 是基于 schema 驱动的单页应用，用于管理 UUMail 邮件服务器。登录后从服务端 `/api/schema` 获取 JSON schema，动态生成所有表单、列表、导航和布局——没有硬编码的对象类型、字段名或布局。
 
-**Stalwart WebUI** is schema-driven single-page application for administering [Stalwart](https://stalw.art). After authentication the panel fetches a JSON schema from the server and dynamically generates all forms, lists, navigation, and layouts from that schema. Nothing is hardcoded.
+> 本目录是从 [stalwartlabs/webui](https://github.com/stalwartlabs/webui) fork 而来，已移除企业版代码并完成简体中文本地化。
 
-Key features:
+## 功能特性
 
-- **Schema-driven UI**: All forms, lists, and navigation are generated from a JSON schema fetched from `/api/schema` after login. No object types, field names, or layouts are hardcoded.
-- **JMAP protocol**: All data operations (queries, creates, updates, deletes, blob uploads) use JMAP (RFC 8620) with method chaining and result references.
-- **Permission-aware**: Every button, link, field, and section respects the user's permissions. Elements the user cannot access are hidden.
+- **Schema 驱动 UI**：所有表单、列表和导航由登录后获取的 JSON schema 生成。
+- **JMAP 协议**：所有数据操作（查询、创建、更新、删除、blob 上传）使用 JMAP（RFC 8620）。
+- **权限感知**：每个按钮、链接、字段和分区都遵循用户权限。
+- **简体中文**：默认简体中文，用户菜单可切换 English；服务端 schema 字段也提供中文翻译。
 
-## Screenshots
+## 开发
 
-<img src="./img/demo.gif">
+前置条件：
 
-## Get Started
+- Node.js 18 或更高版本
+- 运行中的 UUMail 实例（用于 JMAP API 调用）
 
-Stalwart WebUI is included with Stalwart Mail Server, to install Stalwart Mail Server on your server by following the instructions for your platform:
-
-- [Linux / MacOS](https://stalw.art/docs/install/linux)
-- [Windows](https://stalw.art/docs/install/windows)
-- [Docker](https://stalw.art/docs/install/docker)
-
-All documentation is available at [stalw.art/docs/get-started](https://stalw.art/docs/get-started).
-
-## Getting started
-
-Prerequisites:
-
-- Node.js 18 or later
-- A running Stalwart instance (for JMAP API calls)
-
-Install dependencies:
+安装依赖：
 
 ```
 npm install
 ```
 
-### Environment variables
+### 环境变量
 
-Configuration is done through Vite environment variables. Copy or edit `.env.development` in the project root:
+在根目录复制或编辑 `.env.development`：
 
 ```
 VITE_API_BASE_URL=http://localhost:443
@@ -75,71 +46,65 @@ VITE_ACCESS_TOKEN=
 VITE_OAUTH_SCOPES=
 ```
 
-| Variable | Description |
+| 变量 | 说明 |
 |---|---|
-| `VITE_API_BASE_URL` | URL of the Stalwart server. Used for all API requests during development. In production builds (when empty or unset) requests are relative to the current origin. |
-| `VITE_ACCESS_TOKEN` | When set, skips the OAuth flow entirely and uses this token for all requests. Useful for local development and testing. |
-| `VITE_OAUTH_SCOPES` | Optional OAuth scopes. Omitted from the authorization request when empty. |
+| `VITE_API_BASE_URL` | UUMail 服务器地址；开发环境用于所有 API 请求。生产构建为空时请求当前站点相对路径。 |
+| `VITE_ACCESS_TOKEN` | 设置后跳过 OAuth 流程，直接用该 token 请求。仅用于本地开发测试。 |
+| `VITE_OAUTH_SCOPES` | 可选的 OAuth scopes。 |
 
-### OAuth client ID
+### OAuth 客户端 ID
 
-The OAuth 2.0 client ID is not a build-time setting. It is read at runtime from a meta tag in `index.html`:
+OAuth 2.0 客户端 ID 不是构建时设置，而是在运行时从 `index.html` 的 meta 标签读取：
 
 ```html
 <meta name="oauth-client-id" content="" />
 ```
 
-The server rewrites the `content` attribute when it serves the page, so a single build works for any deployment. When no
-client ID is configured the attribute is left empty and the panel falls back to `stalwart-webui`.
+服务端在返回页面时重写 `content` 属性，因此一份构建可用于任何部署。未配置时属性留空，后台回退到 `stalwart-webui`（兼容标识）。
 
-### Bypassing OAuth for development
+### 开发模式跳过 OAuth
 
-Set `VITE_ACCESS_TOKEN` to a valid bearer token to skip the login page and go straight to the admin panel. You can obtain a token from the Stalwart server's token endpoint or use an API key:
+设置 `VITE_ACCESS_TOKEN` 为有效 token 可跳过登录页直接进入后台。token 可从 UUMail 服务器的 token endpoint 或 API key 获取。
 
 ```
 VITE_ACCESS_TOKEN=your-bearer-token-here
 ```
 
-### Running the dev server
+### 启动开发服务器
 
 ```
 npm run dev
 ```
 
-This starts Vite's development server with hot module replacement, typically at `http://localhost:5173`.
+默认地址 `http://localhost:5173`。
 
-## Testing
-
-Unit and end-to-end tests are maintained in a separate repository.
-
-## Building for production
+## 构建
 
 ```
 npm run build
 ```
 
-This runs the TypeScript compiler followed by Vite's production build. Output
-goes to the `dist/` directory.
-
-To preview the production build locally:
+输出在 `dist/` 目录。本地预览：
 
 ```
 npm run preview
 ```
 
-## Support
+或使用仓库提供的打包脚本生成 `webui.zip`：
 
-If you are having problems running Stalwart Mail Server, you found a bug or just have a question,
-do not hesitate to reach us on [Github Discussions](https://github.com/stalwartlabs/mail-server/discussions),
-[Reddit](https://www.reddit.com/r/stalwartlabs), [Discord](https://discord.gg/aVQr3jF8jd) or [Matrix](https://matrix.to/#/#stalwart:matrix.org).
-Additionally you may purchase a subscription to obtain priority support from Stalwart Labs LLC
+```
+./uumail-build.sh
+```
 
-## License
+## 支持
 
-This project (UUMail WebUI, a fork of Stalwart WebUI) is licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0). All proprietary Stalwart Enterprise License (SEL) code has been removed.
+问题请通过 [GitHub Issues](https://github.com/LeisureLinux/UUMail-Server/issues) 反馈。
 
-Each file in this project contains a license notice at the top, following the [REUSE guidelines](https://reuse.software/). The full license text is available in [LICENSES](./LICENSES/).
-  
-## Copyright
+## 许可证
 
-Copyright (C) 2024, Stalwart Labs LLC
+本项目（UUMail WebUI，fork 自 Stalwart WebUI）采用 [GNU Affero General Public License v3.0](./LICENSES/AGPL-3.0-only.txt)（AGPL-3.0）授权。所有专有的 Stalwart Enterprise License（SEL）代码已移除。每个源文件头部均按 [REUSE](https://reuse.software/) 规范标注许可。
+
+## 版权
+
+Copyright (C) 2024, Stalwart Labs LLC（上游代码）
+Copyright (C) 2026, UUMail 悠邮贡献者（fork、本地化与企业功能移除）

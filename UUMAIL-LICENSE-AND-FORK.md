@@ -19,7 +19,7 @@
 
 ## 2. 版权分析（移除前）
 
-- 服务端 `LICENSES/`：`AGPL-3.0-only.txt`、`LicenseRef-SEL.txt`、`Apache-2.0.txt`、`MIT.txt`、`Unlicense.txt`。
+- 服务端原始 `LICENSES/`：`AGPL-3.0-only.txt`、`LicenseRef-SEL.txt`、`Apache-2.0.txt`、`MIT.txt`、`Unlicense.txt`（其中 `LicenseRef-SEL.txt` 已随企业代码一并删除）。
 - 原代码库：
   - ~2300 个文件为 `AGPL-3.0-only OR LicenseRef-SEL`（双许可，可选 AGPL）。
   - **66 个纯 SEL-only 文件**：`crates/common/src/enterprise/**`（license key、AI、logo、alerts）、`telemetry/{tracers,metrics}/store.rs`、AI 垃圾邮件过滤、`scim`/`scim-proto` 全模块、sharded/read-replica 存储、tenant 队列、archived item 等。
@@ -59,14 +59,14 @@
 - `webui/src/i18n/zh-CN.json`：676 条叶子键，与 `en.json` 一一对应，占位符校验通过。
 - `webui/src/i18n/index.ts`：中英双语、localStorage 持久化、中文默认。
 - `webui/src/components/layout/TopBar.tsx`：用户菜单「语言 / Language」子菜单。
-- `crates/common/src/manager/defaults.rs`：默认使用本地 `file://webui/webui.zip`（`UUMAIL_WEBUI_URL` 可覆盖）。
+- `crates/common/src/manager/defaults.rs`：默认使用本地 WebUI bundle（`UUMAIL_WEBUI_URL` 可覆盖；.deb 安装为 `file:///usr/lib/uumail/webui.zip`）。
 
 ## 4. 验证结果
 
-- `cargo check -p stalwart` ✅（无 error，无 unexpected-cfg 警告；剩余 100 条均为 `unused variable` 类警告，因删除企业参数后不再使用，不影响功能）。
+- `cargo check -p uumail` ✅（无 error，无 unexpected-cfg 警告；剩余 100 条均为 `unused variable` 类警告，因删除企业参数后不再使用，不影响功能）。
 - `cd webui && npm run typecheck` ✅
 - `cd webui && npm run build` ✅
-- `webui/.ignore/webui.zip` 已重建（861 KB，含中文、无企业功能）。
+- `webui/.ignore/webui.zip` 已重建，含简体中文与企业功能移除。
 
 ## 5. 使用说明
 
@@ -75,10 +75,10 @@
 cd webui && ./uumail-build.sh
 
 # 启动服务端（首次启动自动使用本地中文 bundle）
-cargo run --release -p stalwart
+cargo run --release -p uumail
 ```
 
-已有实例：需在管理界面把 `Application.resourceUrl` 改为 `file://webui/webui.zip`（bootstrap 默认值只在首次启动时写入）。
+已有实例：需在管理界面把 `Application.resourceUrl` 改为 `file:///usr/lib/uumail/webui.zip`（bootstrap 默认值只在首次启动时写入）。
 
 ## 6. 注意事项
 

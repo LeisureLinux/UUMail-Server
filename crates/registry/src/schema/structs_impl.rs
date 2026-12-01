@@ -3004,8 +3004,15 @@ impl Pickle for Authentication {
             Default::default()
         };
         if block.has(3) {
-            let block = stream.open_block()?;
-            stream.close_block(block);
+            // UUMail 兼容：企业版把 field3 写成 Map<Id>，社区版写成空 block。
+            let snap = stream.snapshot();
+            if let Some(_tenant_roles) = <Map<Id> as Pickle>::unpickle(stream) {
+                // 企业版数据，已消费
+            } else {
+                stream.restore(snap);
+                let block = stream.open_block()?;
+                stream.close_block(block);
+            }
         }
         let field4: Map<Id> = if block.has(4) {
             Pickle::unpickle(stream)?
@@ -5235,8 +5242,13 @@ impl Pickle for Cache {
             1048576
         };
         if block.has(26) {
-            let block = stream.open_block()?;
-            stream.close_block(block);
+            // UUMail: 兼容企业版真实值与社区版空 block
+            let snap = stream.snapshot();
+            if <u64 as Pickle>::unpickle(stream).is_none() {
+                stream.restore(snap);
+                let block = stream.open_block()?;
+                stream.close_block(block);
+            }
         }
         let field27: u64 = if block.has(27) {
             Pickle::unpickle(stream)?
@@ -8459,8 +8471,13 @@ impl Pickle for DataRetention {
             Some(Duration::from_millis(2592000000))
         };
         if block.has(13) {
-            let block = stream.open_block()?;
-            stream.close_block(block);
+            // UUMail: 兼容企业版真实值与社区版空 block
+            let snap = stream.snapshot();
+            if <Option<Duration> as Pickle>::unpickle(stream).is_none() {
+                stream.restore(snap);
+                let block = stream.open_block()?;
+                stream.close_block(block);
+            }
         }
         stream.close_block(block);
         Some(Self {
@@ -33317,8 +33334,13 @@ impl Pickle for LdapDirectory {
             "ldap://localhost:389".to_string()
         };
         if block.has(2) {
-            let block = stream.open_block()?;
-            stream.close_block(block);
+            // UUMail: 兼容企业版真实值与社区版空 block
+            let snap = stream.snapshot();
+            if <Map<String> as Pickle>::unpickle(stream).is_none() {
+                stream.restore(snap);
+                let block = stream.open_block()?;
+                stream.close_block(block);
+            }
         }
         let field3: Duration = if block.has(3) {
             Pickle::unpickle(stream)?
@@ -43101,8 +43123,13 @@ impl Pickle for MySqlStore {
             Some(5u64)
         };
         if block.has(6) {
-            let block = stream.open_block()?;
-            stream.close_block(block);
+            // UUMail: 兼容企业版真实值与社区版空 block
+            let snap = stream.snapshot();
+            if <Map<Id> as Pickle>::unpickle(stream).is_none() {
+                stream.restore(snap);
+                let block = stream.open_block()?;
+                stream.close_block(block);
+            }
         }
         let field7: String = if block.has(7) {
             Pickle::unpickle(stream)?
@@ -45870,8 +45897,13 @@ impl Pickle for PostgreSqlStore {
             PostgreSqlRecyclingMethod::Fast
         };
         if block.has(5) {
-            let block = stream.open_block()?;
-            stream.close_block(block);
+            // UUMail: 兼容企业版真实值与社区版空 block
+            let snap = stream.snapshot();
+            if <Map<Id> as Pickle>::unpickle(stream).is_none() {
+                stream.restore(snap);
+                let block = stream.open_block()?;
+                stream.close_block(block);
+            }
         }
         let field6: String = if block.has(6) {
             Pickle::unpickle(stream)?
@@ -48957,6 +48989,11 @@ impl Pickle for Role {
         } else {
             Default::default()
         };
+        if block.has(1) && block.flag(0) {
+            // UUMail: 兼容企业版 Role.memberTenantId (Option<Id>)。
+            // 旧版 flags bit0 表示 tenant id 存在。
+            let _member_tenant_id: Id = Pickle::unpickle(stream)?;
+        }
         let field2: Map<Id> = if block.has(2) {
             Pickle::unpickle(stream)?
         } else {
@@ -66632,3 +66669,5 @@ impl RegistryJsonPropertyPatch for ZenohCoordinator {
         }
     }
 }
+
+

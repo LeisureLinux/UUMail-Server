@@ -21,6 +21,7 @@ pub trait Pickle: Sized {
     fn unpickle(stream: &mut PickledStream<'_>) -> Option<Self>;
 }
 
+#[derive(Clone)]
 pub struct PickledStream<'x> {
     data: Cow<'x, [u8]>,
     pos: usize,
@@ -128,6 +129,21 @@ impl<'x> PickledStream<'x> {
         let bytes = *self.remaining().first_chunk::<N>()?;
         self.pos += N;
         Some(bytes)
+    }
+
+    #[inline(always)]
+    pub fn snapshot(&self) -> Self {
+        self.clone()
+    }
+
+    #[inline(always)]
+    pub fn restore(&mut self, snap: Self) {
+        *self = snap;
+    }
+
+    #[inline(always)]
+    pub fn peek(&self) -> Option<u8> {
+        self.remaining().first().copied()
     }
 
     #[inline(always)]

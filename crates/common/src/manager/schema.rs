@@ -13,8 +13,6 @@ use store::{
 };
 use trc::AddContext;
 
-const OTHER_EDITION: &str = "AGPL3/SEL";
-
 impl Server {
     pub async fn verify_schema_version(&self) -> trc::Result<()> {
         let version = self
@@ -31,9 +29,14 @@ impl Server {
             Some(version) => {
                 let base = version & !DATABASE_SCHEMA_OSS_FLAG;
                 if base == DATABASE_SCHEMA_VERSION_BASE {
-                    Err(schema_error(format!(
-                        "The data store was created by the Stalwart {OTHER_EDITION} edition and cannot be opened by this edition."
-                    )))
+                    // UUMail: 接受上游 Stalwart AGPL3/SEL 版创建的数据目录。
+                    // 两者 schema 结构相同（同一 fork 基础），只是 OSS flag 不同；
+                    // 升级时直接改写版本标记为本版期望值。
+                    trc::event!(
+                        Server(trc::ServerEvent::Startup),
+                        Details = "Migrating data store schema flag from upstream Stalwart to UUMail",
+                    );
+                    self.write_schema_version().await
                 } else if base < DATABASE_SCHEMA_VERSION_BASE {
                     Err(schema_error(format!(
                         "The data store was created by a Stalwart version prior to 1.0 (schema version {base}) and cannot be opened by this version."

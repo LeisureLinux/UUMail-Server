@@ -9,9 +9,14 @@ import i18n from '@/i18n';
 import { SCHEMA_ZH } from '@/i18n/schema-zh';
 import type { Schema } from '@/types/schema';
 
-// 只翻译这些字段的“显示文本”值：label/title/description 等。
-// 注意：绝不能翻译 enum 值、filter 值（如 filtersStatic.@type = "User"）、
-// ID、字段名、表达式等——那些是数据，翻译后会破坏查询和表单逻辑。
+/**
+ * 只翻译“显示文本”字段的值。
+ *
+ * 关键：绝不能翻译标识符，否则会破坏协议往返：
+ *  - `name`（variant 名，如 Password/AppPassword，会被当成 `@type` 提交）
+ *  - `viewName` / `objectName` / `schemaName` / 属性键
+ *  - enum 值、filtersStatic、表达式（if/then/else）
+ */
 const TEXT_KEYS = new Set([
   'label',
   'keyLabel',
@@ -20,7 +25,6 @@ const TEXT_KEYS = new Set([
   'description',
   'explanation',
   'placeholder',
-  'name',
   'singularName',
   'pluralName',
   'defaultDisplayName',
@@ -28,39 +32,36 @@ const TEXT_KEYS = new Set([
   'defaultSubject',
 ]);
 
+/**
+ * 导航（layouts）里的 `name` 是显示文本，可以翻译；
+ * 其它位置的 `name` 多为标识符，保持原样。
+ */
+const LAYOUT_TEXT_KEYS = new Set([...TEXT_KEYS, 'name']);
+
 // 这些容器里全是不可翻译的数据（枚举值、过滤器值、表达式等）。
 const DATA_CONTAINERS = new Set([
   'enums',
   'filtersStatic',
-  'enum',
-  'value',
-  'values',
-  'default',
+  'filter',
+  'sort',
   'if',
   'then',
   'else',
-  'filter',
-  'sort',
-  'queryEmailAliases',
-  'queryLogin',
-  'queryMemberOf',
-  'queryRecipient',
 ]);
 
-function translateNode(value: unknown, key: string | null): unknown {
-  // 只对“显示文本字段”的字符串值做翻译；其余字符串原样保留。
+type KeySet = ReadonlySet<string>;
+
+function translateNode(value: unknown, key: string | null, keys: KeySet): unknown {
   if (typeof value === 'string') {
-    if (key && TEXT_KEYS.has(key)) return SCHEMA_ZH[value] ?? value;
-    return value;
+    return key && keys.has(key) ? (SCHEMA_ZH[value] ?? value) : value;
   }
   if (Array.isArray(value)) {
-    // 数组元素继承父 key（如 columns[].label 的父是 columns，但元素内部会按自己的 key 处理）
-    return value.map((item) => translateNode(item, null));
+    return value.map((item) => translateNode(item, null, keys));
   }
   if (value && typeof value === 'object') {
     const out: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(value)) {
-      out[k] = DATA_CONTAINERS.has(k) ? v : translateNode(v, k);
+      out[k] = DATA_CONTAINERS.has(k) ? v : translateNode(v, k, keys);
     }
     return out;
   }
@@ -69,9 +70,13 @@ function translateNode(value: unknown, key: string | null): unknown {
 
 /**
  * 服务端 schema 的 label/description 等是英文硬编码，这里按映射表翻译成中文。
- * 未命中的字符串保持原样（英文）。enum/filter 值等数据不会被翻译。
+ * 未命中的字符串保持原样（英文）。标识符与数据值一律不翻译。
  */
 export function translateSchema(schema: Schema): Schema {
   if (i18n.resolvedLanguage !== 'zh-CN') return schema;
-  return translateNode(schema, null) as Schema;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(schema)) {
+    out[k] = translateNode(v, null, k === 'layouts' ? LAYOUT_TEXT_KEYS : TEXT_KEYS);
+  }
+  return out as unknown as Schema;
 }

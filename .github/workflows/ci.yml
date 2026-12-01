@@ -102,10 +102,10 @@ jobs:
             VERSION="${GITHUB_REF_NAME#v}"
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          tar --zstd -cf "uumail-${VERSION}-linux-x86_64.tar.zstd" uumail
+          tar --zstd -cf "uumail-${VERSION}-x86_64-unknown-linux-musl.tar.zstd" uumail
           rm -f uumail
           ls -lh *.tar.zstd
-          tar --zstd -tvf "uumail-${VERSION}-linux-x86_64.tar.zstd"
+          tar --zstd -tvf "uumail-${VERSION}-x86_64-unknown-linux-musl.tar.zstd"
 
       - name: Upload binary artifact
         uses: actions/upload-artifact@v4
@@ -167,10 +167,10 @@ jobs:
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             VERSION="${GITHUB_REF_NAME#v}"
           fi
-          tar --zstd -cf "uumail-${VERSION}-linux-aarch64.tar.zstd" uumail
+          tar --zstd -cf "uumail-${VERSION}-aarch64-unknown-linux-musl.tar.zstd" uumail
           rm -f uumail
           ls -lh *.tar.zstd
-          tar --zstd -tvf "uumail-${VERSION}-linux-aarch64.tar.zstd"
+          tar --zstd -tvf "uumail-${VERSION}-aarch64-unknown-linux-musl.tar.zstd"
 
       - name: Upload binary artifact
         uses: actions/upload-artifact@v4

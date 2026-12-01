@@ -119,7 +119,7 @@ main() {
     say "⏳ 正在下载 UUMail 静态二进制（${_arch}）..."
     local _tmp
     _tmp="$(mktemp -d)"
-    ensure downloader "${BASE_URL}/uumail-${UUMAIL_VERSION}-linux-x86_64.tar.zstd" \
+    ensure downloader "${BASE_URL}/uumail-${UUMAIL_VERSION}-x86_64-unknown-linux-musl.tar.zstd" \
         "${_tmp}/uumail.tar.zstd" "x86_64-linux-musl"
     ensure tar --zstd -xf "${_tmp}/uumail.tar.zstd" -C "$_tmp"
     ensure cp "${_tmp}/uumail" "${_bin_file}.new"

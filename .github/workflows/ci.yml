@@ -118,6 +118,7 @@ jobs:
     name: Build / aarch64 musl 静态二进制
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 360
+    needs: [build-musl]
     permissions:
       contents: read
     steps:

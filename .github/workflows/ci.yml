@@ -116,7 +116,7 @@ jobs:
 
   build-musl-arm64:
     name: Build / aarch64 musl 静态二进制
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 360
     permissions:
       contents: read
@@ -133,10 +133,10 @@ jobs:
         run: |
           ZIG_VERSION=0.17.0
           curl --retry 5 -fsSLo /tmp/zig.tar.xz \
-            "https://ziglang.org/download/${ZIG_VERSION}/zig-x86_64-linux-${ZIG_VERSION}.tar.xz"
-          echo "1cbe9df9f27e6b78d14ccbca43b6703a404ef79ef1c463de901d7f088d4e2026  /tmp/zig.tar.xz" | sha256sum -c -
+            "https://ziglang.org/download/${ZIG_VERSION}/zig-aarch64-linux-${ZIG_VERSION}.tar.xz"
+          echo "9e8d11661d4ae3bd57702a3832781e23ad151dde5798e16a5ccd503f65234ff8  /tmp/zig.tar.xz" | sha256sum -c -
           sudo tar -J -x -C /usr/local -f /tmp/zig.tar.xz
-          sudo ln -s "/usr/local/zig-x86_64-linux-${ZIG_VERSION}/zig" /usr/local/bin/zig
+          sudo ln -s "/usr/local/zig-aarch64-linux-${ZIG_VERSION}/zig" /usr/local/bin/zig
           zig version
 
       - name: Install build dependencies

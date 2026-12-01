@@ -135,7 +135,7 @@
 
 Web 管理后台（简体中文，右上角用户菜单可切换 English）：
 
-<img src="./img/admin-zh.png" width="860" alt="UUMail 悠邮管理后台：中文账户管理界面" />
+<img src="./img/admin-zh.png" width="860" alt="UUMail 悠邮管理后台：中文监听器（SMTP/IMAP/HTTP 等服务端口）管理界面" />
 
 ## 架构说明
 

@@ -117,7 +117,7 @@ jobs:
   build-musl-arm64:
     name: Build / aarch64 musl 静态二进制
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     permissions:
       contents: read
     steps:

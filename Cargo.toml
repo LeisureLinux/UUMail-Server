@@ -114,6 +114,16 @@ overflow-checks = false
 rpath = false
 strip = true
 
+# 发布用 profile：与 release 同样优化，但用 thin LTO、多 codegen unit。
+# 理由：fat LTO + codegen-units = 1 的最终链接是单线程的，在 4 vCPU 的 arm64
+# runner 上要 30+ 分钟，直接撞上 runner 的约 40 分钟上限；thin LTO 能把这一段
+# 压缩到几分钟，运行时差距在实际负载下可以忽略。x86_64 也用同一个 profile，
+# 保证两个架构的产物完全同源。
+[profile.ci]
+inherits = "release"
+lto = "thin"
+codegen-units = 16
+
 [profile.test]
 opt-level = 0
 debug = 1

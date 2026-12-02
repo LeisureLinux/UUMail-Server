@@ -44,7 +44,7 @@ const ARRAY_ESCAPE: char = '\\';
 pub(super) const UTF8_BOM: &[u8] = b"\xEF\xBB\xBF";
 const ROOT: &str = "UserConfiguration";
 const NAMESPACE: &str = "dictionary.xsd";
-const INFO_VERSION: &str = "Stalwart.1";
+const INFO_VERSION: &str = "UUMail.1";
 const ENTRY: &str = "e";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

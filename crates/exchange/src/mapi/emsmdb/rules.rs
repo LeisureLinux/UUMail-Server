@@ -58,7 +58,7 @@ pub const RULE_COLUMNS: [PropTag; 10] = [
 
 const RULE_ORGANIZER: &str = "RuleOrganizer";
 const MAILBOX_RULES_PROVIDER: &str = "ExchangeMailboxRules14";
-const UNMAPPED_PROVIDER: &str = "Stalwart Rules";
+const UNMAPPED_PROVIDER: &str = "UUMail Rules";
 const MODIFY_RULES_REPLACE: u8 = 0x01;
 const ROW_ADD: u8 = 0x01;
 const ROW_MODIFY: u8 = 0x02;

@@ -1,6 +1,6 @@
 [package]
 name = "types"
-version = "26.11.2"
+version = "26.12.1"
 edition = "2024"
 
 [dependencies]

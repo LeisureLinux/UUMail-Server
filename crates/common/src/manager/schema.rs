@@ -39,17 +39,17 @@ impl Server {
                     self.write_schema_version().await
                 } else if base < DATABASE_SCHEMA_VERSION_BASE {
                     Err(schema_error(format!(
-                        "The data store was created by a Stalwart version prior to 1.0 (schema version {base}) and cannot be opened by this version."
+                        "The data store was created by a UUMail version prior to 1.0 (schema version {base}) and cannot be opened by this version."
                     )))
                 } else {
                     Err(schema_error(format!(
-                        "The data store was created by a newer Stalwart version (schema version {base}, expected {DATABASE_SCHEMA_VERSION_BASE})."
+                        "The data store was created by a newer UUMail version (schema version {base}, expected {DATABASE_SCHEMA_VERSION_BASE})."
                     )))
                 }
             }
             None if self.is_new_install().await? => self.write_schema_version().await,
             None => Err(schema_error(
-                "The data store was created by a Stalwart version prior to 1.0 and cannot be opened by this version."
+                "The data store was created by a UUMail version prior to 1.0 and cannot be opened by this version."
                     .to_string(),
             )),
         }

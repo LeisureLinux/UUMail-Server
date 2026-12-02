@@ -59,7 +59,7 @@
 - `webui/src/i18n/zh-CN.json`：676 条叶子键，与 `en.json` 一一对应，占位符校验通过。
 - `webui/src/i18n/index.ts`：中英双语、localStorage 持久化、中文默认。
 - `webui/src/components/layout/TopBar.tsx`：用户菜单「语言 / Language」子菜单。
-- `crates/common/src/manager/defaults.rs`：默认使用本地 WebUI bundle（`UUMAIL_WEBUI_URL` 可覆盖；.deb 安装为 `file:///usr/lib/uumail/webui.zip`）。
+- `crates/common/src/manager/defaults.rs`：默认使用本地 WebUI bundle（`UUMAIL_WEBUI_URL` 可覆盖；`install.sh` 安装为 `file:///etc/uumail/webui.zip`）。
 
 ## 4. 验证结果
 

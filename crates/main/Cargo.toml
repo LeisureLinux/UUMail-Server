@@ -7,7 +7,7 @@ homepage = "https://github.com/LeisureLinux/UUMail-Server"
 keywords = ["imap", "jmap", "smtp", "email", "mail", "webdav", "server"]
 categories = ["email"]
 license = "AGPL-3.0-only"
-version = "26.11.2"
+version = "26.12.1"
 edition = "2024"
 
 [[bin]]

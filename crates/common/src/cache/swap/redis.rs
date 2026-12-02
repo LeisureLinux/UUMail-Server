@@ -378,7 +378,7 @@ impl ChunkKeys {
 fn unsupported() -> trc::Error {
     trc::EventType::Cache(trc::CacheEvent::SwapError)
         .into_err()
-        .details("The cache swap tier requires a Stalwart Keep or Redis in-memory store")
+        .details("The cache swap tier requires a UUMail Keep or Redis in-memory store")
 }
 
 #[cfg(all(test, stalwart_tests))]

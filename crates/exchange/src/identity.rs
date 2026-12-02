@@ -14,12 +14,12 @@ use exchange_proto::{
 };
 use store::blake3;
 
-pub const ORG_DN: &str = "Stalwart";
+pub const ORG_DN: &str = "UUMail";
 
-const MAILBOX_CONTEXT: &str = "Stalwart Exchange 2026-10-30 mailbox GUID";
-const REPLICA_CONTEXT: &str = "Stalwart Exchange 2026-10-30 replica GUID";
-const DEPLOYMENT_CONTEXT: &str = "Stalwart Exchange 2026-10-30 deployment GUID";
-const DIRECTORY_CONTEXT: &str = "Stalwart Exchange 2026-10-30 directory entry GUID";
+const MAILBOX_CONTEXT: &str = "UUMail Exchange 2026-10-30 mailbox GUID";
+const REPLICA_CONTEXT: &str = "UUMail Exchange 2026-10-30 replica GUID";
+const DEPLOYMENT_CONTEXT: &str = "UUMail Exchange 2026-10-30 deployment GUID";
+const DIRECTORY_CONTEXT: &str = "UUMail Exchange 2026-10-30 directory entry GUID";
 
 fn derive_guid(context: &str, material: &[u8]) -> Guid {
     let key = blake3::derive_key(context, material);

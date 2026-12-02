@@ -165,12 +165,12 @@ fn boot_network(tls: Option<ManualTls>) -> Result<(), String> {
         Some(Network::Booted { .. }) => Err(
             "The libfdb_c backend supports one FoundationDB TLS configuration per process: \
              every FoundationDB store must use the same TLS settings, and TLS changes take \
-             effect only after restarting Stalwart"
+             effect only after restarting UUMail"
                 .to_string(),
         ),
         Some(Network::Failed(err)) => Err(format!(
             "{err}. The libfdb_c network can only be started once per process: restart \
-             Stalwart to retry"
+             UUMail to retry"
         )),
         None => match start_network(&tls) {
             Ok(network) => {

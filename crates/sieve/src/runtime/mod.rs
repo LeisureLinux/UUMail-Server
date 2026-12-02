@@ -172,7 +172,7 @@ impl Runtime {
         Runtime {
             allowed_capabilities,
             environment: AHashMap::from_iter([
-                ("name".into(), "Stalwart Sieve".into()),
+                ("name".into(), "UUMail Sieve".into()),
                 ("version".into(), env!("CARGO_PKG_VERSION").into()),
             ]),
             metadata: Vec::new(),

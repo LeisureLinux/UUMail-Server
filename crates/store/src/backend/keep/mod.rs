@@ -53,7 +53,7 @@ async fn client_config(config: structs::KeepStore) -> Result<ClientConfig, Strin
         .await?
         .map(|secret| {
             ClusterSecret::from_hex(secret.trim()).ok_or_else(|| {
-                "The Stalwart Keep cluster secret must be 32 hexadecimal digits".to_string()
+                "The UUMail Keep cluster secret must be 32 hexadecimal digits".to_string()
             })
         })
         .transpose()?;
@@ -64,7 +64,7 @@ async fn client_config(config: structs::KeepStore) -> Result<ClientConfig, Strin
                 .ok()
                 .and_then(NonZeroU8::new)
                 .ok_or_else(|| {
-                    "Invalid number of connections per Stalwart Keep shard".to_string()
+                    "Invalid number of connections per UUMail Keep shard".to_string()
                 })?,
         )
     } else {
@@ -83,7 +83,7 @@ async fn client_config(config: structs::KeepStore) -> Result<ClientConfig, Strin
             Discovery::Static
         },
         connections: usize::try_from(config.connections)
-            .map_err(|_| "Invalid number of Stalwart Keep connections".to_string())?,
+            .map_err(|_| "Invalid number of UUMail Keep connections".to_string())?,
         shard_connections,
         routing,
         stream: match config.stream_mode {
@@ -123,7 +123,7 @@ async fn connect_with_retry(config: &ClientConfig) -> Result<Client, String> {
             {
                 tokio::time::sleep(CONNECT_RETRY).await;
             }
-            Err(err) => return Err(format!("Failed to connect to Stalwart Keep: {err}")),
+            Err(err) => return Err(format!("Failed to connect to UUMail Keep: {err}")),
         }
     }
 }

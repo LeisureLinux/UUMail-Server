@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [26.12.1] - 2026-12-02
+
+### Changed
+- 品牌：对外可见的协议自述字符串全部改为 UUMail —— SMTP/ESMTP/LMTP/IMAP/POP3/ManageSieve 问候语与 `Received:` 头、JMAP `implementation`、HTTP `WWW-Authenticate` realm、`User-Agent`、默认日历/通讯录名称、PGP 加密提示、控制台与日志横幅。`urn:stalwart:jmap` 能力名、Sieve `vnd.stalwart.*` 扩展名与 `STORAGE` 前缀保持原样（协议兼容）。
+- 版本号统一为 `26.12.1`（`DAEMON_NAME`、`User-Agent`、JMAP `implementation` 现在都取编译版本号而不是硬编码的 `1.0.0`）。
+
+### Fixed
+- WebUI：`translateSchema` 不再翻译 schema 的标识符字段（`variants[].name` 等），修复后台保存账号凭据时报 `Missing or invalid '@type' property in object`、无法改密码的问题；枚举值、`if/then/else`、过滤器常量同样不再被翻译。
+
+### Build
+- 发布产物只保留两个 musl 静态包与前端包：`uumail-<ver>-x86_64-unknown-linux-musl.tar.zstd`、`uumail-<ver>-aarch64-unknown-linux-musl.tar.zstd`、`webui.zip`。不再发布 `.deb`。
+- `install.sh` 下载的资产名与 CI 产物对齐（此前 x86_64 名称不一致会导致 404）。
+
 ## [1.2.1] - 2026-11-25
 
 ## Fixed

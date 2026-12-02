@@ -13,7 +13,7 @@ const NO_FILESYSTEM: &str = "The filesystem blob store cannot back the cache swa
                              it skips writes whose length is unchanged, which silently discards \
                              a snapshot after a flag change. Configure the local file cache swap \
                              backend instead";
-const NO_CHUNKED_KEYS: &str = "The default cache swap store requires a Stalwart Keep or Redis \
+const NO_CHUNKED_KEYS: &str = "The default cache swap store requires a UUMail Keep or Redis \
                                in-memory backend, or a sharded store with Redis as every shard";
 
 #[allow(unreachable_patterns)]

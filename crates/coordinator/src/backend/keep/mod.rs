@@ -36,7 +36,7 @@ pub(crate) async fn keep_subscribe(
     let topic = topic(name).ok_or_else(|| {
         trc::StoreEvent::NotSupported
             .into_err()
-            .details("Stalwart Keep has no topic for this channel")
+            .details("UUMail Keep has no topic for this channel")
             .ctx(trc::Key::Key, name)
     })?;
     store

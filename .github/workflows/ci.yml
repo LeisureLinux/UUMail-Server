@@ -17,7 +17,7 @@ env:
   CARGO_TERM_COLOR: always
   CARGO_NET_RETRY: 10
   CARGO_NET_GIT_FETCH_WITH_CLI: true
-  UUMAIL_VERSION: "26.11.2"
+  UUMAIL_VERSION: "26.12.1"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -118,7 +118,6 @@ jobs:
     name: Build / aarch64 musl 静态二进制
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 360
-    needs: [build-musl]
     permissions:
       contents: read
     steps:
@@ -180,71 +179,18 @@ jobs:
           path: artifacts/*.tar.zstd
           if-no-files-found: error
 
-  package:
-    name: Package / .deb
-    runs-on: ubuntu-latest
-    needs: [webui, build-musl]
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Download static binary
-        uses: actions/download-artifact@v4
-        with:
-          name: uumail-static-x86_64
-          path: dist
-
-      - name: Download WebUI bundle
-        uses: actions/download-artifact@v4
-        with:
-          name: webui-bundle
-          path: dist
-
-      - name: Extract static binary
-        run: |
-          cd dist
-          tar --zstd -xf uumail-*.tar.zstd
-          chmod +x uumail
-          ls -lh uumail
-
-      - name: Build .deb
-        run: |
-          VERSION="${UUMAIL_VERSION}"
-          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
-            VERSION="${GITHUB_REF_NAME#v}"
-          fi
-          echo "Package version: $VERSION"
-          UUMAIL_VERSION="$VERSION" packaging/build-deb.sh dist/uumail dist/webui.zip "dist/uumail_${VERSION}_amd64.deb"
-
-      - name: Smoke test .deb
-        run: |
-          dpkg-deb -c dist/*.deb | head -20
-          dpkg-deb -I dist/*.deb | head -12
-
-      - name: Upload packages
-        uses: actions/upload-artifact@v4
-        with:
-          name: uumail-release-assets
-          path: |
-            dist/*.deb
-            dist/*.tar.zstd
-            dist/webui.zip
-          if-no-files-found: error
-
   release:
     name: Release
     if: github.event_name == 'push' || inputs.Release
-    needs: [package, build-musl-arm64]
+    needs: [webui, build-musl, build-musl-arm64]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - name: Download release assets
+      - name: Download x86_64 binary
         uses: actions/download-artifact@v4
         with:
-          name: uumail-release-assets
+          name: uumail-static-x86_64
           path: release
 
       - name: Download aarch64 binary
@@ -253,12 +199,24 @@ jobs:
           name: uumail-static-aarch64
           path: release
 
+      - name: Download WebUI bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: webui-bundle
+          path: release
+
+      - name: Inspect assets
+        run: |
+          ls -lh release
+          test -f release/webui.zip
+          test "$(ls release/*.tar.zstd | wc -l)" -eq 2
+
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'nightly' }}
         run: |
-          gh release upload "$TAG" release/*.deb release/*.tar.zstd release/webui.zip \
+          gh release upload "$TAG" release/*.tar.zstd release/webui.zip \
             --clobber --repo "${{ github.repository }}" || \
-          gh release create "$TAG" release/*.deb release/*.tar.zstd release/webui.zip \
+          gh release create "$TAG" release/*.tar.zstd release/webui.zip \
             --title "UUMail 悠邮 $TAG" --generate-notes --repo "${{ github.repository }}"

@@ -13,7 +13,7 @@ set -e
 set -u
 
 readonly BASE_URL="https://github.com/LeisureLinux/UUMail-Server/releases/latest/download"
-readonly UUMAIL_VERSION="26.11.2"
+readonly UUMAIL_VERSION="26.12.1"
 
 main() {
     local _arg
@@ -118,9 +118,19 @@ main() {
     # Download and install the static musl binary (works on any glibc >= 2.28)
     say "⏳ 正在下载 UUMail 静态二进制（${_arch}）..."
     local _tmp
+    # 我们只为两个架构发布 musl 静态包，主机自家 libc 是 gnu 还是 musl 都不影响下载哪个。
+    local _triple
+    case "$_arch" in
+        x86_64-* | amd64-*) _triple="x86_64-unknown-linux-musl" ;;
+        aarch64-* | arm64-*) _triple="aarch64-unknown-linux-musl" ;;
+        *)
+            say "❌ 不支持当前架构：${_arch}（仅提供 x86_64 / aarch64 的 musl 静态包）"
+            exit 1
+            ;;
+    esac
     _tmp="$(mktemp -d)"
-    ensure downloader "${BASE_URL}/uumail-${UUMAIL_VERSION}-x86_64-unknown-linux-musl.tar.zstd" \
-        "${_tmp}/uumail.tar.zstd" "x86_64-linux-musl"
+    ensure downloader "${BASE_URL}/uumail-${UUMAIL_VERSION}-${_triple}.tar.zstd" \
+        "${_tmp}/uumail.tar.zstd" "${_triple}"
     ensure tar --zstd -xf "${_tmp}/uumail.tar.zstd" -C "$_tmp"
     ensure cp "${_tmp}/uumail" "${_bin_file}.new"
     ensure chmod 0755 "${_bin_file}.new"

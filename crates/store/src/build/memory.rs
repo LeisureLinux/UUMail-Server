@@ -21,7 +21,7 @@ impl InMemoryStore {
                 }
                 Err(concat!(
                     "The local in-memory store cannot be used when a cluster coordinator ",
-                    "is configured, use a Stalwart Keep or Redis in-memory store or disable the coordinator"
+                    "is configured, use a UUMail Keep or Redis in-memory store or disable the coordinator"
                 )
                 .to_string())
             }

@@ -200,16 +200,16 @@ impl Template {
 
     pub fn from_dn(dn: &[u8]) -> Option<Self> {
         hashify::map_ignore_case!(dn, Template,
-            "/o=Stalwart/ou=Address Templates/cn=SMTP" => Template::Smtp,
+            "/o=UUMail/ou=Address Templates/cn=SMTP" => Template::Smtp,
         )
         .copied()
     }
 
     pub fn dn(self) -> &'static str {
         match self {
-            Template::Display => "/o=Stalwart/ou=Display Templates/cn=Default",
-            Template::DistList => "/o=Stalwart/ou=Display Templates/cn=Distribution List",
-            Template::Smtp => "/o=Stalwart/ou=Address Templates/cn=SMTP",
+            Template::Display => "/o=UUMail/ou=Display Templates/cn=Default",
+            Template::DistList => "/o=UUMail/ou=Display Templates/cn=Distribution List",
+            Template::Smtp => "/o=UUMail/ou=Address Templates/cn=SMTP",
         }
     }
 

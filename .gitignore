@@ -7,3 +7,6 @@ run.sh
 !.gitattributes
 !.github
 !.cargo
+
+# 内部运维手册（不入库，版权归 UUMail，与代码许可无关）
+internal-doc/

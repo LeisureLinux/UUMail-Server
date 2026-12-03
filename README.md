@@ -19,13 +19,13 @@
 
 ## 关于
 
-**悠邮（UUMail）** 是为中小企业构建的单二进制全栈邮件服务器。它基于 [UUMail](https://github.com/LeisureLinux/UUMail-Server) 社区版 fork 而来，使用 Rust 编写，一个可执行文件即可提供完整的邮件与协作服务，默认 RocksDB 存储无需外部数据库。运行需要可用的 DNS 解析（反垃圾邮件的 RBL/SPF/DKIM 校验依赖外部 DNS 查询）。
+**悠邮（UUMail）** 是为中小企业构建的单二进制全栈邮件服务器。它基于 [Stalwart](https://github.com/stalwartlabs/stalwart) 社区版 fork 而来，使用 Rust 编写，一个可执行文件即可提供完整的邮件与协作服务，默认 RocksDB 存储无需外部数据库。运行需要可用的 DNS 解析（反垃圾邮件的 RBL/SPF/DKIM 校验依赖外部 DNS 查询）。
 
 - **支持协议**：SMTP、IMAP4rev2 / IMAP4rev1、POP3、JMAP、ManageSieve、CalDAV、CardDAV、WebDAV，以及 Microsoft Exchange 协议族（MAPI over HTTP、EWS、Exchange ActiveSync 14.1 / 16.1、Autodiscover）。
 - **内置功能**：反垃圾邮件（DMARC / DKIM / SPF / ARC 邮件认证、DNSBL 黑名单、Pyzor、贝叶斯统计过滤、灰名单、钓鱼防护、发件人信誉）、全文搜索、Sieve 脚本、OpenPGP / S/MIME 加密、ACME 自动 TLS 证书、Web 管理后台（简体中文 / English）、OAuth 2.0 / OpenID Connect / LDAP / 两步验证 / Passkey 认证、Prometheus / OpenTelemetry 指标。
 - **存储**：默认 RocksDB 单文件部署，另可选择 PostgreSQL、MySQL、SQLite、FoundationDB、S3、Redis 等后端。
 
-下面列出的功能继承自 [UUMail](https://github.com/LeisureLinux/UUMail-Server) 社区版；企业版专有功能已全部移除，详见[与上游 UUMail 的区别](#与上游-uumail-的区别)。
+下面列出的功能继承自 [Stalwart](https://github.com/stalwartlabs/stalwart) 社区版；企业版专有功能已全部移除，详见[与上游 Stalwart 的区别](#与上游-stalwart-的区别)。
 
 ## 功能特性
 
@@ -102,7 +102,7 @@
   - 自动封禁攻击、滥用或扫描服务器漏洞的 IP 地址。
   - 对外发请求提供 SSRF 防护。
   - 速率限制。
-  - 上游 UUMail 代码经过独立安全审计；本 fork 的改动尚未单独审计。
+  - 上游 Stalwart 代码经过独立安全审计；本 fork 的改动尚未单独审计。
   - 内存安全（得益于 Rust）。
 - **可扩展、高可用**：
   - 从小型部署到数千节点的大规模部署，都能平滑增长。
@@ -153,7 +153,7 @@ curl -fsSL https://raw.githubusercontent.com/LeisureLinux/UUMail-Server/main/ins
 
 脚本把二进制装到 `/usr/local/bin/uumail`，配置在 `/etc/uumail/config.json`，中文 WebUI 包在 `/etc/uumail/webui.zip`，日志在 `/var/log/uumail/`。
 
-> 从上游 UUMail 或旧版悠邮迁移数据时请注意：
+> 从上游 Stalwart 或旧版悠邮迁移数据时请注意：
 > 1. 首次启动前在管理界面把 `Application.resourceUrl` 改为 `file:///etc/uumail/webui.zip`（bootstrap 默认值只在首次启动时写入）。
 > 2. 悠邮改用了 `UUMAIL_*` 缓存键前缀，WebUI bundle 缓存、磁盘 swap 缓存和垃圾邮件训练模型不会沿用旧数据，会在启动后自动重建；垃圾邮件贝叶斯分类器需要重新训练。
 
@@ -161,16 +161,16 @@ curl -fsSL https://raw.githubusercontent.com/LeisureLinux/UUMail-Server/main/ins
 
 这是社区维护的独立 fork，问题请通过 [GitHub Issues](https://github.com/LeisureLinux/UUMail-Server/issues) 反馈。上游 Stalwart 的商业支持与企业版请自行联系 Stalwart Labs LLC。
 
-## 与上游 UUMail 的区别
+## 与上游 Stalwart 的区别
 
-悠邮是 [UUMail](https://github.com/LeisureLinux/UUMail-Server) 的独立 fork，为了得到一份**完全开源、无商业授权依赖**的邮件服务器，我们做了以下取舍：
+悠邮是 [Stalwart](https://github.com/stalwartlabs/stalwart) 的独立 fork，为了得到一份**完全开源、无商业授权依赖**的邮件服务器，我们做了以下取舍：
 
-| 项目 | 上游 UUMail | 悠邮 UUMail |
+| 项目 | 上游 Stalwart | 悠邮 UUMail |
 |---|---|---|
 | 许可 | AGPL-3.0 与 **SELv2 专有许可**双许可 | **纯 AGPL-3.0**，全部专有代码已移除 |
 | 企业功能 | 含 license key、多租户、SCIM、AI 垃圾邮件过滤、仪表盘、实时追踪、分片/只读副本存储等 | 全部删除；不再需要 license key，无商业授权功能 |
 | 默认编译 | `default = [..., "enterprise", ...]` | `default = ["rocks", "keep", "exchange"]` |
-| 管理后台 | 运行时从 `uumaillabs/webui` 下载 `webui.zip` | 内置本地 bundle，默认简体中文，可在用户菜单切换中英文 |
+| 管理后台 | 运行时从 `stalwartlabs/webui` 下载 `webui.zip` | 内置本地 bundle，默认简体中文，可在用户菜单切换中英文 |
 | 部署方式 | 提供 Docker 镜像与二进制脚本 | 仅二进制一键安装脚本，移除 Docker 相关文件 |
 | 品牌 | Stalwart / Stalwart Labs LLC | 悠邮（UUMail），沿用 UUMail-Client 的品牌 Logo |
 
@@ -187,7 +187,7 @@ curl -fsSL https://raw.githubusercontent.com/LeisureLinux/UUMail-Server/main/ins
 
 ## 许可证
 
-本项目全部源码采用 [GNU Affero General Public License v3.0](./LICENSES/AGPL-3.0-only.txt)（AGPL-3.0）授权。原有的 UUMail Enterprise License v2（SELv2）专有代码已从本 fork 中彻底移除。每个源文件头部均按 [REUSE](https://reuse.software/) 规范标注许可。
+本项目全部源码采用 [GNU Affero General Public License v3.0](./LICENSES/AGPL-3.0-only.txt)（AGPL-3.0）授权。原有的 Stalwart Enterprise License v2（SELv2）专有代码已从本 fork 中彻底移除。每个源文件头部均按 [REUSE](https://reuse.software/) 规范标注许可。
 
 ## 版权
 

@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [26.12.2] - 2026-12-04
+
+### 破坏性变更
+- 品牌：全仓移除 Stalwart 品牌，编译产物中 `strings` 不再包含该词（SPDX/版权归属声明除外）。
+- 协议标识：JMAP capability、OAuth scope、DAV URN、WebUI localStorage key 全部改为 `urn:uumail:*` / `uumail-*`。
+- WebUI bundle manifest 由 `stalwart-app.json` 改为 `uumail-app.json`，升级时必须同时更新服务端加载的 `webui.zip`。
+- 数据格式：blob key salt 与缓存键前缀改为 `uumail-*`。未加密数据可直接读取（已在开发环境实测原地升级）；启用 blob 加密的实例请先备份并重建数据目录。
+- Git 依赖改为 LeisureLinux 名下的 fork（hickory-dns / rust-rocksdb / encodify / zxcvbn-rs），commit/tag 与原依赖一致。
+
+### 文档
+- 修正上游引用：上游社区与版权归属仍指向 Stalwart，本项目为 UUMail 悠邮；关联 WebUI 仓库指向 stalwartlabs/webui。
+- 澄清数据库 schema 兼容性与 blob key 前缀变化的边界，避免误判为"完全兼容"。
+
+### 升级提示
+- 旧版客户端若硬编码 `urn:stalwart:jmap`，需升级客户端或重新配置账号。
+- 首次启动后 WebUI bundle 缓存、swap 缓存、垃圾邮件训练模型会按新前缀自动重建，贝叶斯分类器需重新训练。
+
 ## [26.12.1] - 2026-12-02
 
 ### Changed

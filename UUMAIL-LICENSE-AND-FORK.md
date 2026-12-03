@@ -2,8 +2,8 @@
 
 > 更新日期：2026-11-29
 > 上游：`https://github.com/stalwartlabs/stalwart.git`，克隆点 `0b1342eda2eb8a211f44e1d6308cbf9d7ed61aeb`（v1.2.1，2026-11-25）
-> 本仓库：`https://github.com/LeisureLinux/UUMail-Server`（`origin`），`upstream` 指向 uumail
-> 关联仓库：`https://github.com/UUMail-WebUI/UUMail-WebUI.git`（v2.1.1，已 vendor 到 `webui/`）
+> 本仓库：`https://github.com/LeisureLinux/UUMail-Server`（`origin`），`upstream` 指向 stalwart
+> 关联仓库：`https://github.com/stalwartlabs/webui.git`（v2.1.1，已 vendor 到 `webui/`）
 
 ## 1. 结论速览
 

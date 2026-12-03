@@ -28,7 +28,7 @@ const FLUSH_THRESHOLD: usize = 1 << 16;
 pub(crate) fn spawn_log_tracer(builder: SubscriberBuilder, settings: LogTracer) {
     let (_, rx, _) = builder.register();
     if let Err(err) = Builder::new()
-        .name("stalwart-log".to_string())
+        .name("uumail-log".to_string())
         .spawn(move || LogWriter::new(settings).run(rx))
     {
         trc::event!(

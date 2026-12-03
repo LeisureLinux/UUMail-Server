@@ -37,7 +37,7 @@ use std::{
     sync::Arc,
 };
 use store::ahash::{AHashMap, AHashSet, RandomState};
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 use store::rand::SeedableRng;
 use store::rand::{rngs::StdRng, seq::SliceRandom};
 use store::write::{
@@ -211,9 +211,9 @@ impl SpamClassifier for Server {
         let mut seen_samples = AHashMap::new();
         let mut spam_count = 0;
         let mut ham_count = 0;
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         let mut rng = StdRng::seed_from_u64(42);
-        #[cfg(not(stalwart_tests))]
+        #[cfg(not(uumail_tests))]
         let mut rng: StdRng = store::rand::make_rng();
         self.store()
             .iterate(
@@ -1881,7 +1881,7 @@ impl ArchiveCompression for SpamTrainer {
     const COMPRESSION: Compression = Compression::Zstd(None);
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/spam-filter/src/modules/classifier/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/spam-filter/src/modules/classifier/tests.rs"]
 mod tests;

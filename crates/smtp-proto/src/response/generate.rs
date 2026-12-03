@@ -1288,7 +1288,7 @@ fn write_decimal(mut writer: impl Write, value: u64) -> io::Result<()> {
     writer.write_all(digits)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/smtp-proto/src/response/generate/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/smtp-proto/src/response/generate/tests.rs"]
 mod tests;

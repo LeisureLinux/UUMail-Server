@@ -194,7 +194,7 @@ impl CancelScope<'_> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/scheduling/event_cancel/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/groupware/src/scheduling/event_cancel/tests.rs"]
 mod tests;

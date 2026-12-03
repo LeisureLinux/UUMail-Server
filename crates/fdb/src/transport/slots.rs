@@ -187,7 +187,7 @@ fn live_slot(slots: &mut [Slot], key: SlotKey) -> Option<&mut Slot> {
         .filter(|slot| slot.generation == key.generation)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/transport/slots/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/transport/slots/tests.rs"]
 mod tests;

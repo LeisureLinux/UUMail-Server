@@ -26,7 +26,7 @@ rkyv.workspace = true
 compact_str = "0.10.0"
 tinyvec = { version = "1.13.3", features = ["alloc"] }
 bytecount = "0.6"
-encodify = "1.0"
+encodify = { git = "https://github.com/LeisureLinux/encodify", tag = "v1.0.3-uumail1" }
 percent-encoding = "2.3.2"
 blake3 = "1.8"
 

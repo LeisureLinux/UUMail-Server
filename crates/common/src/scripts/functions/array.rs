@@ -203,7 +203,7 @@ pub fn fn_winnow<'x>(_: &Context<'x>, v: &[Variable<'x>]) -> Variable<'x> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/scripts/functions/array/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/scripts/functions/array/tests.rs"]
 mod tests;

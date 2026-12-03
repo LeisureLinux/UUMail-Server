@@ -288,7 +288,7 @@ impl<'x, P: Property> From<P> for Key<'x, P> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-tools/src/json/key/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-tools/src/json/key/tests.rs"]
 mod tests;

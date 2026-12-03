@@ -19,8 +19,7 @@ sonic-rs = "0.5.12"
 hashify = "0.3"
 rkyv.workspace = true
 compact_str = { version = "0.10.0", features = ["rkyv", "serde"] }
-encodify = "1.0"
-
+encodify = { git = "https://github.com/LeisureLinux/encodify", tag = "v1.0.3-uumail1" }
 [dev-dependencies]
 
 [lints]

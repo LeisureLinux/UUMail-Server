@@ -401,7 +401,7 @@ pub(crate) fn incomplete_utf8_tail(bytes: &[u8]) -> usize {
     0
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/text-extract/src/xml/scan/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/text-extract/src/xml/scan/tests.rs"]
 mod tests;

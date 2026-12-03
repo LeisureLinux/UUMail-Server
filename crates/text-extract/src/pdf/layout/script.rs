@@ -86,7 +86,7 @@ pub(crate) fn mirror(ch: char) -> char {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/layout/script/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/text-extract/src/pdf/layout/script/tests.rs"]
 mod tests;

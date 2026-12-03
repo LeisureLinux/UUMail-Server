@@ -48,7 +48,7 @@ pub fn single_key_clear<'a>(kind: u8, param1: &'a [u8], param2: &'a [u8]) -> (&'
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/codec/transform/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/codec/transform/tests.rs"]
 mod tests;

@@ -28,7 +28,7 @@ pub mod rkyv_writer;
 
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[cfg_attr(
@@ -51,7 +51,7 @@ pub enum VCardVersion {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[cfg_attr(
@@ -69,11 +69,11 @@ pub struct VCardEntry {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     serde(tag = "type", content = "data")
 )]
 #[cfg_attr(
@@ -139,11 +139,11 @@ pub enum VCardProperty {
 
 #[derive(Debug, Clone, PartialEq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     serde(tag = "type", content = "data")
 )]
 #[cfg_attr(
@@ -166,7 +166,7 @@ pub enum VCardValue {
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[cfg_attr(
@@ -181,11 +181,11 @@ pub struct VCardParameter {
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     serde(tag = "type", content = "data")
 )]
 #[cfg_attr(
@@ -209,7 +209,7 @@ pub enum VCardParameterValue {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[cfg_attr(
@@ -224,7 +224,7 @@ pub enum Jscomp {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[cfg_attr(
@@ -265,11 +265,11 @@ pub enum VCardParameterName {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     serde(tag = "type", content = "data")
 )]
 #[cfg_attr(
@@ -294,7 +294,7 @@ pub enum VCardValueType {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[cfg_attr(
@@ -313,11 +313,11 @@ pub enum VCardLevel {
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     serde(tag = "type", content = "data")
 )]
 #[cfg_attr(
@@ -334,11 +334,11 @@ pub enum VCardPhonetic {
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     serde(tag = "type", content = "data")
 )]
 #[cfg_attr(
@@ -383,7 +383,7 @@ pub enum VCardType {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[cfg_attr(
@@ -402,7 +402,7 @@ pub enum VCardGramGender {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[cfg_attr(
@@ -420,7 +420,7 @@ pub enum VCardSex {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[cfg_attr(

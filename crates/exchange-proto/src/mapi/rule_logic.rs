@@ -699,7 +699,7 @@ fn encode_property(out: &mut Vec<u8>, op: RelOp, tag: PropTag, value: i32) {
     out.extend_from_slice(&value.to_le_bytes());
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/mapi/rule_logic/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/mapi/rule_logic/tests.rs"]
 mod tests;

@@ -115,7 +115,7 @@ impl ExchangeRequestHandler for Server {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/exchange/src/request/tests.rs"]
+#[path = "../../../../uumail-tests/unit/exchange/src/request/tests.rs"]
 mod tests;

@@ -766,7 +766,7 @@ fn narrow<T: TryInto<u8>>(value: T) -> u8 {
     value.try_into().unwrap_or_default()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/convert/ical/eas/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange-proto/src/convert/ical/eas/tests.rs"]
 mod tests;

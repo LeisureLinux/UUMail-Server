@@ -55,11 +55,11 @@ pub(crate) struct Deadlines {
     next: AtomicU64,
     lowered: Notify,
     shards: [CachePadded<Mutex<Slots>>; SHARDS],
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     sweeps: AtomicU64,
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     arms: AtomicU64,
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     swept_nanos: AtomicU64,
 }
 
@@ -121,11 +121,11 @@ impl Deadlines {
             next: AtomicU64::new(IDLE),
             lowered: Notify::new(),
             shards: array::from_fn(|_| CachePadded::default()),
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, uumail_tests))]
             sweeps: AtomicU64::new(0),
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, uumail_tests))]
             arms: AtomicU64::new(0),
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, uumail_tests))]
             swept_nanos: AtomicU64::new(0),
         });
         runtime.spawn(deadlines.clone().sweep(shutdown));
@@ -222,7 +222,7 @@ impl Deadlines {
     }
 
     fn arm(&self, alarm: &Alarm, armed: &mut u64, at: u64) {
-        #[cfg(all(test, stalwart_tests))]
+        #[cfg(all(test, uumail_tests))]
         self.arms.fetch_add(1, Ordering::Relaxed);
         *armed = at;
         self.next.store(at, Ordering::SeqCst);
@@ -262,7 +262,7 @@ impl Deadlines {
     }
 
     fn wake_expired(&self, wakers: &mut Vec<Waker>) {
-        #[cfg(all(test, stalwart_tests))]
+        #[cfg(all(test, uumail_tests))]
         self.sweeps.fetch_add(1, Ordering::Relaxed);
         match &self.waking {
             Waking::Tokio => self.next.store(IDLE, Ordering::Relaxed),
@@ -273,7 +273,7 @@ impl Deadlines {
             }
         }
         let now = Instant::now();
-        #[cfg(all(test, stalwart_tests))]
+        #[cfg(all(test, uumail_tests))]
         self.swept_nanos
             .store(self.nanos_until(now), Ordering::Relaxed);
         let now = self.ticks_until(now);
@@ -515,7 +515,7 @@ pub(crate) fn timed_out() -> Error {
     Error::new(ErrorCode::TRANSACTION_TIMED_OUT)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/expiry/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/expiry/tests.rs"]
 mod tests;

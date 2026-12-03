@@ -454,7 +454,7 @@ fn source(object: &Object<'_>) -> Option<Vec<u8>> {
     (!bytes.is_empty() && bytes.len() <= MAX_CODE_BYTES).then(|| bytes.into_owned())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/text-extract/src/pdf/font/cmap/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/text-extract/src/pdf/font/cmap/tests.rs"]
 mod tests;

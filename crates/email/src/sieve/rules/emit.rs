@@ -54,7 +54,7 @@ const CAPABILITY_NAMES: [&str; 20] = [
     "variables",
 ];
 const SENDER_AUTHENTICATED_TEST: &str =
-    "environment :is \"vnd.stalwart.sender-authenticated\" \"yes\"";
+    "environment :is \"vnd.uumail.sender-authenticated\" \"yes\"";
 const JUNK_ACTION: &str = "fileinto :specialuse \"\\\\Junk\" :flags \"$junk\" \"Junk\";\r\n";
 const TRASH_ACTION: &str = "fileinto :specialuse \"\\\\Trash\" \"Trash\";\r\n";
 const RECIPIENT_HEADERS: &str = "[\"to\", \"cc\"]";
@@ -100,8 +100,8 @@ pub(crate) const IMPORTANCE_HEADER: &str = "Importance";
 pub(crate) const PRIORITY_HEADER: &str = "X-Priority";
 pub(crate) const CALENDAR_CONTENT_TYPE: &str = "text/calendar";
 pub(crate) const PRIVATE_EVENT_CLASSES: &[&str] = &["CLASS:PRIVATE", "CLASS:CONFIDENTIAL"];
-pub(crate) const VACATION_SEPARATOR: &str = "--stalwart-vacation\r\n";
-pub(crate) const VACATION_END: &str = "--stalwart-vacation--\r\n";
+pub(crate) const VACATION_SEPARATOR: &str = "--uumail-vacation\r\n";
+pub(crate) const VACATION_END: &str = "--uumail-vacation--\r\n";
 pub(crate) const VACATION_TEXT_PART: &str = concat!(
     "Content-Type: text/plain; charset=\"utf-8\"\r\n",
     "Content-Transfer-Encoding: base64\r\n\r\n"
@@ -111,8 +111,8 @@ pub(crate) const VACATION_HTML_PART: &str = concat!(
     "Content-Transfer-Encoding: base64\r\n\r\n"
 );
 pub(crate) const VACATION_MULTIPART: &str = concat!(
-    "Content-Type: multipart/alternative; boundary=\"stalwart-vacation\"\r\n\r\n",
-    "--stalwart-vacation\r\n"
+    "Content-Type: multipart/alternative; boundary=\"uumail-vacation\"\r\n\r\n",
+    "--uumail-vacation\r\n"
 );
 pub(crate) const VACATION_MASK_TEXT: u8 = 1;
 pub(crate) const VACATION_MASK_HTML: u8 = 2;

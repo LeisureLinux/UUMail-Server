@@ -54,7 +54,7 @@ pub trait RegisterSievePlugins {
 
 impl RegisterSievePlugins for FunctionMap {
     fn register_plugins_trusted(mut self) -> Self {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         {
             self.set_external_function("print", PLUGINS_REGISTER.len() as u32, 1)
         }
@@ -73,7 +73,7 @@ impl RegisterSievePlugins for FunctionMap {
 
 impl Core {
     pub async fn run_plugin(&self, id: u32, ctx: PluginContext<'_>) -> Input<'static> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         if id == PLUGINS_REGISTER.len() as u32 {
             return test_support::test_print(ctx);
         }
@@ -106,7 +106,7 @@ impl Core {
     }
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/scripts/plugins/test_support.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/scripts/plugins/test_support.rs"]
 mod test_support;

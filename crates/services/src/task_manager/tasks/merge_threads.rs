@@ -53,7 +53,7 @@ async fn merge_threads(
     server: &Server,
     task_merge_threads: &TaskMergeThreads,
 ) -> trc::Result<Outcome> {
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     if task_merge_threads.thread_name == "bench-transient" {
         return Ok(Outcome::transient("Simulated transient failure"));
     }

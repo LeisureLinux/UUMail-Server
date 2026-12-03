@@ -146,7 +146,7 @@ fn numeric_radix<'n>(names: impl Iterator<Item = &'n [u8]> + Clone) -> Option<Co
     Some(radix)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/font/unicode/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/text-extract/src/pdf/font/unicode/tests.rs"]
 mod tests;

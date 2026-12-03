@@ -50,7 +50,7 @@ enum MetadataFetch {
 struct WebDiscoveryDocument<'x> {
     #[serde(flatten)]
     document: &'x DiscoveryDocument,
-    stalwart_required_scopes: &'x [&'x str],
+    uumail_required_scopes: &'x [&'x str],
 }
 
 impl OpenIdDirectory {
@@ -234,7 +234,7 @@ impl OpenIdDirectory {
 
         let web_document = serde_json::to_vec(&WebDiscoveryDocument {
             document: &document,
-            stalwart_required_scopes: &required_scopes(config, &document),
+            uumail_required_scopes: &required_scopes(config, &document),
         })
         .map_err(|err| OidcError::Provider(format!("Failed to serialize metadata: {err}")))?
         .into();
@@ -518,7 +518,7 @@ fn required_scopes<'x>(config: &'x OidcConfig, document: &DiscoveryDocument) -> 
     scopes
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/directory/src/backend/oidc/config/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/directory/src/backend/oidc/config/tests.rs"]
 mod tests;

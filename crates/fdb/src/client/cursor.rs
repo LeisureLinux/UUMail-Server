@@ -510,7 +510,7 @@ fn decode_rows(bytes: Bytes, protocol: ProtocolVersion) -> Reply<(KeyValuesBuf, 
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/cursor/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/cursor/tests.rs"]
 mod tests;

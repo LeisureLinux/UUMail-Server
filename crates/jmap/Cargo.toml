@@ -36,7 +36,7 @@ http-body-util = "0.1.5"
 tokio = { version = "1.54", features = ["rt"] }
 futures-util = "0.3.34"
 async-stream = "0.3.6"
-encodify = "1.0"
+encodify = { git = "https://github.com/LeisureLinux/encodify", tag = "v1.0.3-uumail1" }
 p256 = { version = "0.14", features = ["ecdh"] }
 sha1 = "0.11"
 psl = "2"

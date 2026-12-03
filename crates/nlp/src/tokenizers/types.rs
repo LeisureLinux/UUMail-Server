@@ -19,7 +19,7 @@ const ASCII_SPACE: [bool; 256] = {
     table
 };
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 pub static TOKENIZED_BYTES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 
 const QUEUE_COMPACTION_HEAD: usize = 1024;
@@ -49,12 +49,12 @@ fn char_at(text: &str, pos: usize) -> Option<char> {
     text.get(pos..).and_then(|rest| rest.chars().next())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 pub(super) fn ascii_alnum_class(byte: u8) -> u8 {
     ASCII_ALNUM[byte as usize]
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 pub(super) fn ascii_space_class(byte: u8) -> bool {
     ASCII_SPACE[byte as usize]
 }
@@ -169,7 +169,7 @@ impl<'x> Iterator for TypesTokenizer<'x> {
 
 impl<'x> TypesTokenizer<'x> {
     pub fn new(text: &'x str) -> Self {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         TOKENIZED_BYTES.fetch_add(text.len() as u64, std::sync::atomic::Ordering::Relaxed);
         Self {
             text,
@@ -1005,7 +1005,7 @@ impl<T, E, U, I> TokenType<T, E, U, I> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/nlp/src/tokenizers/types/test.rs"]
+#[path = "../../../../../uumail-tests/unit/nlp/src/tokenizers/types/test.rs"]
 mod test;

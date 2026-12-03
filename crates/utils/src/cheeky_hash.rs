@@ -121,7 +121,7 @@ impl Debug for CheekyHash {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/utils/src/cheeky_hash/tests.rs"]
+#[path = "../../../../uumail-tests/unit/utils/src/cheeky_hash/tests.rs"]
 mod tests;

@@ -200,7 +200,7 @@ fn language_sample(text: &str) -> &str {
         .unwrap_or_default()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/email/src/message/index/attachment/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/email/src/message/index/attachment/tests.rs"]
 mod tests;

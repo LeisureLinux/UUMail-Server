@@ -359,7 +359,7 @@ fn is_svg(data: &[u8]) -> bool {
         && head.windows(4).any(|window| window == b"<svg")
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/calcard/src/common/blob/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/calcard/src/common/blob/tests.rs"]
 mod tests;

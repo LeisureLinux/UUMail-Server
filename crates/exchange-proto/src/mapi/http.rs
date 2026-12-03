@@ -343,7 +343,7 @@ pub fn write_error_page(out: &mut Vec<u8>, code: ResponseCode) {
     out.extend_from_slice(b")</p></body></html>");
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/mapi/http/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/mapi/http/tests.rs"]
 mod tests;

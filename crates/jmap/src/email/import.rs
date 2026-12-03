@@ -71,12 +71,12 @@ impl EmailImport for Server {
 
         // Obtain import access token
         let import_access_token = if account_id != access_token.account_id() {
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             {
                 AccessToken::from_id_maybe_invalid(account_id).into()
             }
 
-            #[cfg(not(stalwart_tests))]
+            #[cfg(not(uumail_tests))]
             {
                 use common::auth::BuildAccessToken;
                 use trc::AddContext;

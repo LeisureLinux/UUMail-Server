@@ -789,7 +789,7 @@ pub fn resolve_local_zoned(tz: Tz, naive_secs: i64) -> Option<ZonedDateTime> {
     tz.from_local(DateTime::from_naive_timestamp(naive_secs)?)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/calendar/expand/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/groupware/src/calendar/expand/tests.rs"]
 mod tests;

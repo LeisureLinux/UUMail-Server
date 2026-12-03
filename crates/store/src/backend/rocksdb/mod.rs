@@ -12,9 +12,9 @@ pub mod blob;
 mod blob_gc;
 mod cache;
 pub mod main;
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/rocksdb/probe.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/rocksdb/probe.rs"]
 pub mod probe;
 pub mod read;
 mod slots;
@@ -62,7 +62,7 @@ pub struct RocksDbStore {
     blocking: BlockingPermits,
     blob_gc: blob_gc::BlobGcState,
     counter_slots: slots::CounterSlots,
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     probe: probe::RocksDbProbe,
 }
 

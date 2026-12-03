@@ -117,7 +117,7 @@ impl RequestHandler for Server {
 
             if !matches!(call.method, RequestMethod::Error(_)) {
                 let capability = call.name.capability();
-                if capability != Capability::Stalwart && !using.contains(capability) {
+                if capability != Capability::UUMail && !using.contains(capability) {
                     response.push_response(
                         call.id,
                         MethodName::error(),

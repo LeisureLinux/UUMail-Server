@@ -1257,7 +1257,7 @@ pub(super) async fn sync_virtual_list(
     Ok(Some(result))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/eas/sync/groupware/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange/src/eas/sync/groupware/tests.rs"]
 mod tests;

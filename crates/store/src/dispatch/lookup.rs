@@ -45,7 +45,7 @@ impl RateWindow {
 
 impl InMemoryStore {
     pub async fn key_set(&self, kv: KeyValue<Vec<u8>>) -> trc::Result<()> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
@@ -66,7 +66,7 @@ impl InMemoryStore {
     }
 
     async fn key_incr_at(&self, kv: KeyValue<i64>, now: u64) -> trc::Result<i64> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
@@ -83,7 +83,7 @@ impl InMemoryStore {
     }
 
     pub async fn key_delete(&self, key: impl Into<LookupKey<'_>>) -> trc::Result<bool> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
@@ -100,7 +100,7 @@ impl InMemoryStore {
     }
 
     pub async fn counter_delete(&self, key: impl Into<LookupKey<'_>>) -> trc::Result<()> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
@@ -122,7 +122,7 @@ impl InMemoryStore {
     }
 
     pub async fn key_delete_prefix(&self, prefix: &[u8]) -> trc::Result<()> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
@@ -145,7 +145,7 @@ impl InMemoryStore {
         &self,
         key: impl Into<LookupKey<'_>>,
     ) -> trc::Result<Option<T>> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
@@ -175,7 +175,7 @@ impl InMemoryStore {
     }
 
     pub async fn key_exists(&self, key: impl Into<LookupKey<'_>>) -> trc::Result<bool> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
@@ -234,7 +234,7 @@ impl InMemoryStore {
     }
 
     pub async fn try_lock(&self, prefix: u8, key: &[u8], duration: u64) -> trc::Result<bool> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
@@ -260,7 +260,7 @@ impl InMemoryStore {
     }
 
     pub async fn renew_lock(&self, prefix: u8, key: &[u8], duration: u64) -> trc::Result<()> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
@@ -292,7 +292,7 @@ impl InMemoryStore {
         token: u64,
         duration: u64,
     ) -> trc::Result<bool> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         let key = KeyValue::<()>::build_key(prefix, key);
@@ -315,7 +315,7 @@ impl InMemoryStore {
         token: u64,
         duration: u64,
     ) -> trc::Result<bool> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         let key = KeyValue::<()>::build_key(prefix, key);
@@ -332,7 +332,7 @@ impl InMemoryStore {
     }
 
     pub async fn release_lease(&self, prefix: u8, key: &[u8], token: u64) -> trc::Result<bool> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         let key = KeyValue::<()>::build_key(prefix, key);
@@ -353,7 +353,7 @@ impl InMemoryStore {
 
         #[cfg(feature = "keep")]
         if let InMemoryStore::Keep(store) = self {
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             crate::dispatch::StoreOps::count_in_memory(self).await;
 
             return store.remove_lock(&key).await.caused_by(trc::location!());
@@ -510,7 +510,7 @@ impl From<Value<'static>> for String {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/dispatch/lookup/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/dispatch/lookup/tests.rs"]
 mod tests;

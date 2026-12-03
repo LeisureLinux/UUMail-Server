@@ -251,12 +251,12 @@ pub(crate) fn canonical_dav_uri(uri: &str) -> Result<Cow<'_, str>, DavFileNameEr
 impl Urn {
     pub fn try_extract_sync_id(token: &str) -> Option<&str> {
         token
-            .strip_prefix("urn:stalwart:davsync:")
+            .strip_prefix("urn:uumail:davsync:")
             .map(|x| x.split_once(':').map(|(x, _)| x).unwrap_or(x))
     }
 
     pub fn parse(input: &str) -> Option<Self> {
-        let inbox = input.strip_prefix("urn:stalwart:")?;
+        let inbox = input.strip_prefix("urn:uumail:")?;
         let (kind, id) = inbox.split_once(':')?;
         match kind {
             "davlock" => u64::from_str_radix(id, 16).ok().map(Urn::Lock),
@@ -283,8 +283,8 @@ impl Urn {
 impl Display for Urn {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Urn::Lock(id) => write!(f, "urn:stalwart:davlock:{id:x}",),
-            Urn::Sync(token) => write!(f, "urn:stalwart:davsync:{token}"),
+            Urn::Lock(id) => write!(f, "urn:uumail:davlock:{id:x}",),
+            Urn::Sync(token) => write!(f, "urn:uumail:davsync:{token}"),
         }
     }
 }
@@ -325,7 +325,7 @@ impl Display for SyncToken {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/dav/src/common/uri/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/dav/src/common/uri/tests.rs"]
 mod tests;

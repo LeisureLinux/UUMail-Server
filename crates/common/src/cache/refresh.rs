@@ -195,7 +195,7 @@ impl SharedMailboxRows {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/cache/refresh/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/cache/refresh/tests.rs"]
 mod tests;

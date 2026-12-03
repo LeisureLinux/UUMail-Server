@@ -53,7 +53,7 @@ enum RcptCopy<'x> {
 
 impl QueuedMessage {
     pub fn try_deliver(self, server: Server) {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         let probe_started = crate::queue::probe::DispatchProbe::dispatched();
 
         tokio::spawn(async move {
@@ -172,7 +172,7 @@ impl QueuedMessage {
                 EventLock::Failed => QueueEventStatus::Failed,
             };
 
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             crate::queue::probe::DispatchProbe::completed(probe_started);
 
             // Notify queue manager

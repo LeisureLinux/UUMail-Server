@@ -5,7 +5,7 @@
  */
 
 use crate::BlobStore;
-use encodify::base32::STALWART;
+use encodify::base32::UUMAIL;
 use registry::schema::structs::{self, S3StoreRegion};
 use s3::{
     Bucket, BucketConfig, Credentials, DeleteBatch, Endpoint, RetryPolicy, UrlStyle,
@@ -125,7 +125,7 @@ impl S3Store {
     }
 
     fn key_len(&self, key_len: usize) -> usize {
-        self.prefix.as_ref().map_or(0, |prefix| prefix.len()) + STALWART.encoded_len(key_len)
+        self.prefix.as_ref().map_or(0, |prefix| prefix.len()) + UUMAIL.encoded_len(key_len)
     }
 
     fn build_key(&self, key: &[u8]) -> String {
@@ -138,7 +138,7 @@ impl S3Store {
         if let Some(prefix) = &self.prefix {
             out.push_str(prefix);
         }
-        STALWART.encode_append(key, out);
+        UUMAIL.encode_append(key, out);
     }
 }
 
@@ -198,7 +198,7 @@ fn into_error(err: s3::Error) -> trc::Error {
     }
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/s3/test_support.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/s3/test_support.rs"]
 mod test_support;

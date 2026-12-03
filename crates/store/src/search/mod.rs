@@ -11,9 +11,9 @@ pub mod index;
 pub(crate) mod leaf;
 pub mod local;
 pub mod query;
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/search/reference.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/search/reference.rs"]
 pub mod reference;
 pub mod split;
 pub(crate) mod term;

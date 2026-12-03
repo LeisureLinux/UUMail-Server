@@ -390,7 +390,7 @@ pub enum JSContactPhoneticSystem {
     Script,
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 impl<I, B> std::fmt::Display for JSContact<'_, I, B>
 where
     I: JSContactId,
@@ -440,7 +440,7 @@ impl<I: JSContactId> Display for JSContactProperty<I> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/calcard/src/jscontact/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/calcard/src/jscontact/tests.rs"]
 mod tests;

@@ -36,7 +36,7 @@ impl Response {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/imap-proto/src/protocol/uidbatches/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/imap-proto/src/protocol/uidbatches/tests.rs"]
 mod tests;

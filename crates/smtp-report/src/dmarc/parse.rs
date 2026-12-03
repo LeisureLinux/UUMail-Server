@@ -864,7 +864,7 @@ impl<R: BufRead> ReaderHelper for Reader<R> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/smtp-report/src/dmarc/parse/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/smtp-report/src/dmarc/parse/tests.rs"]
 mod tests;

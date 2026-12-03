@@ -133,7 +133,7 @@ pub fn crc(parts: &[&[u8]]) -> u32 {
     hasher.finalize() ^ u32::MAX
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/oab/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/oab/tests.rs"]
 mod tests;

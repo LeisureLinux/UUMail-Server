@@ -147,7 +147,7 @@ struct SendState {
     takes: u64,
     version: ProtocolVersion,
     connected: bool,
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     separate_frames: u64,
 }
 
@@ -296,11 +296,11 @@ pub(crate) struct PeerShared {
     bytes_sent: AtomicU64,
     writes: AtomicU64,
     state: watch::Sender<()>,
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     rx_capacity: AtomicUsize,
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     gate_stats: Mutex<super::gate::GateStats>,
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     burst_stats: Mutex<super::burst::BurstStats>,
 }
 
@@ -334,7 +334,7 @@ impl PeerShared {
                 takes: 0,
                 version,
                 connected: false,
-                #[cfg(all(test, stalwart_tests))]
+                #[cfg(all(test, uumail_tests))]
                 separate_frames: 0,
             }),
             failed: AtomicBool::new(false),
@@ -350,11 +350,11 @@ impl PeerShared {
             bytes_sent: AtomicU64::new(0),
             writes: AtomicU64::new(0),
             state: watch::Sender::new(()),
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, uumail_tests))]
             rx_capacity: AtomicUsize::new(0),
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, uumail_tests))]
             gate_stats: Mutex::new(super::gate::GateStats::default()),
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, uumail_tests))]
             burst_stats: Mutex::new(super::burst::BurstStats::default()),
         }
     }
@@ -470,7 +470,7 @@ impl PeerShared {
             if kind == FrameKind::Data {
                 send.data_frames += 1;
             }
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, uumail_tests))]
             if size == FrameSize::Large {
                 send.separate_frames += 1;
             }
@@ -588,37 +588,37 @@ impl PeerShared {
         self.reads.fetch_add(1, Ordering::Relaxed);
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn separate_frames(&self) -> u64 {
         self.send.lock().separate_frames
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn record_rx_capacity(&self, capacity: usize) {
         self.rx_capacity.store(capacity, Ordering::Relaxed);
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn rx_capacity(&self) -> usize {
         self.rx_capacity.load(Ordering::Relaxed)
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn record_gate(&self, stats: super::gate::GateStats) {
         *self.gate_stats.lock() = stats;
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn gate_stats(&self) -> super::gate::GateStats {
         *self.gate_stats.lock()
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn record_burst(&self, stats: super::burst::BurstStats) {
         *self.burst_stats.lock() = stats;
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn burst_stats(&self) -> super::burst::BurstStats {
         super::burst::BurstStats {
             floor_us: self.reply_floor(),

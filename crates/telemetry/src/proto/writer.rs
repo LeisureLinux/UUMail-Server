@@ -207,7 +207,7 @@ impl ProtoWriter {
     #[cold]
     #[inline(never)]
     fn shift_body(&mut self, body_start: usize, needed: usize, reserved: usize) {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         BODY_SHIFTS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
 
         let old_len = self.buf.len();
@@ -223,5 +223,5 @@ impl ProtoWriter {
     }
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 pub static BODY_SHIFTS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);

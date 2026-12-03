@@ -230,7 +230,7 @@ fn address_matches(email: &str, wanted: &str, exact: bool) -> bool {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/ews/contact/resolve/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange/src/ews/contact/resolve/tests.rs"]
 mod tests;

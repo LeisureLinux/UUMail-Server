@@ -479,7 +479,7 @@ impl Display for WorkingHoursError {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/groupware/src/calendar/working_hours/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/groupware/src/calendar/working_hours/tests.rs"]
 mod tests;

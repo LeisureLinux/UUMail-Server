@@ -4839,7 +4839,7 @@ impl Default for Bootstrap {
             request_tls_certificate: true,
             generate_dkim_keys: true,
             data_store: DataStore::RocksDb(RocksDbStore {
-                path: "/var/lib/stalwart/".to_string(),
+                path: "/var/lib/uumail/".to_string(),
                 ..Default::default()
             }),
             blob_store: BlobStore::Default,
@@ -4847,7 +4847,7 @@ impl Default for Bootstrap {
             in_memory_store: InMemoryStore::Default,
             directory: DirectoryBootstrap::Internal,
             tracer: Tracer::Log(TracerLog {
-                path: "/var/log/stalwart/".to_string(),
+                path: "/var/log/uumail/".to_string(),
                 ..Default::default()
             }),
             dns_server: DnsServerBootstrap::Manual,
@@ -36872,7 +36872,7 @@ impl Pickle for Metrics {
         let field4: String = if block.has(4) {
             Pickle::unpickle(stream)?
         } else {
-            "stalwart".to_string()
+            "uumail".to_string()
         };
         let field5: Option<String> = if block.has(5) {
             if block.flag(0) {
@@ -36908,7 +36908,7 @@ impl Default for Metrics {
             prometheus: Default::default(),
             metrics: Default::default(),
             metrics_policy: EventPolicy::Exclude,
-            service_name: "stalwart".to_string(),
+            service_name: "uumail".to_string(),
             service_namespace: Default::default(),
             resource_attributes: Default::default(),
         }
@@ -43144,7 +43144,7 @@ impl Pickle for MySqlStore {
         let field9: String = if block.has(9) {
             Pickle::unpickle(stream)?
         } else {
-            "stalwart".to_string()
+            "uumail".to_string()
         };
         let field10: Option<String> = if block.has(10) {
             if block.flag(6) {
@@ -43153,7 +43153,7 @@ impl Pickle for MySqlStore {
                 None
             }
         } else {
-            Some("stalwart".to_string())
+            Some("uumail".to_string())
         };
         let field11: SecretKeyOptional = if block.has(11) {
             Pickle::unpickle(stream)?
@@ -43188,8 +43188,8 @@ impl Default for MySqlStore {
             pool_min_connections: Some(5u64),
             host: Default::default(),
             port: 3306u64,
-            database: "stalwart".to_string(),
-            auth_username: Some("stalwart".to_string()),
+            database: "uumail".to_string(),
+            auth_username: Some("uumail".to_string()),
             auth_secret: Default::default(),
         }
     }
@@ -43407,7 +43407,7 @@ impl Pickle for NatsCoordinator {
                 None
             }
         } else {
-            Some("stalwart".to_string())
+            Some("uumail".to_string())
         };
         let field13: SecretTextOptional = if block.has(13) {
             Pickle::unpickle(stream)?
@@ -43449,7 +43449,7 @@ impl Default for NatsCoordinator {
             use_tls: false,
             allow_invalid_certs: false,
             auth_secret: Default::default(),
-            auth_username: Some("stalwart".to_string()),
+            auth_username: Some("uumail".to_string()),
             credentials: Default::default(),
         }
     }
@@ -45918,7 +45918,7 @@ impl Pickle for PostgreSqlStore {
         let field8: String = if block.has(8) {
             Pickle::unpickle(stream)?
         } else {
-            "stalwart".to_string()
+            "uumail".to_string()
         };
         let field9: Option<String> = if block.has(9) {
             if block.flag(4) {
@@ -45927,7 +45927,7 @@ impl Pickle for PostgreSqlStore {
                 None
             }
         } else {
-            Some("stalwart".to_string())
+            Some("uumail".to_string())
         };
         let field10: SecretKeyOptional = if block.has(10) {
             Pickle::unpickle(stream)?
@@ -45981,8 +45981,8 @@ impl Default for PostgreSqlStore {
             pool_recycling_method: PostgreSqlRecyclingMethod::Fast,
             host: Default::default(),
             port: 5432u64,
-            database: "stalwart".to_string(),
-            auth_username: Some("stalwart".to_string()),
+            database: "uumail".to_string(),
+            auth_username: Some("uumail".to_string()),
             auth_secret: Default::default(),
             options: Default::default(),
         }
@@ -57885,7 +57885,7 @@ impl Pickle for SpamSettings {
                 None
             }
         } else {
-            Some("https://github.com/stalwartlabs/spam-filter/releases/latest/download/spam-filter-rules.json.gz".to_string())
+            Some("https://github.com/uumaillabs/spam-filter/releases/latest/download/spam-filter-rules.json.gz".to_string())
         };
         let field8: u64 = if block.has(8) {
             Pickle::unpickle(stream)?
@@ -57947,7 +57947,7 @@ impl Default for SpamSettings {
             score_reject: Float::new(0.0f64),
             score_spam: Float::new(5.0f64),
             trust_replies: true,
-            spam_filter_rules_url: Some("https://github.com/stalwartlabs/spam-filter/releases/latest/download/spam-filter-rules.json.gz".to_string()),
+            spam_filter_rules_url: Some("https://github.com/uumaillabs/spam-filter/releases/latest/download/spam-filter-rules.json.gz".to_string()),
             max_body_text: 262144u64,
             max_attachment_text: 65536u64,
             max_message_text: 1048576u64,
@@ -64973,7 +64973,7 @@ impl Pickle for TracerLog {
         let field1: String = if block.has(1) {
             Pickle::unpickle(stream)?
         } else {
-            "stalwart.log".to_string()
+            "uumail.log".to_string()
         };
         let field2: LogRotateFrequency = if block.has(2) {
             Pickle::unpickle(stream)?
@@ -65019,7 +65019,7 @@ impl Default for TracerLog {
     fn default() -> Self {
         Self {
             path: Default::default(),
-            prefix: "stalwart.log".to_string(),
+            prefix: "uumail.log".to_string(),
             rotate: LogRotateFrequency::Daily,
             ansi: true,
             multiline: false,

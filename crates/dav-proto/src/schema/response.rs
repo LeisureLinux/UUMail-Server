@@ -21,7 +21,7 @@ pub struct MultiStatus {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct Response {
@@ -34,7 +34,7 @@ pub struct Response {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum ResponseType {
@@ -48,7 +48,7 @@ pub struct Status(pub StatusCode);
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(transparent)]
@@ -56,7 +56,7 @@ pub struct Location(pub Href);
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(transparent)]
@@ -67,7 +67,7 @@ pub struct SyncToken(pub String);
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(transparent)]
@@ -75,7 +75,7 @@ pub struct Href(pub String);
 
 #[derive(Debug, Default, Clone, PartialEq, Eq, Hash)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(transparent)]
@@ -89,7 +89,7 @@ pub struct MkColResponse {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct PropStat {
@@ -101,7 +101,7 @@ pub struct PropStat {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(transparent)]
@@ -126,7 +126,7 @@ pub struct ScheduleResponseItem {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct SupportedPrivilege {
@@ -138,7 +138,7 @@ pub struct SupportedPrivilege {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct Ace {
@@ -151,7 +151,7 @@ pub struct Ace {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum GrantDeny {
@@ -161,7 +161,7 @@ pub enum GrantDeny {
 
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum Principal {
@@ -177,7 +177,7 @@ pub enum Principal {
 
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct AclRestrictions {
@@ -189,7 +189,7 @@ pub struct AclRestrictions {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum RequiredPrincipal {
@@ -203,7 +203,7 @@ pub enum RequiredPrincipal {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct PrincipalSearchPropertySet {
@@ -213,7 +213,7 @@ pub struct PrincipalSearchPropertySet {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct PrincipalSearchProperty {
@@ -228,7 +228,7 @@ pub struct ErrorResponse {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum Condition {
@@ -239,7 +239,7 @@ pub enum Condition {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum BaseCondition {
@@ -272,7 +272,7 @@ pub enum BaseCondition {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct Resource {
@@ -282,7 +282,7 @@ pub struct Resource {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum CalCondition {
@@ -314,7 +314,7 @@ pub enum CalCondition {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum CardCondition {
@@ -452,7 +452,7 @@ impl Condition {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/dav-proto/src/schema/response/serde_impl.rs"]
+#[path = "../../../../../uumail-tests/unit/dav-proto/src/schema/response/serde_impl.rs"]
 mod serde_impl;

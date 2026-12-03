@@ -721,7 +721,7 @@ pub(crate) fn rule_sequence(rule: &MailRule) -> i32 {
     i32::try_from(rule.position).unwrap_or(i32::MAX)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/rules/map/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange/src/rules/map/tests.rs"]
 mod tests;

@@ -77,7 +77,7 @@ fn ends_with_ignore_case(value: &str, suffix: &str) -> bool {
         .is_some_and(|tail| tail.eq_ignore_ascii_case(suffix.as_bytes()))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/convert/mime/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange-proto/src/convert/mime/tests.rs"]
 mod tests;

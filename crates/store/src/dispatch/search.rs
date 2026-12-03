@@ -40,7 +40,7 @@ impl SearchStore {
     }
 
     pub async fn filter_account(&self, query: SearchQuery) -> trc::Result<RoaringBitmap> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_search_query();
 
         debug_assert!(query.comparators.is_empty());
@@ -171,7 +171,7 @@ impl SearchStore {
         debug_assert!(candidates.len() <= MAX_FILTER_CANDIDATES);
 
         if self.supports_candidate_filter() && has_external_filters_only(&query.filters) {
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             crate::dispatch::StoreOps::count_search_query();
 
             self.sub_query_candidates(query.index, &query.filters, candidates)
@@ -228,7 +228,7 @@ impl SearchStore {
     }
 
     pub async fn query_global(&self, query: SearchQuery) -> trc::Result<RoaringTreemap> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_search_query();
 
         match self {
@@ -243,7 +243,7 @@ impl SearchStore {
     }
 
     pub async fn index(&self, documents: Vec<IndexDocument>) -> trc::Result<()> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_search_index();
 
         match self {
@@ -258,7 +258,7 @@ impl SearchStore {
     }
 
     pub async fn unindex(&self, query: SearchQuery) -> trc::Result<u64> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_search_unindex();
 
         match self {

@@ -81,7 +81,7 @@ fn stub<'a>(
     Ok(RopRequest::Stub(id, body.get(..len).unwrap_or_default()))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange-proto/src/mapi/rop/requests/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/exchange-proto/src/mapi/rop/requests/tests.rs"]
 mod tests;

@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap/src/api/budget/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap/src/api/budget/tests.rs"]
 mod tests;
 
 use common::network::memory::{MEMORY_STEP, MemoryReservation, ReservationScope};

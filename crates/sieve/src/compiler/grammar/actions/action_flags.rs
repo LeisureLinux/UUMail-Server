@@ -12,7 +12,7 @@ use crate::compiler::{
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub(crate) struct EditFlags {
@@ -23,7 +23,7 @@ pub(crate) struct EditFlags {
 
 #[derive(Debug, Clone, PartialEq, Eq, Copy)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]

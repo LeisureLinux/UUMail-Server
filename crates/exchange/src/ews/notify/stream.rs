@@ -41,9 +41,9 @@ use tokio::time::{Instant, sleep_until};
 use utils::map::bitmap::Bitmap;
 
 const MAX_STREAM_SUBSCRIPTIONS: usize = 200;
-#[cfg(not(stalwart_tests))]
+#[cfg(not(uumail_tests))]
 const KEEPALIVE: Duration = Duration::from_secs(45);
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 const KEEPALIVE: Duration = Duration::from_secs(2);
 const TOO_MANY: &str = "A stream can carry at most 200 subscriptions.";
 const INVALID: &str = "Subscription is invalid.";

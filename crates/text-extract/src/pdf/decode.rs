@@ -201,7 +201,7 @@ fn read_params<'d>(dict: Dict<'d>, resolve: &impl Fn(Object<'d>) -> Object<'d>) 
     params
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/text-extract/src/pdf/decode/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/text-extract/src/pdf/decode/tests.rs"]
 mod tests;

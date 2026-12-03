@@ -166,7 +166,7 @@ impl RopContext<'_, '_> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/table/collapse/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/exchange/src/mapi/emsmdb/table/collapse/tests.rs"]
 mod tests;

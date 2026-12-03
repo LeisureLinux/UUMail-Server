@@ -460,7 +460,7 @@ fn add(value: &mut Vec<u8>, param: &[u8]) {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/fdb/src/client/commit_buffer/write_index/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/fdb/src/client/commit_buffer/write_index/tests.rs"]
 mod tests;

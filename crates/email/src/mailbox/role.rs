@@ -64,7 +64,7 @@ impl Display for RoleChangeError {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/email/src/mailbox/role/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/email/src/mailbox/role/tests.rs"]
 mod tests;

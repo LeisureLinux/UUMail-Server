@@ -23,7 +23,7 @@ import { bindQueryClientToAuth, queryClient } from './data/queryClient';
 
 (() => {
   try {
-    const persisted = localStorage.getItem('stalwart-ui');
+    const persisted = localStorage.getItem('uumail-ui');
     if (persisted) {
       const parsed = JSON.parse(persisted);
       const theme = parsed?.state?.theme;

@@ -31,7 +31,7 @@ pub use peer::{FrameSize, PeerStats};
 pub use protocol::ProtocolVersion;
 pub use request::{Peer, PendingReply, QueuedFrame, Request};
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/transport/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/transport/tests.rs"]
 mod tests;

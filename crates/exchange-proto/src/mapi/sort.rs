@@ -112,7 +112,7 @@ impl<'a> SortOrderSet<'a> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/mapi/sort/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/mapi/sort/tests.rs"]
 mod tests;

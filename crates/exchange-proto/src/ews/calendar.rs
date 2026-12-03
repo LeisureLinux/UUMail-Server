@@ -928,7 +928,7 @@ fn date_of(minutes: u32) -> Option<XsDate> {
     })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/ews/calendar/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/ews/calendar/tests.rs"]
 mod tests;

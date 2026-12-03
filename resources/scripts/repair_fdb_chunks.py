@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Repair orphaned value chunks in a Stalwart FoundationDB data store.
+Repair orphaned value chunks in a UUMail FoundationDB data store.
 
 Values larger than 100000 bytes are split across a base key and one key per
 extra chunk, suffixed with a single byte: `key`, `key || 0x00`, `key || 0x01`,
@@ -32,7 +32,7 @@ Two cases are handled:
     the live chunk count has to be worked out. Two independent methods must
     agree before anything is deleted: chunk sizes, since every chunk of a live
     value except the last is exactly 100000 bytes, and the trailing xxh3
-    checksum that Stalwart archives carry. Records where they disagree, or
+    checksum that UUMail archives carry. Records where they disagree, or
     where neither applies, are left untouched and reported.
 
 Each repair re-reads the record and deletes inside a single transaction, so a
@@ -48,7 +48,7 @@ Usage:
     python repair_fdb_chunks.py --cluster-file /etc/foundationdb/fdb.cluster
     python repair_fdb_chunks.py --cluster-file /etc/foundationdb/fdb.cluster --commit
 
-Stop Stalwart before running with --commit.
+Stop UUMail before running with --commit.
 """
 
 # SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <contact@freelamp.com>
@@ -354,7 +354,7 @@ def scan_subspace(db, subspace, label, commit, verbose, stats):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Repair orphaned value chunks in a Stalwart FoundationDB store"
+        description="Repair orphaned value chunks in a UUMail FoundationDB store"
     )
     parser.add_argument("--cluster-file", help="Path to fdb.cluster")
     parser.add_argument(
@@ -392,7 +392,7 @@ def main():
     if not args.commit:
         print("DRY RUN. No key will be deleted. Pass --commit to apply the repair.\n")
     else:
-        print("COMMIT MODE. Orphaned chunks will be deleted. Stalwart must be stopped.\n")
+        print("COMMIT MODE. Orphaned chunks will be deleted. UUMail must be stopped.\n")
 
     stats = Stats()
     for subspace, label in sorted(selected.items()):

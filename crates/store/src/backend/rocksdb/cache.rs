@@ -43,7 +43,7 @@ fn cache_size_for(memory: Option<u64>) -> u64 {
     })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/rocksdb/cache/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/rocksdb/cache/tests.rs"]
 mod tests;

@@ -847,7 +847,7 @@ impl<T> SpamFilterAction<T> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/config/mailstore/spamfilter/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/config/mailstore/spamfilter/tests.rs"]
 mod tests;

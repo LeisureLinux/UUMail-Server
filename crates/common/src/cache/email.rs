@@ -820,7 +820,7 @@ impl IdIndex {
         self.chunks().map(|chunk| (&chunk.data[..], chunk.len))
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn iter(&self) -> impl Iterator<Item = (u32, u32)> + '_ {
         self.chunks()
             .flat_map(IndexChunk::pairs)
@@ -1922,7 +1922,7 @@ impl<'x> MessageRef<'x> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/cache/email/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/cache/email/tests.rs"]
 mod tests;

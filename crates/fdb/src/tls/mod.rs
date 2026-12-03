@@ -143,7 +143,7 @@ fn load(sources: &Sources) -> Result<TlsConnector, TlsError> {
     Ok(TlsConnector::from(Arc::new(config)))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/tls/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/tls/tests.rs"]
 pub(crate) mod tests;

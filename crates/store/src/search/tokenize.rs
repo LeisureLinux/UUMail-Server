@@ -73,7 +73,7 @@ pub(crate) fn zigzag(value: i64) -> u64 {
     (value.wrapping_shl(1) ^ (value >> 63)) as u64
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/search/tokenize/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/search/tokenize/tests.rs"]
 mod tests;

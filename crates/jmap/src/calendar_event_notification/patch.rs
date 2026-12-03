@@ -103,7 +103,7 @@ impl PatchPointer for String {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap/src/calendar_event_notification/patch/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap/src/calendar_event_notification/patch/tests.rs"]
 mod tests;

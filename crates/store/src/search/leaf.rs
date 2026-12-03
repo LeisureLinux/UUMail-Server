@@ -327,7 +327,7 @@ pub(crate) fn is_leaf(filter: &SearchFilter) -> bool {
     )
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/search/leaf/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/search/leaf/tests.rs"]
 mod tests;

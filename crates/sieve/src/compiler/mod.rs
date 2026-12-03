@@ -80,7 +80,7 @@ impl Default for Compiler {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -112,7 +112,7 @@ impl From<StringConstant> for RawValue {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(transparent)]
@@ -134,7 +134,7 @@ impl ConstantId {
 
 #[derive(Debug, Clone)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct Regex {
@@ -143,12 +143,12 @@ pub struct Regex {
 
 #[derive(Debug, Clone)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct Glob {
     #[cfg_attr(
-        any(all(test, stalwart_tests), feature = "serde"),
+        any(all(test, uumail_tests), feature = "serde"),
         serde(skip, default)
     )]
     pub(crate) glob: CompiledGlob,
@@ -157,7 +157,7 @@ pub struct Glob {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -173,7 +173,7 @@ pub enum VariableType {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct Transform {
@@ -183,12 +183,12 @@ pub struct Transform {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct HeaderVariable<'x> {
     #[cfg_attr(
-        any(all(test, stalwart_tests), feature = "serde"),
+        any(all(test, uumail_tests), feature = "serde"),
         serde(deserialize_with = "deserialize_header_names")
     )]
     pub name: Box<[HeaderName<'x>]>,
@@ -197,7 +197,7 @@ pub struct HeaderVariable<'x> {
     pub index_part: i32,
 }
 
-#[cfg(any(all(test, stalwart_tests), feature = "serde"))]
+#[cfg(any(all(test, uumail_tests), feature = "serde"))]
 fn deserialize_header_names<'de, 'x, D: serde::Deserializer<'de>>(
     deserializer: D,
 ) -> Result<Box<[HeaderName<'x>]>, D::Error> {
@@ -207,7 +207,7 @@ fn deserialize_header_names<'de, 'x, D: serde::Deserializer<'de>>(
 
 #[derive(Debug, Clone, PartialEq, Eq, Copy)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -220,7 +220,7 @@ pub enum MessagePart {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -238,7 +238,7 @@ pub enum HeaderPart {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -250,7 +250,7 @@ pub enum ContentTypePart {
 
 #[derive(Debug, Clone, PartialEq, Eq, Copy)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -272,7 +272,7 @@ pub enum ReceivedPart {
 
 #[derive(Debug, Clone, PartialEq, Eq, Copy)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -284,7 +284,7 @@ pub enum ReceivedHostname {
 
 #[derive(Debug, Clone, Copy)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -338,7 +338,7 @@ impl ReceivedPart {
 }
 
 impl Number {
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub fn to_float(&self) -> f64 {
         match self {
             Number::Integer(i) => *i as f64,
@@ -693,7 +693,7 @@ impl Display for RuntimeError {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/sieve/src/compiler/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/sieve/src/compiler/tests.rs"]
 mod tests;

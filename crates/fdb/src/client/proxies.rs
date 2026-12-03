@@ -138,7 +138,7 @@ impl ProxySet {
         self.tls
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(super) fn grv_only(grv: Box<[ProxyEndpoint]>) -> Self {
         ProxySet {
             tls: false,
@@ -371,7 +371,7 @@ impl Sample {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/proxies/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/proxies/tests.rs"]
 mod tests;

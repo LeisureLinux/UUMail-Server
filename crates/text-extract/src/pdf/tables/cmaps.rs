@@ -77,7 +77,7 @@ impl PredefinedCmap {
         CMAPS.find(name).map(Self)
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn name(self) -> &'static str {
         CMAPS.get(self.0).unwrap_or_default()
     }

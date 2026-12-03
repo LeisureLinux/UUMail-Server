@@ -188,7 +188,7 @@ fn minutes(text: &str) -> Option<u16> {
     Some(hour * MINUTES_PER_HOUR + minute)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/convert/work_hours/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/convert/work_hours/tests.rs"]
 mod tests;

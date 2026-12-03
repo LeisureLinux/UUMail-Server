@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """List the S3 object keys of every blob that is still actively linked.
 
-Stalwart reference-counts blobs through link entries kept in the data store
+UUMail reference-counts blobs through link entries kept in the data store
 under the SUBSPACE_BLOB_LINK subspace (the PostgreSQL table named "k"). A blob
 is garbage-collectable once it has no surviving link; this tool reports the
 opposite set: the S3 keys of blobs that are still referenced, so they can be
@@ -116,9 +116,9 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--host", default=os.environ.get("PGHOST", "localhost"))
     ap.add_argument("--port", type=int, default=int(os.environ.get("PGPORT", "5432")))
-    ap.add_argument("--user", default=os.environ.get("PGUSER", "stalwart"))
-    ap.add_argument("--password", default=os.environ.get("PGPASSWORD", "stalwart"))
-    ap.add_argument("--dbname", default=os.environ.get("PGDATABASE", "stalwart"))
+    ap.add_argument("--user", default=os.environ.get("PGUSER", "uumail"))
+    ap.add_argument("--password", default=os.environ.get("PGPASSWORD", "uumail"))
+    ap.add_argument("--dbname", default=os.environ.get("PGDATABASE", "uumail"))
     ap.add_argument("--table", default="k",
                     help="SUBSPACE_BLOB_LINK table name (default: k)")
     ap.add_argument("--prefix", default="",

@@ -130,12 +130,12 @@ impl EmailSet for Server {
 
         // Obtain import access token
         let import_access_token = if account_id != access_token.account_id() {
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             {
                 AccessToken::from_id_maybe_invalid(account_id).into()
             }
 
-            #[cfg(not(stalwart_tests))]
+            #[cfg(not(uumail_tests))]
             {
                 use common::auth::BuildAccessToken;
                 self.access_token(account_id)
@@ -757,7 +757,7 @@ impl EmailSet for Server {
                                 }
 
                                 // In test, sort headers to avoid randomness
-                                #[cfg(stalwart_tests)]
+                                #[cfg(uumail_tests)]
                                 {
                                     headers.sort_unstable_by(|a, b| match a.0.cmp(&b.0) {
                                         std::cmp::Ordering::Equal => a.1.cmp(&b.1),
@@ -1045,7 +1045,7 @@ impl EmailSet for Server {
             }
 
             // In test, sort headers to avoid randomness
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             {
                 builder
                     .headers

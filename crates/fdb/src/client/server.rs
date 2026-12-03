@@ -300,7 +300,7 @@ impl ServerRegistry {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/server/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/server/tests.rs"]
 mod tests;

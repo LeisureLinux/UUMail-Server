@@ -44,7 +44,7 @@ impl<'a> From<(&'a [u8], &'a [u8])> for KeyValue<'a> {
 }
 
 impl RangePage {
-    #[cfg_attr(not(all(test, stalwart_tests)), expect(dead_code))]
+    #[cfg_attr(not(all(test, uumail_tests)), expect(dead_code))]
     pub(crate) fn new(reply: &Bytes, rows: KeyValues<'_>) -> Result<RangePage, DecodeError> {
         KeyValuesBuf::new(reply, rows).map(|rows| RangePage { rows })
     }
@@ -81,7 +81,7 @@ impl RangePage {
 }
 
 impl KeyPage {
-    #[cfg_attr(not(all(test, stalwart_tests)), expect(dead_code))]
+    #[cfg_attr(not(all(test, uumail_tests)), expect(dead_code))]
     pub(crate) fn new(reply: &Bytes, rows: KeyValues<'_>) -> Result<KeyPage, DecodeError> {
         KeyValuesBuf::new(reply, rows).map(|rows| KeyPage { rows })
     }
@@ -178,7 +178,7 @@ impl ExactSizeIterator for RangeKeys<'_> {}
 
 impl FusedIterator for RangeKeys<'_> {}
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/api/page/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/api/page/tests.rs"]
 mod tests;

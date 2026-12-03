@@ -415,7 +415,7 @@ impl PropertyClass for ICalendarProperty {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/calendar/compare/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/groupware/src/calendar/compare/tests.rs"]
 mod tests;

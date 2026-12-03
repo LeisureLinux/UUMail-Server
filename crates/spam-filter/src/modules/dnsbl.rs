@@ -13,7 +13,7 @@ use common::{
 };
 use compact_str::{CompactString, ToCompactString};
 use mail_auth::dns::ToFqdn;
-#[cfg(not(stalwart_tests))]
+#[cfg(not(uumail_tests))]
 use mail_auth::hickory_resolver::{
     net::{DnsError, NetError},
     proto::rr::{Name, RData},
@@ -25,7 +25,7 @@ use std::{
 use store::xxhash_rust::xxh3::xxh3_64;
 use trc::SpamEvent;
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 use test_support::resolve_zone;
 
 const MAX_NEGATIVE_TTL: u32 = 3600;
@@ -155,7 +155,7 @@ async fn dnsbl_codes(
         Zone::Lookup(zone) => zone,
     };
 
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     {
         if zone.contains(".11.20.") {
             let parts = zone.split('.').collect::<Vec<_>>();
@@ -242,7 +242,7 @@ fn spread_expiry(zone: &str, start: Instant, expires: Instant) -> Instant {
             / EXPIRY_SPREAD_STEPS
 }
 
-#[cfg(not(stalwart_tests))]
+#[cfg(not(uumail_tests))]
 async fn resolve_zone(server: &Server, zone: &str) -> Result<DnsblAnswer, CompactString> {
     let name = Name::from_str_relaxed(zone).map_err(|err| err.to_compact_string())?;
 
@@ -301,12 +301,12 @@ async fn dnsbl_tag(
         .flatten()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/spam-filter/src/modules/dnsbl/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/spam-filter/src/modules/dnsbl/tests.rs"]
 mod tests;
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/spam-filter/src/modules/dnsbl/test_support.rs"]
+#[path = "../../../../../uumail-tests/unit/spam-filter/src/modules/dnsbl/test_support.rs"]
 mod test_support;

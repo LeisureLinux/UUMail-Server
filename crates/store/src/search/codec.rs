@@ -347,12 +347,12 @@ pub(crate) fn parse_block_id(key: &[u8]) -> Option<u16> {
         .map(u16::from_be_bytes)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/search/codec/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/search/codec/tests.rs"]
 mod tests;
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/search/codec/test_support.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/search/codec/test_support.rs"]
 mod test_support;

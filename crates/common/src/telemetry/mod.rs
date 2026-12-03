@@ -88,7 +88,7 @@ impl TelemetrySubscriberType {
     }
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/telemetry/test_support.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/telemetry/test_support.rs"]
 mod test_support;

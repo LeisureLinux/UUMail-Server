@@ -13,9 +13,9 @@ mod registry;
 mod view;
 mod xml;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/types/src/metadata/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/types/src/metadata/tests.rs"]
 mod tests;
 
 pub use builder::{EncodedMetadata, MetadataBuilder, MetadataEdit, STORAGE_TRAILER_CAPACITY};

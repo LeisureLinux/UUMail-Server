@@ -406,7 +406,7 @@ fn utf16_to_box(value: Utf16Le<'_>) -> Box<str> {
     text.into_boxed_str()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/mapi/prop/value/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange-proto/src/mapi/prop/value/tests.rs"]
 mod tests;

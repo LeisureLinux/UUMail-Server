@@ -720,7 +720,7 @@ name = "calcard"
 version = "26.12.1"
 dependencies = [
  "ahash",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "hashify",
  "insta",
  "jiff 1.0.3",
@@ -912,7 +912,7 @@ dependencies = [
  "decancer",
  "directory",
  "dns-update",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "futures",
  "hashify",
  "hickory-proto",
@@ -1246,7 +1246,7 @@ dependencies = [
  "aes 0.9.4",
  "aws-lc-rs",
  "ed448-goldilocks",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "hashify",
  "mail-parser",
  "memchr",
@@ -1664,7 +1664,7 @@ dependencies = [
  "argon2",
  "compact_str",
  "deadpool",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "form_urlencoded",
  "hashify",
  "jsonwebtoken",
@@ -1727,7 +1727,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "449f145d67f3ba8bb259a39bff53ea4c24d98e6689625ee9427d839b5403257e"
 dependencies = [
  "aws-lc-rs",
- "encodify",
+ "encodify 1.0.3 (registry+https://github.com/rust-lang/crates.io-index)",
  "hex",
  "hickory-net",
  "hickory-proto",
@@ -1832,7 +1832,7 @@ dependencies = [
  "common",
  "compact_str",
  "crypto",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "groupware",
  "hashify",
  "jmap-tools",
@@ -1866,6 +1866,15 @@ name = "encodify"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ab7f638cb35e10aa08efd439d11ddcbeef7d52dd987c4956a6ff2cc1061020f3"
+dependencies = [
+ "memchr",
+ "simdutf8",
+]
+
+[[package]]
+name = "encodify"
+version = "1.0.3"
+source = "git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1#70839d753e18942952272bcadf0b94b9225062d0"
 dependencies = [
  "memchr",
  "simdutf8",
@@ -1986,7 +1995,7 @@ dependencies = [
  "calcard",
  "compact_str",
  "crc32fast",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "hashbrown 0.17.2",
  "hashify",
  "html5ever",
@@ -2632,7 +2641,7 @@ checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
 [[package]]
 name = "hickory-net"
 version = "0.26.3"
-source = "git+https://github.com/stalwartlabs/hickory-dns?branch=stalwart%2F0.26#f8b92b17fa6c7d09a6959672592106ca1410937b"
+source = "git+https://github.com/LeisureLinux/hickory-dns?branch=uumail%2F0.26#f8b92b17fa6c7d09a6959672592106ca1410937b"
 dependencies = [
  "async-trait",
  "aws-lc-rs",
@@ -2667,7 +2676,7 @@ dependencies = [
 [[package]]
 name = "hickory-proto"
 version = "0.26.3"
-source = "git+https://github.com/stalwartlabs/hickory-dns?branch=stalwart%2F0.26#f8b92b17fa6c7d09a6959672592106ca1410937b"
+source = "git+https://github.com/LeisureLinux/hickory-dns?branch=uumail%2F0.26#f8b92b17fa6c7d09a6959672592106ca1410937b"
 dependencies = [
  "aws-lc-rs",
  "bitflags",
@@ -2690,7 +2699,7 @@ dependencies = [
 [[package]]
 name = "hickory-resolver"
 version = "0.26.3"
-source = "git+https://github.com/stalwartlabs/hickory-dns?branch=stalwart%2F0.26#f8b92b17fa6c7d09a6959672592106ca1410937b"
+source = "git+https://github.com/LeisureLinux/hickory-dns?branch=uumail%2F0.26#f8b92b17fa6c7d09a6959672592106ca1410937b"
 dependencies = [
  "cfg-if",
  "futures-util",
@@ -2791,7 +2800,7 @@ dependencies = [
  "dav",
  "directory",
  "email",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "exchange",
  "flate2",
  "form-data",
@@ -3258,7 +3267,7 @@ dependencies = [
  "compact_str",
  "directory",
  "email",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "imap_proto",
  "mail-parser",
  "nlp",
@@ -3279,7 +3288,7 @@ version = "26.12.1"
 dependencies = [
  "ahash",
  "compact_str",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "hashify",
  "itoa",
  "jiff 1.0.3",
@@ -3582,7 +3591,7 @@ dependencies = [
  "crypto",
  "directory",
  "email",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "futures-util",
  "groupware",
  "hashify",
@@ -3639,7 +3648,7 @@ dependencies = [
  "ahash",
  "calcard",
  "compact_str",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "hashify",
  "jmap-tools",
  "mail-parser",
@@ -3945,7 +3954,7 @@ dependencies = [
 [[package]]
 name = "librocksdb-sys"
 version = "0.19.0+11.8.1"
-source = "git+https://github.com/stalwartlabs/rust-rocksdb?branch=stalwart%2F0.25#f6169ca36d74c15637f8c6396c34e82aa73d0d47"
+source = "git+https://github.com/LeisureLinux/rust-rocksdb?branch=uumail%2F0.25#f6169ca36d74c15637f8c6396c34e82aa73d0d47"
 dependencies = [
  "bindgen",
  "bzip2-sys",
@@ -4091,7 +4100,7 @@ checksum = "0dbef8e085ffe0a2c2c7c4aaf7bbb2b38c2484a2167f704e3799ef93cfe9d5fe"
 dependencies = [
  "aws-lc-rs",
  "aws-lc-sys",
- "encodify",
+ "encodify 1.0.3 (registry+https://github.com/rust-lang/crates.io-index)",
  "getrandom 0.2.17",
  "getrandom 0.4.3",
  "hashify",
@@ -4114,7 +4123,7 @@ version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "aca3ad941e4c466402151719d6b4cea4bdfcb212b11e5970afa75e7d28c6502a"
 dependencies = [
- "encodify",
+ "encodify 1.0.3 (registry+https://github.com/rust-lang/crates.io-index)",
  "gethostname",
  "web-time",
 ]
@@ -4125,7 +4134,7 @@ version = "1.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2e57f7caaeb0071026b4be388c81e9c253853d9ed072a3061d425ef1c1b1b569"
 dependencies = [
- "encodify",
+ "encodify 1.0.3 (registry+https://github.com/rust-lang/crates.io-index)",
  "encoding_rs",
  "hashify",
  "memchr",
@@ -4141,7 +4150,7 @@ dependencies = [
  "compact_str",
  "directory",
  "email",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "imap_proto",
  "jmap_proto",
  "registry",
@@ -5119,7 +5128,7 @@ dependencies = [
  "compact_str",
  "directory",
  "email",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "itoa",
  "memchr",
  "registry",
@@ -6175,7 +6184,7 @@ dependencies = [
  "aws-lc-rs",
  "bytes",
  "crc-fast",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "hashify",
  "jiff 1.0.3",
  "md5",
@@ -6681,7 +6690,7 @@ dependencies = [
  "ahash",
  "bumpalo",
  "calcard",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "evalexpr",
  "fancy-regex 0.20.2",
  "hashbrown 0.17.2",
@@ -6805,7 +6814,7 @@ dependencies = [
  "crypto",
  "directory",
  "email",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "hashify",
  "mail-auth",
  "mail-builder",
@@ -7079,7 +7088,7 @@ dependencies = [
  "compact_str",
  "deadpool",
  "deadpool-postgres",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "fdb",
  "flate2",
  "foundationdb",
@@ -7260,7 +7269,7 @@ version = "26.12.1"
 dependencies = [
  "ahash",
  "bytes",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "hashify",
  "http 1.5.0",
  "http-body-util",
@@ -7724,7 +7733,7 @@ version = "26.12.1"
 dependencies = [
  "ahash",
  "compact_str",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "event_macro",
  "hashify",
  "itoa",
@@ -7807,7 +7816,7 @@ version = "26.12.1"
 dependencies = [
  "blake3",
  "compact_str",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "hashify",
  "jmap-tools",
  "memchr",
@@ -8025,7 +8034,7 @@ dependencies = [
  "arcstr",
  "aws-lc-rs",
  "compact_str",
- "encodify",
+ "encodify 1.0.3 (git+https://github.com/LeisureLinux/encodify?tag=v1.0.3-uumail1)",
  "form_urlencoded",
  "futures",
  "hashify",
@@ -9288,8 +9297,7 @@ dependencies = [
 [[package]]
 name = "zxcvbn"
 version = "3.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f9eaee90f4a795d1eb4ba6c51e1c1721d4784d550e8efa7b2600f29c867365e0"
+source = "git+https://github.com/LeisureLinux/zxcvbn-rs?tag=v3.1.1-uumail1#1d0bff937bc36e38d9507581b60958d1fcf09874"
 dependencies = [
  "chrono",
  "derive_builder",

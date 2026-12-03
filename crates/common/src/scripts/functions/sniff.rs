@@ -108,7 +108,7 @@ fn trim_byte_order_marks(mut bytes: &[u8]) -> &[u8] {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/scripts/functions/sniff/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/scripts/functions/sniff/tests.rs"]
 mod tests;

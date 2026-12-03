@@ -173,7 +173,7 @@ fn organization() -> trc::Result<OrgDn> {
     })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange/src/ews/item/bulk/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/exchange/src/ews/item/bulk/tests.rs"]
 mod tests;

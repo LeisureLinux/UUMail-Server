@@ -148,7 +148,7 @@ pub fn read_canonical_borrowed(b: &[u8]) -> Option<(PropValue<'_>, &[u8])> {
     r.is_empty().then_some((value, rest))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/mapi/prop/canonical/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange-proto/src/mapi/prop/canonical/tests.rs"]
 mod tests;

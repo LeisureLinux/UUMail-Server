@@ -175,7 +175,7 @@ impl SeenId {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/email/src/sieve/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/email/src/sieve/tests.rs"]
 mod tests;

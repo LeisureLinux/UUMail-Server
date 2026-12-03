@@ -1246,7 +1246,7 @@ async fn copy_container(
     new_name: &str,
     remove_source: bool,
 ) -> crate::Result<HttpResponse> {
-    #[cfg(not(any(feature = "dev_mode", stalwart_tests)))]
+    #[cfg(not(any(feature = "dev_mode", uumail_tests)))]
     if remove_source && server.default_calendar_id(from_account_id).await? == Some(from_document_id)
     {
         return Err(DavError::Condition(crate::DavErrorCondition::new(

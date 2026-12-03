@@ -63,7 +63,7 @@ impl Default for FontCache {
 impl FontId {
     pub(crate) const STANDARD: FontId = FontId(u32::MAX);
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) const FIRST: FontId = FontId(0);
 }
 

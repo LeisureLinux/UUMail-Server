@@ -1089,7 +1089,7 @@ fn is_valid_uid(uid: &str) -> bool {
     !uid.is_empty() && uid.len() <= MAX_UID_LEN && !uid.chars().any(char::is_control)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/eas/sync/groupware_write/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange/src/eas/sync/groupware_write/tests.rs"]
 mod tests;

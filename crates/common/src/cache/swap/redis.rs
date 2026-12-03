@@ -381,7 +381,7 @@ fn unsupported() -> trc::Error {
         .details("The cache swap tier requires a UUMail Keep or Redis in-memory store")
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/cache/swap/redis/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/cache/swap/redis/tests.rs"]
 mod tests;

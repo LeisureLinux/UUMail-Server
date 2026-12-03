@@ -30,7 +30,7 @@ pub(super) struct WindowedWalk {
 
 pub(super) enum TextSource<'x> {
     Store(&'x Server),
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     Fake(&'x super::tests::FakeText),
 }
 
@@ -48,7 +48,7 @@ pub(super) struct TextWindow {
     last_matched: u64,
     windows: u32,
     missed: u32,
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     resolve_after: Option<u32>,
 }
 
@@ -71,7 +71,7 @@ impl TextSource<'_> {
                 .filter_candidates(query, candidates)
                 .await
                 .caused_by(trc::location!()),
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, uumail_tests))]
             TextSource::Fake(text) => Ok(text.filter_candidates(query, candidates)),
         }
     }
@@ -83,7 +83,7 @@ impl TextSource<'_> {
                 .filter_account(query)
                 .await
                 .caused_by(trc::location!()),
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, uumail_tests))]
             TextSource::Fake(text) => Ok(text.filter_account(&query)),
         }
     }
@@ -113,12 +113,12 @@ impl TextWindow {
             last_matched: 0,
             windows: 0,
             missed: 0,
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, uumail_tests))]
             resolve_after: None,
         }
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub fn reschedule(&mut self, first_window: usize, growth: usize, resolve_after: u32) {
         self.window = first_window.max(1);
         self.growth = growth.max(1);
@@ -142,7 +142,7 @@ impl TextWindow {
         if emitted as u64 >= self.wanted {
             return WindowStep::Done;
         }
-        #[cfg(all(test, stalwart_tests))]
+        #[cfg(all(test, uumail_tests))]
         if let Some(windows) = self.resolve_after {
             self.window = self.window.saturating_mul(self.growth);
             return if self.windows >= windows {

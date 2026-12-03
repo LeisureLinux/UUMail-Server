@@ -344,7 +344,7 @@ struct ServiceAccountTokenUri<'x> {
     token_uri: Option<Cow<'x, str>>,
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/jmap/src/registry/mapping/domain/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/jmap/src/registry/mapping/domain/tests.rs"]
 mod tests;

@@ -934,7 +934,7 @@ DQUOTE         =  %x22 ; " (Double Quote)
 
 */
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/imap-proto/src/receiver/tests.rs"]
+#[path = "../../../../uumail-tests/unit/imap-proto/src/receiver/tests.rs"]
 mod tests;

@@ -16,9 +16,9 @@ mod decode;
 mod layout;
 mod vt;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/wire/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/wire/tests.rs"]
 mod tests;
 
 pub use api::{

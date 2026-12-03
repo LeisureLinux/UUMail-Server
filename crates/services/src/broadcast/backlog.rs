@@ -437,7 +437,7 @@ fn event_cost(event: &BroadcastEvent) -> usize {
         }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/services/src/broadcast/backlog/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/services/src/broadcast/backlog/tests.rs"]
 mod tests;

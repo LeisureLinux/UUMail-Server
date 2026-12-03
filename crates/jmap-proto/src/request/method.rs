@@ -68,7 +68,7 @@ impl MethodObject {
             MethodObject::AddressBook | MethodObject::ContactCard => Capability::Contacts,
             MethodObject::FileNode => Capability::FileNode,
             MethodObject::Mdn => Capability::Mdn,
-            MethodObject::Registry(_) => Capability::Stalwart,
+            MethodObject::Registry(_) => Capability::UUMail,
         }
     }
 }

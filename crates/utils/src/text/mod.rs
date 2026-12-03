@@ -14,9 +14,9 @@ mod segments;
 mod set;
 mod split;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/utils/src/text/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/utils/src/text/tests.rs"]
 mod tests;
 
 pub use case::{CaseChange, lowercase, uppercase};

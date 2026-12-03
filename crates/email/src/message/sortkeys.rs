@@ -558,7 +558,7 @@ fn sort_key<const N: usize>(values: [&str; N]) -> String {
     sort_key
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/email/src/message/sortkeys/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/email/src/message/sortkeys/tests.rs"]
 mod tests;

@@ -753,7 +753,7 @@ static POW10: [f64; 309] = [
     1e299, 1e300, 1e301, 1e302, 1e303, 1e304, 1e305, 1e306, 1e307, 1e308,
 ];
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-tools/src/json/parser/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-tools/src/json/parser/tests.rs"]
 mod tests;

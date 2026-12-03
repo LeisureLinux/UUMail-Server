@@ -109,7 +109,7 @@ fn extract_email_from_jwt(token: &str) -> Option<String> {
     .find(|v| v.contains('@'))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/directory/src/core/sasl/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/directory/src/core/sasl/tests.rs"]
 mod tests;

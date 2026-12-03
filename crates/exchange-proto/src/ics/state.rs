@@ -241,7 +241,7 @@ fn covers(after: &IdSet, before: &IdSet, sent: &IdSet) -> bool {
     before.is_subset_of(after) && sent.is_subset_of(after)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/ics/state/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/ics/state/tests.rs"]
 mod tests;

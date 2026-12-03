@@ -286,7 +286,7 @@ impl NameBuf {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 pub(super) fn all_names() -> Vec<String> {
     let mut names = Vec::with_capacity(GLYPH_VALUES.len());
     let mut buf = NameBuf::new();

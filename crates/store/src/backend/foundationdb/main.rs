@@ -218,7 +218,7 @@ fn phase_name(phase: ConnectPhase) -> &'static str {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/foundationdb/config.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/foundationdb/config.rs"]
 mod tests;

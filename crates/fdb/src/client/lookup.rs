@@ -268,7 +268,7 @@ fn datacenter_id<'a>(locality: &Locality<'a>) -> Result<Option<&'a [u8]>, Decode
     Ok(None)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/lookup/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/lookup/tests.rs"]
 mod tests;

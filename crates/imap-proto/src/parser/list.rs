@@ -222,7 +222,7 @@ impl ReturnOption {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/imap-proto/src/parser/list/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/imap-proto/src/parser/list/tests.rs"]
 mod tests;

@@ -90,7 +90,7 @@ impl CalendarDeleteRequestHandler for Server {
 
         if delete_resource.is_container() {
             // Deleting the default calendar is not allowed
-            #[cfg(not(any(feature = "dev_mode", stalwart_tests)))]
+            #[cfg(not(any(feature = "dev_mode", uumail_tests)))]
             if self.default_calendar_id(account_id).await? == Some(document_id) {
                 return Err(DavError::Condition(crate::DavErrorCondition::new(
                     StatusCode::FORBIDDEN,

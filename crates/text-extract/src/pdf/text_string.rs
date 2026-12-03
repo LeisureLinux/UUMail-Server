@@ -67,7 +67,7 @@ fn push_utf16(units: impl Iterator<Item = u16>, out: &mut String) {
     out.extend(char::decode_utf16(filtered).map(|ch| ch.unwrap_or(char::REPLACEMENT_CHARACTER)));
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/text-extract/src/pdf/text_string/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/text-extract/src/pdf/text_string/tests.rs"]
 mod tests;

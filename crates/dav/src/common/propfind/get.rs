@@ -654,7 +654,7 @@ fn is_discover_only(readable: Option<&RoaringBitmap>, item: &DavResourcePath<'_>
     readable.is_some_and(|readable| !readable.contains(item.document_id()))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/dav/src/common/propfind/get/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/dav/src/common/propfind/get/tests.rs"]
 mod tests;

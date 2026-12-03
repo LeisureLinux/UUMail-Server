@@ -11,7 +11,7 @@ pub mod tokenizer;
 
 #[derive(Debug, PartialEq, Clone)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -51,7 +51,7 @@ impl Expression {
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -75,7 +75,7 @@ pub(crate) enum BinaryOperator {
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]

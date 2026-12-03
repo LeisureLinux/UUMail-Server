@@ -99,7 +99,7 @@ fn merge_state(states: &mut VecMap<DataType, State>, data_type: DataType, change
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/services/src/state_manager/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/services/src/state_manager/tests.rs"]
 mod tests;

@@ -483,7 +483,7 @@ pub fn reply_class(calendar: Option<&str>) -> &'static str {
     method_class(Some(&ICalendarMethod::Reply), partstat).unwrap_or(props::CLASS_RESP_TENT)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/convert/ical/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange-proto/src/convert/ical/tests.rs"]
 mod tests;

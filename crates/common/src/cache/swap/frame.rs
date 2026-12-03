@@ -86,7 +86,7 @@ impl<'x> SwapFrame<'x> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/cache/swap/frame/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/cache/swap/frame/tests.rs"]
 mod tests;

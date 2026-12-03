@@ -170,7 +170,7 @@ pub(crate) use commit_limits::commit_backoff;
 pub(crate) use commit_limits::exhausted;
 
 #[cfg(all(
-    stalwart_tests,
+    uumail_tests,
     any(
         feature = "rocks",
         feature = "postgres",
@@ -197,7 +197,7 @@ pub(crate) use new_key::{NewKeyAsserts, insert_follows};
     feature = "foundation",
     feature = "sqlite"
 ))]
-#[cfg_attr(stalwart_tests, path = ".")]
+#[cfg_attr(uumail_tests, path = ".")]
 mod commit_limits {
     #[cfg(any(feature = "postgres", feature = "mysql"))]
     use crate::{Fetch, ITERATE_BATCH_GROWTH};
@@ -206,14 +206,14 @@ mod commit_limits {
 
     const PRODUCTION_MAX_COMMIT_ATTEMPTS: u32 = 24;
 
-    #[cfg(not(stalwart_tests))]
+    #[cfg(not(uumail_tests))]
     pub(crate) const MAX_COMMIT_ATTEMPTS: u32 = PRODUCTION_MAX_COMMIT_ATTEMPTS;
-    #[cfg(not(stalwart_tests))]
+    #[cfg(not(uumail_tests))]
     pub(crate) const MAX_COMMIT_TIME: Duration = Duration::from_secs(10);
 
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     pub(crate) const MAX_COMMIT_ATTEMPTS: u32 = 1000;
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     pub(crate) const MAX_COMMIT_TIME: Duration = Duration::from_secs(3600);
 
     const MIN_COMMIT_BACKOFF_US: u64 = 250;
@@ -221,7 +221,7 @@ mod commit_limits {
     const MAX_COMMIT_BACKOFF_SHIFT: u32 = 12;
 
     pub(crate) fn commit_backoff(attempt: u32) -> Duration {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_commit_retry();
 
         let ceiling = (MIN_COMMIT_BACKOFF_US << attempt.min(MAX_COMMIT_BACKOFF_SHIFT))
@@ -230,12 +230,12 @@ mod commit_limits {
         Duration::from_micros(rand::rng().random_range(0..=ceiling))
     }
 
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     #[rustfmt::skip]
-    #[path = "../../../../../stalwart-tests/unit/store/src/write/commit_limits/test_support.rs"]
+    #[path = "../../../../../uumail-tests/unit/store/src/write/commit_limits/test_support.rs"]
     mod test_support;
 
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     pub(crate) use test_support::record_retry;
 
     #[cfg(any(
@@ -389,9 +389,9 @@ mod commit_limits {
             ) || backoff(attempt).await
         }
     }
-    #[cfg(all(test, stalwart_tests, any(feature = "postgres", feature = "mysql")))]
+    #[cfg(all(test, uumail_tests, any(feature = "postgres", feature = "mysql")))]
     #[rustfmt::skip]
-    #[path = "../../../../../stalwart-tests/unit/store/src/write/commit_limits/tests.rs"]
+    #[path = "../../../../../uumail-tests/unit/store/src/write/commit_limits/tests.rs"]
     mod tests;
 }
 
@@ -431,7 +431,7 @@ pub fn is_commit_contention(err: &trc::Error) -> bool {
 
 #[cfg(all(
     test,
-    stalwart_tests,
+    uumail_tests,
     any(
         feature = "rocks",
         feature = "postgres",
@@ -440,7 +440,7 @@ pub fn is_commit_contention(err: &trc::Error) -> bool {
     )
 ))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/write/contention_tests.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/write/contention_tests.rs"]
 mod contention_tests;
 
 #[derive(Debug)]
@@ -1794,7 +1794,7 @@ impl std::fmt::Debug for MergeOperation {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/write/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/write/tests.rs"]
 mod tests;

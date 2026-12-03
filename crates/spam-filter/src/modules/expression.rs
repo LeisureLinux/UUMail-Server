@@ -525,7 +525,7 @@ impl ResolveVariable for StringResolver<'_> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/spam-filter/src/modules/expression/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/spam-filter/src/modules/expression/tests.rs"]
 mod tests;

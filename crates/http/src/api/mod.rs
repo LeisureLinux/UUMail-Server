@@ -349,7 +349,7 @@ impl UnauthorizedResponse for HttpResponse {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/http/src/api/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/http/src/api/tests.rs"]
 mod tests;

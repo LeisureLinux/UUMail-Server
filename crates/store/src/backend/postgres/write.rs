@@ -104,7 +104,7 @@ impl PostgresStore {
                 });
             }
 
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             crate::write::record_retry(retry_count);
             tokio::time::sleep(commit_backoff(retry_count)).await;
             retry_count += 1;
@@ -136,7 +136,7 @@ impl PostgresStore {
             .await
             .map_err(into_error)?;
 
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         super::probe::record(super::probe::Statement::AutocommitWrite);
         match conn.execute(&delete, &[&from, &to]).await {
             Ok(_) => return Ok(()),
@@ -218,7 +218,7 @@ async fn write_pipelined(
             }
         }
 
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         super::probe::between_flights().await;
     }
 
@@ -599,7 +599,7 @@ async fn write_autocommit(
     keys: Keys<'_>,
     write: &Write<'_>,
 ) -> Result<(), CommitError> {
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     {
         super::probe::record_flight();
         super::probe::record(super::probe::Statement::AutocommitWrite);

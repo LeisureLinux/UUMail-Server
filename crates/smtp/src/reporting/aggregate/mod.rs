@@ -682,7 +682,7 @@ fn oversized_row(domain: &str, span_id: u64) {
     );
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/smtp/src/reporting/aggregate/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/smtp/src/reporting/aggregate/tests.rs"]
 mod tests;

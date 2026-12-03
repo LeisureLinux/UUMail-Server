@@ -647,7 +647,7 @@ fn mv_value(mv_type: MvType, elements: Vec<OwnedPropValue>) -> Option<OwnedPropV
     })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/ics/fx/copy/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange-proto/src/ics/fx/copy/tests.rs"]
 mod tests;

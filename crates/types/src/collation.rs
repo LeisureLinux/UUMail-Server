@@ -43,7 +43,7 @@ fn simple_titlecase(ch: char) -> char {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/types/src/collation/tests.rs"]
+#[path = "../../../../uumail-tests/unit/types/src/collation/tests.rs"]
 mod tests;

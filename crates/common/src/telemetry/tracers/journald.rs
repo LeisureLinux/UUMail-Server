@@ -14,7 +14,7 @@ use trc::{Event, EventDetails, Level, TelemetryEvent, event::KeySet};
 pub(crate) fn spawn_journald_tracer(builder: SubscriberBuilder, subscriber: Subscriber) {
     let (_, mut rx, _) = builder.register();
     if let Err(err) = Builder::new()
-        .name("stalwart-journald".to_string())
+        .name("uumail-journald".to_string())
         .spawn(move || {
             let mut buf = Vec::with_capacity(1024);
             let mut lost_events = 0u64;

@@ -534,7 +534,7 @@ fn status_response(
     )
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/ews/config/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange/src/ews/config/tests.rs"]
 mod tests;

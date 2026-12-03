@@ -11,7 +11,7 @@ pub mod op;
 
 static SERVER_GREETING: &str = "UUMail ManageSieve at your service.";
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/managesieve/src/tests.rs"]
+#[path = "../../../../uumail-tests/unit/managesieve/src/tests.rs"]
 mod tests;

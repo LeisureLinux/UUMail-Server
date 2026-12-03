@@ -138,7 +138,7 @@ impl Bind {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/directory/src/backend/ldap/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/directory/src/backend/ldap/tests.rs"]
 mod tests;

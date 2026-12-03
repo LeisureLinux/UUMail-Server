@@ -317,7 +317,7 @@ where
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-tools/src/pointer/eval/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-tools/src/pointer/eval/tests.rs"]
 mod tests;

@@ -52,7 +52,7 @@ pub struct HttpStore {
     pub client: reqwest::Client,
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/http/test_support.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/http/test_support.rs"]
 mod test_support;

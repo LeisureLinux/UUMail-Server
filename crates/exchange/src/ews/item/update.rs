@@ -835,7 +835,7 @@ fn expected_change(id: &BaseItemId<'_>) -> Option<u64> {
     EwsChangeKey::decode(change_key.as_str()).map(|key| key.change_id)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/ews/item/update/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange/src/ews/item/update/tests.rs"]
 mod tests;

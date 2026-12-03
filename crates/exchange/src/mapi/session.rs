@@ -294,7 +294,7 @@ async fn unlock_session(server: &Server, key: SessionKey) -> trc::Result<()> {
         .caused_by(trc::location!())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/mapi/session/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange/src/mapi/session/tests.rs"]
 mod tests;

@@ -737,7 +737,7 @@ fn password_secret(credentials: &List<Credential>) -> Option<&str> {
     })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/cache/invalidate/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/cache/invalidate/tests.rs"]
 mod tests;

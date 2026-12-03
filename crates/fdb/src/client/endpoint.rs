@@ -70,7 +70,7 @@ const fn is_tls(address: &NetworkAddress) -> bool {
     address.flags & FLAG_TLS != 0
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/endpoint/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/endpoint/tests.rs"]
 mod tests;

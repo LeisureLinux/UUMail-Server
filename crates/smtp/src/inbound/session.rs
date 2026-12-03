@@ -199,7 +199,7 @@ impl<T: SessionStream> Session<T> {
                                         );
 
                                         self.write(b"220 2.0.0 Ready to start TLS.\r\n").await?;
-                                        #[cfg(any(test, stalwart_tests))]
+                                        #[cfg(any(test, uumail_tests))]
                                         if self.data.helo_domain.contains("badtls") {
                                             return Err(());
                                         }

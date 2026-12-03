@@ -171,7 +171,7 @@ fn local_cmp(a: &Xid, b: &Xid) -> Ordering {
     a.len().cmp(&b.len()).then_with(|| a.cmp(b))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/ics/pcl/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/ics/pcl/tests.rs"]
 mod tests;

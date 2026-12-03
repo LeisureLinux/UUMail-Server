@@ -5,9 +5,9 @@
  */
 
 pub mod serialize;
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-proto/src/response/sonic_tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-proto/src/response/sonic_tests.rs"]
 mod sonic_tests;
 pub mod status;
 

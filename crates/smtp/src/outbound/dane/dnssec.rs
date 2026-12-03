@@ -76,7 +76,7 @@ impl TlsaLookup for Server {
             return Ok(value);
         }
 
-        #[cfg(any(test, stalwart_tests))]
+        #[cfg(any(test, uumail_tests))]
         if true {
             return mail_auth::dns::mock_resolve(key.as_ref());
         }
@@ -163,7 +163,7 @@ impl TlsaLookup for Server {
             });
         }
 
-        #[cfg(any(test, stalwart_tests))]
+        #[cfg(any(test, uumail_tests))]
         if true {
             if key.as_ref().contains("_dnssec_bogus.") {
                 return Ok(TlsaResult::Bogus);
@@ -285,7 +285,7 @@ impl TlsaLookup for Server {
             return Ok(value);
         }
 
-        #[cfg(any(test, stalwart_tests))]
+        #[cfg(any(test, uumail_tests))]
         if true {
             return mail_auth::dns::mock_resolve(key.as_ref());
         }
@@ -362,7 +362,7 @@ impl TlsaLookup for Server {
             return Ok(value);
         }
 
-        #[cfg(any(test, stalwart_tests))]
+        #[cfg(any(test, uumail_tests))]
         if true {
             return mail_auth::dns::mock_resolve(key.as_ref());
         }
@@ -535,7 +535,7 @@ pub(crate) fn least_secure(a: DnssecStatus, b: DnssecStatus) -> DnssecStatus {
     if rank(a) <= rank(b) { a } else { b }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/smtp/src/outbound/dane/dnssec/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/smtp/src/outbound/dane/dnssec/tests.rs"]
 mod tests;

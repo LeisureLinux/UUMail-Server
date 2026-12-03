@@ -678,7 +678,7 @@ pub(super) fn seconds(time: EasDateTime) -> i64 {
     time.0.0
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange-proto/src/convert/ical/eas/todo/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/exchange-proto/src/convert/ical/eas/todo/tests.rs"]
 mod tests;

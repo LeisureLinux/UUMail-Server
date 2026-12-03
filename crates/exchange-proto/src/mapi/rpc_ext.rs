@@ -116,7 +116,7 @@ pub fn patch_buffer_header(out: &mut Vec<u8>, at: usize, last: bool) -> bool {
     })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/mapi/rpc_ext/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/mapi/rpc_ext/tests.rs"]
 mod tests;

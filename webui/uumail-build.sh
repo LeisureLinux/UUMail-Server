@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the UUMail WebUI bundle (stalwart-app compatible webui.zip).
+# Build the UUMail WebUI bundle (uumail-app compatible webui.zip).
 set -euo pipefail
 cd "$(dirname "$0")"
 

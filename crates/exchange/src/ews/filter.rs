@@ -297,7 +297,7 @@ fn starts_with(haystack: &str, needle: &str, ignore_case: bool) -> bool {
     folded(needle).all(|expected| haystack.next() == Some(expected))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/ews/filter/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange/src/ews/filter/tests.rs"]
 mod tests;

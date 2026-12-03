@@ -120,7 +120,7 @@ impl Optimizer for Sgd {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/nlp/src/classifier/sgd/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/nlp/src/classifier/sgd/tests.rs"]
 pub mod tests;

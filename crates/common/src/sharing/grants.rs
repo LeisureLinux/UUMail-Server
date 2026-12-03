@@ -90,7 +90,7 @@ impl ImpliedRights for Bitmap<Acl> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/sharing/grants/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/sharing/grants/tests.rs"]
 mod tests;

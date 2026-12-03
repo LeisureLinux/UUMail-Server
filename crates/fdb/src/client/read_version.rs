@@ -276,7 +276,7 @@ fn saturating_nanos(duration: Duration) -> u64 {
     u64::try_from(duration.as_nanos()).unwrap_or(u64::MAX)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/read_version/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/read_version/tests.rs"]
 mod tests;

@@ -38,7 +38,7 @@ pub use requests::EwsRequest;
 pub use responses::{MessageResult, MessageXml, Paging, ResponseMessage, Status};
 pub use version::{ExchangeVersion, RequestedVersion, ServerVersionInfo};
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/ews/tests/mod.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/ews/tests/mod.rs"]
 mod tests;

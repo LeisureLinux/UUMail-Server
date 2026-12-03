@@ -240,7 +240,7 @@ impl<T: Eq + Hash, V: AsRef<str>> Default for Variables<T, V> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/utils/src/template/tests.rs"]
+#[path = "../../../../uumail-tests/unit/utils/src/template/tests.rs"]
 mod tests;

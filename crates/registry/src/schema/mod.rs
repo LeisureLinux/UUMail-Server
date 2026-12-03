@@ -138,7 +138,7 @@ impl From<Property> for String {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/registry/src/schema/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/registry/src/schema/tests.rs"]
 mod tests;

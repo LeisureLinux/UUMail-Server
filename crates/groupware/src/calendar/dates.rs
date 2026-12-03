@@ -23,7 +23,7 @@ use store::{
     write::key::KeySerializer,
 };
 use types::OverlapCondition;
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 use utils::codec::leb128::Leb128;
 
 const MAX_TIME_SPAN: i64 = u32::MAX as i64;
@@ -288,7 +288,7 @@ impl ArchivedTimezone {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/calendar/dates/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/groupware/src/calendar/dates/tests.rs"]
 mod tests;

@@ -141,7 +141,7 @@ impl TaskAnchor {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange-proto/src/convert/blob/recur/task/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/exchange-proto/src/convert/blob/recur/task/tests.rs"]
 mod tests;

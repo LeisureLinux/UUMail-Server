@@ -208,7 +208,7 @@ impl TryFrom<Number> for serde_json::value::Number {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-tools/src/json/num/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-tools/src/json/num/tests.rs"]
 mod tests;

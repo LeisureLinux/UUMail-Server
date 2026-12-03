@@ -75,7 +75,7 @@ pub(crate) fn parse_connect_packet(
     }))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/transport/protocol/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/transport/protocol/tests.rs"]
 mod tests;

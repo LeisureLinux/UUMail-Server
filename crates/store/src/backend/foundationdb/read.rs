@@ -209,7 +209,7 @@ impl FdbStore {
             loop {
                 match cursor.next(trx.snapshot()).await {
                     Ok(Some(page)) => {
-                        #[cfg(stalwart_tests)]
+                        #[cfg(uumail_tests)]
                         super::probe::range_batch(&page);
                         let more = !cursor.is_done();
                         read_key.clear();
@@ -377,10 +377,10 @@ impl FdbStore {
     }
 
     pub(super) async fn read(&self, options: ReadOptions) -> trc::Result<ReadTransaction<'_>> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         let options = super::probe::pin_read_version(options);
         let trx = self.db.read(options).await.map_err(into_error)?;
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         super::probe::read_version_applied(&trx);
         Ok(trx)
     }
@@ -413,7 +413,7 @@ fn page_size(rows: Option<u64>) -> PageSize {
 
 impl Source<'_, '_> {
     async fn get(&mut self, key: &[u8]) -> fdb::Result<Option<Bytes>> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         super::probe::point_read(key);
         match self {
             Source::Snapshot(snapshot) => snapshot.get(key).await,

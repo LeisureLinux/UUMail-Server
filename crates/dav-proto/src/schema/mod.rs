@@ -15,7 +15,7 @@ pub use collation::{Collation, MatchType};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct NamedElement {
@@ -25,7 +25,7 @@ pub struct NamedElement {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -38,7 +38,7 @@ pub enum Namespace {
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct Namespaces {
@@ -100,7 +100,7 @@ impl AsRef<str> for Namespace {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum Element {

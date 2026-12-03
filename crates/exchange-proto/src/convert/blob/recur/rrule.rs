@@ -930,7 +930,7 @@ fn civil_from_days(day: i32) -> (i32, u8, u8) {
     (year as i32, month, day)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange-proto/src/convert/blob/recur/rrule/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/exchange-proto/src/convert/blob/recur/rrule/tests.rs"]
 mod tests;

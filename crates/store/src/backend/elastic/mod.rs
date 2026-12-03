@@ -93,7 +93,7 @@ impl SearchField {
                   "enabled": true
                 })
             }
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             SearchField::Email(EmailSearchField::Bcc | EmailSearchField::Cc) => {
                 json!({
                   "type": "text",
@@ -104,7 +104,7 @@ impl SearchField {
                   }
                 })
             }
-            #[cfg(not(stalwart_tests))]
+            #[cfg(not(uumail_tests))]
             SearchField::Email(EmailSearchField::Bcc | EmailSearchField::Cc) => {
                 json!({
                   "type": "text"

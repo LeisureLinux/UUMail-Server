@@ -726,7 +726,7 @@ impl RegistryKeyCapabilities for ParsedKeys {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/gateway/store/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/gateway/store/tests.rs"]
 mod tests;

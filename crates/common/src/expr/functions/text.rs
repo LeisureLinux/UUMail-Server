@@ -296,7 +296,7 @@ pub(crate) fn fn_hash<'a>(ctx: &FnCtx<'a>, v: &[Variable<'a>]) -> Variable<'a> {
     )
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/expr/functions/text/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/expr/functions/text/tests.rs"]
 mod tests;

@@ -325,7 +325,7 @@ pub fn write_failure_body(out: &mut Vec<u8>, status: StatusCode) {
     out.put_u32(0);
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/mapi/emsmdb/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/mapi/emsmdb/tests.rs"]
 mod tests;

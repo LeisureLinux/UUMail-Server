@@ -114,7 +114,7 @@ impl<'x> Cmap<'x> {
         })
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn subtable(&self, platform: u16, encoding: u16) -> Option<CmapSubtable<'x>> {
         self.subtables()
             .find(|&(p, e, _)| p == platform && e == encoding)

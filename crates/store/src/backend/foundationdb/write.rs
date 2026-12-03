@@ -265,7 +265,7 @@ impl FdbStore {
                                 let current = match known.get(slot) {
                                     Some(value) => value.bytes(),
                                     None => {
-                                        #[cfg(stalwart_tests)]
+                                        #[cfg(uumail_tests)]
                                         super::probe::point_read(&key_buf);
                                         match trx.get(&key_buf).await {
                                             Ok(current) => {
@@ -397,9 +397,9 @@ impl FdbStore {
             }
 
             let will_retry = retry_count < MAX_COMMIT_ATTEMPTS && start.elapsed() < MAX_COMMIT_TIME;
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             let injected = super::probe::injected_throttle(batch.priority);
-            #[cfg(not(stalwart_tests))]
+            #[cfg(not(uumail_tests))]
             let injected = None;
             let (err, failed) = match injected {
                 Some(err) => (err, None),
@@ -413,7 +413,7 @@ impl FdbStore {
                 tokio::time::sleep(commit_backoff(MAX_COMMIT_ATTEMPTS)).await;
             } else {
                 retry_not_committed(err, will_retry, retry_count)?;
-                #[cfg(stalwart_tests)]
+                #[cfg(uumail_tests)]
                 crate::write::record_retry(retry_count);
                 tokio::time::sleep(commit_backoff(retry_count)).await;
                 retry_count += 1;
@@ -428,7 +428,7 @@ impl FdbStore {
                 CommitPriority::Default => Priority::Default,
                 CommitPriority::Background => Priority::Batch,
             },
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             conflict_report: super::probe::conflict_report(),
             ..Default::default()
         })
@@ -450,7 +450,7 @@ impl FdbStore {
         } else if !err.is_retryable() {
             Err(into_error(err))
         } else if *retry_count < MAX_COMMIT_ATTEMPTS && start.elapsed() < MAX_COMMIT_TIME {
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             crate::write::record_retry(*retry_count);
             trx.on_error(err).await.map_err(into_error)?;
             *retry_count += 1;
@@ -477,12 +477,12 @@ impl FdbStore {
     async fn try_commit<'db>(&self, trx: Transaction<'db>) -> Result<(), CommitError<'db>> {
         match trx.commit().await {
             Ok(_) => {
-                #[cfg(stalwart_tests)]
+                #[cfg(uumail_tests)]
                 super::probe::commit_ok();
                 Ok(())
             }
             Err(err) => {
-                #[cfg(stalwart_tests)]
+                #[cfg(uumail_tests)]
                 super::probe::commit_failed(&err);
                 Err(err)
             }
@@ -601,7 +601,7 @@ impl FdbStore {
                 return Ok(());
             }
 
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             crate::write::record_retry(retry_count);
             tokio::time::sleep(commit_backoff(retry_count)).await;
             retry_count += 1;
@@ -622,7 +622,7 @@ impl FdbStore {
                 return Ok(());
             }
 
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             crate::write::record_retry(retry_count);
             tokio::time::sleep(commit_backoff(retry_count)).await;
             retry_count += 1;
@@ -951,7 +951,7 @@ impl OwnWrites {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/foundationdb/write/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/foundationdb/write/tests.rs"]
 mod tests;

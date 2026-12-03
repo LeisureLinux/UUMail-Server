@@ -526,7 +526,7 @@ impl LockRequestHandler for Server {
                 for cond in &if_.list {
                     match cond {
                         Condition::StateToken { token, .. } => {
-                            if token.starts_with("urn:stalwart:davsync:") {
+                            if token.starts_with("urn:uumail:davsync:") {
                                 needs_sync_token = true;
                             } else {
                                 needs_lock_token = true;
@@ -1024,7 +1024,7 @@ impl PartialEq for ResourceState<'_> {
 
 impl Eq for ResourceState<'_> {}
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/dav/src/common/lock/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/dav/src/common/lock/tests.rs"]
 mod tests;

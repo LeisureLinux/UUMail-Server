@@ -293,7 +293,7 @@ pub(crate) fn archived_text(entry: &ArchivedVCardEntry) -> Option<&str> {
         .filter(|text| !text.is_empty())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/exchange/src/contact_group/tests.rs"]
+#[path = "../../../../uumail-tests/unit/exchange/src/contact_group/tests.rs"]
 mod tests;

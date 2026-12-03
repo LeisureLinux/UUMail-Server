@@ -648,7 +648,7 @@ pub(crate) fn organizer_request_full(
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/scheduling/organizer/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/groupware/src/scheduling/organizer/tests.rs"]
 mod tests;

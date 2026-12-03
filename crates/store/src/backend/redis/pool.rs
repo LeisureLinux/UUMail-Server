@@ -96,7 +96,7 @@ async fn ping_if_idle(
         .map_err(|err| managed::RecycleError::Backend(into_error(err)))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/redis/pool/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/redis/pool/tests.rs"]
 mod tests;

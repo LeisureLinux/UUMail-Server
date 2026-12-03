@@ -160,7 +160,7 @@ impl CcfhClassifier {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/nlp/src/classifier/model/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/nlp/src/classifier/model/tests.rs"]
 mod tests;

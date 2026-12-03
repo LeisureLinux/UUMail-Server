@@ -138,7 +138,7 @@ pub(crate) fn split_filters(filters_in: Vec<SearchFilter>) -> Option<Vec<SplitFi
 }
 
 // Test cases
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/search/split/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/search/split/tests.rs"]
 mod tests;

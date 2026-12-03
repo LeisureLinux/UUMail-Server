@@ -269,7 +269,7 @@ impl CodePage {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/mapi/prop/code_page/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange-proto/src/mapi/prop/code_page/tests.rs"]
 mod tests;

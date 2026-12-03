@@ -61,8 +61,7 @@ radsort = "0.1.1"
 indexmap = "2.14.2"
 nohash-hasher = "0.2.0"
 tinyvec = { version = "1.13.3", features = ["alloc"] }
-encodify = "1.0"
-
+encodify = { git = "https://github.com/LeisureLinux/encodify", tag = "v1.0.3-uumail1" }
 [dev-dependencies]
 tokio = { version = "1.54", features = ["full"] }
 

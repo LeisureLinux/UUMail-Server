@@ -517,7 +517,7 @@ impl Decoder<'_, '_> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange-proto/src/convert/blob/recur/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/exchange-proto/src/convert/blob/recur/tests.rs"]
 mod tests;

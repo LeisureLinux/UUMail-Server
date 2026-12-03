@@ -1148,7 +1148,7 @@ fn pacc_domain(host: &str) -> &str {
         .unwrap_or(host)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/http/src/request/tests.rs"]
+#[path = "../../../../uumail-tests/unit/http/src/request/tests.rs"]
 mod tests;

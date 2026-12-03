@@ -115,7 +115,7 @@ pub(crate) fn plan(
     window
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/ews/contact/sync/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange/src/ews/contact/sync/tests.rs"]
 mod tests;

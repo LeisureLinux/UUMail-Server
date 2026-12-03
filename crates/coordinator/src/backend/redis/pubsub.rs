@@ -20,9 +20,9 @@ use tokio::{
     time::{Instant, Sleep},
 };
 
-#[cfg(not(stalwart_tests))]
+#[cfg(not(uumail_tests))]
 const PING_WHEN_IDLE_FOR: Duration = Duration::from_secs(15);
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 const PING_WHEN_IDLE_FOR: Duration = Duration::from_millis(200);
 
 pub enum RedisSubscription {
@@ -220,7 +220,7 @@ fn into_error(err: impl Display) -> trc::Error {
     trc::StoreEvent::RedisError.reason(err)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/coordinator/src/backend/redis/pubsub/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/coordinator/src/backend/redis/pubsub/tests.rs"]
 mod tests;

@@ -10,7 +10,7 @@ publish = false
 aes = "0.9.4"
 aws-lc-rs = "1.19.0"
 ed448-goldilocks = "0.9"
-encodify = "1.0"
+encodify = { git = "https://github.com/LeisureLinux/encodify", tag = "v1.0.3-uumail1" }
 hashify = "0.3"
 mail-parser = { version = "1.0", features = ["full_encoding"] }
 memchr = "2"

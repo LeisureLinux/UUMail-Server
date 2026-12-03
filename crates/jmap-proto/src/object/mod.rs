@@ -21,9 +21,9 @@ pub mod email;
 pub mod email_submission;
 pub mod file_node;
 pub mod identity;
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-proto/src/object/key_tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-proto/src/object/key_tests.rs"]
 mod key_tests;
 pub mod mailbox;
 pub mod mdn;

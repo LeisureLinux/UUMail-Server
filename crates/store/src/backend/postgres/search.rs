@@ -61,7 +61,7 @@ impl TsQueryForm {
     }
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 pub static QUERY_LOG: std::sync::Mutex<Vec<(String, usize)>> = std::sync::Mutex::new(Vec::new());
 
 impl PostgresStore {
@@ -259,11 +259,11 @@ impl PostgresStore {
             }
         };
 
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         if let Ok(mut log) = QUERY_LOG.lock() {
             log.push((query, num_rows));
         }
-        #[cfg(not(stalwart_tests))]
+        #[cfg(not(uumail_tests))]
         let _ = num_rows;
 
         Ok(results)

@@ -324,9 +324,9 @@ impl UnaryOperator {
         }
     }
 }
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/sieve/src/runtime/expression/test.rs"]
+#[path = "../../../../../uumail-tests/unit/sieve/src/runtime/expression/test.rs"]
 mod test;
 
 fn concat_strings<'x>(a: Cow<'x, str>, b: &str, max_len: usize) -> Variable<'x> {

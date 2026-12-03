@@ -398,7 +398,7 @@ fn submit_error(err: SubmitError) -> ErrorCode {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/message/submit/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/exchange/src/mapi/emsmdb/message/submit/tests.rs"]
 mod tests;

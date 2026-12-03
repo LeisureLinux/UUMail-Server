@@ -132,7 +132,7 @@ impl DotStuffer {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/pop3/src/protocol/dot_stuffer/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/pop3/src/protocol/dot_stuffer/tests.rs"]
 pub(crate) mod tests;

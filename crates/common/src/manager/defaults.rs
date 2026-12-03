@@ -54,7 +54,7 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
     let is_recovery_mode = bp.registry.is_recovery_mode();
     let is_bootstrap_mode = bp.registry.is_bootstrap_mode();
 
-    #[cfg(not(stalwart_tests))]
+    #[cfg(not(uumail_tests))]
     if bp.registry.count_object(ObjectType::Application).await? == 0 {
         // UUMail: serve the bundled WebUI (with Simplified Chinese support) by
         // default. Override with UUMAIL_WEBUI_URL if you want a different bundle.
@@ -80,7 +80,7 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
     }
 
     if is_bootstrap_mode {
-        #[cfg(not(any(feature = "dev_mode", stalwart_tests)))]
+        #[cfg(not(any(feature = "dev_mode", uumail_tests)))]
         if bp.registry.count_object(ObjectType::SystemSettings).await? == 0 {
             bp.registry
                 .write(RegistryWrite::insert(
@@ -486,7 +486,7 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
         }
     }
 
-    #[cfg(not(any(feature = "dev_mode", stalwart_tests)))]
+    #[cfg(not(any(feature = "dev_mode", uumail_tests)))]
     if bp.registry.count_object(ObjectType::Asn).await? == 0 {
         bp.registry
             .write(RegistryWrite::insert(
@@ -510,9 +510,9 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
                 &Tracer::Log(TracerLog {
                     enable: true,
                     ansi: false,
-                    prefix: "stalwart.log".into(),
+                    prefix: "uumail.log".into(),
                     rotate: LogRotateFrequency::Daily,
-                    path: "/var/log/stalwart".into(),
+                    path: "/var/log/uumail".into(),
                     ..Default::default()
                 })
                 .into(),
@@ -520,7 +520,7 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
             .await?;
     }
 
-    #[cfg(not(stalwart_tests))]
+    #[cfg(not(uumail_tests))]
     {
         use store::write::BatchBuilder;
         use types::id::Id;

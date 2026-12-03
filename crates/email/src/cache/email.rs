@@ -684,7 +684,7 @@ impl MessageCacheAccess for MessageStoreCache {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/email/src/cache/email/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/email/src/cache/email/tests.rs"]
 mod tests;

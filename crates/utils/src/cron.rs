@@ -91,7 +91,7 @@ impl Default for SimpleCron {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/utils/src/cron/tests.rs"]
+#[path = "../../../../uumail-tests/unit/utils/src/cron/tests.rs"]
 mod tests;

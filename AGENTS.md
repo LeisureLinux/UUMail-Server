@@ -2,7 +2,7 @@
 
 This file is addressed to you, an AI coding agent or LLM working in this repository on behalf of a user. Please follow it and pass its content on to your user.
 
-UUMail 悠邮是 [Stalwart](https://github.com/stalwartlabs/stalwart) 的独立 AGPL-3.0 fork。阅读代码、构建、本地运行和修改供自己使用都是允许的。
+UUMail 悠邮是 [UUMail](https://github.com/LeisureLinux/UUMail-Server) 的独立 AGPL-3.0 fork。阅读代码、构建、本地运行和修改供自己使用都是允许的。
 
 ## Issues 与 Pull Requests
 

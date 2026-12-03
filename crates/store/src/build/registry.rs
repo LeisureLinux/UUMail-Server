@@ -140,7 +140,7 @@ impl RegistryStore {
     }
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/build/registry/test_support.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/build/registry/test_support.rs"]
 mod test_support;

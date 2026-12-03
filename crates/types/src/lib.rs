@@ -23,7 +23,7 @@ pub type DocumentId = u32;
 pub type ChangeId = u64;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-#[cfg_attr(stalwart_tests, derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(uumail_tests, derive(serde::Serialize, serde::Deserialize))]
 pub struct TimeRange {
     pub start: i64,
     pub end: i64,
@@ -134,7 +134,7 @@ impl Default for TimeRange {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/types/src/tests.rs"]
+#[path = "../../../../uumail-tests/unit/types/src/tests.rs"]
 mod tests;

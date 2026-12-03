@@ -8,9 +8,9 @@ pub mod body;
 pub mod estimate;
 pub mod header;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/email/src/message/jmap/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/email/src/message/jmap/tests.rs"]
 mod tests;
 
 use crate::message::metadata::{

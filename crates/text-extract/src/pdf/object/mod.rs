@@ -316,7 +316,7 @@ pub(crate) fn keyword_at(data: &[u8], pos: usize, keyword: &[u8]) -> bool {
         .is_some_and(|rest| rest.first().is_none_or(|&byte| !is_regular(byte)))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/object/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/text-extract/src/pdf/object/tests.rs"]
 mod tests;

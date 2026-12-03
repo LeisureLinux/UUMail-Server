@@ -169,7 +169,7 @@ fn bucket(text_hash: u64, x: f64, y: f64) -> u64 {
     mix(mix(text_hash, x as i64 as u64), y as i64 as u64)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/layout/dedupe/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/text-extract/src/pdf/layout/dedupe/tests.rs"]
 mod tests;

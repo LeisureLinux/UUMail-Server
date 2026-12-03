@@ -1083,7 +1083,7 @@ impl Default for BatchBuilder {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/write/batch/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/write/batch/tests.rs"]
 mod tests;

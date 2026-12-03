@@ -267,7 +267,7 @@ fn is_group(entry: &ICalendarEntry) -> bool {
         .any(|param| param.value == ICalendarParameterValue::Cutype(ICalendarUserTypes::Group))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/convert/ical/participation/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange-proto/src/convert/ical/participation/tests.rs"]
 mod tests;

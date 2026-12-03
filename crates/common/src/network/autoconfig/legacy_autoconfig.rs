@@ -109,7 +109,7 @@ fn build_autoconfig_response(
     config
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/network/autoconfig/legacy_autoconfig/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/network/autoconfig/legacy_autoconfig/tests.rs"]
 mod tests;

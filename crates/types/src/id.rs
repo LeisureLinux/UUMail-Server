@@ -5,7 +5,7 @@
  */
 
 use crate::DocumentId;
-use encodify::base32::{STALWART, U64Text};
+use encodify::base32::{UUMAIL, U64Text};
 use jmap_tools::{Element, Property, Value};
 use std::{ops::Deref, str::FromStr};
 
@@ -36,7 +36,7 @@ impl FromStr for Id {
     type Err = ();
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        STALWART.decode_u64(s).map(Id).map_err(|_| ())
+        UUMAIL.decode_u64(s).map(Id).map_err(|_| ())
     }
 }
 
@@ -60,7 +60,7 @@ impl Id {
     }
 
     pub fn text(&self) -> U64Text {
-        STALWART.encode_u64(self.0)
+        UUMAIL.encode_u64(self.0)
     }
 
     #[inline(always)]
@@ -181,7 +181,7 @@ impl<'x, P: Property, E: Element + From<Id>> From<Id> for Value<'x, P, E> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/types/src/id/tests.rs"]
+#[path = "../../../../uumail-tests/unit/types/src/id/tests.rs"]
 mod tests;

@@ -99,7 +99,7 @@ impl SerializableObject for Mailbox {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/email/src/mailbox/index/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/email/src/mailbox/index/tests.rs"]
 mod tests;

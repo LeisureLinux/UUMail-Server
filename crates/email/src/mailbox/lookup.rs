@@ -324,7 +324,7 @@ async fn fetch_names(server: &Server, account_id: u32, lookup: &mut PathLookup) 
     .caused_by(trc::location!())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/email/src/mailbox/lookup/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/email/src/mailbox/lookup/tests.rs"]
 mod tests;

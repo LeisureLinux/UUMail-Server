@@ -286,7 +286,7 @@ impl IntoValue for IpAddrOrMask {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/registry/src/types/ipmask/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/registry/src/types/ipmask/tests.rs"]
 mod tests;

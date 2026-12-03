@@ -186,7 +186,7 @@ impl TodoDateEntry for ArchivedICalendarEntry {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/calendar/overlap/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/groupware/src/calendar/overlap/tests.rs"]
 mod tests;

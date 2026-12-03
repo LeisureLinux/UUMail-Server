@@ -240,7 +240,7 @@ where
             if let Expression::JmpIf { pos, .. } = &mut self.output[jmp_pos] {
                 *pos = (cur_pos - jmp_pos) as u32;
             } else {
-                #[cfg(all(test, stalwart_tests))]
+                #[cfg(all(test, uumail_tests))]
                 panic!("Invalid jump position");
             }
         }

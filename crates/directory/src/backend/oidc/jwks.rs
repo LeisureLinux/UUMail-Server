@@ -302,7 +302,7 @@ fn cache_max_age(headers: &HeaderMap) -> Duration {
         })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/directory/src/backend/oidc/jwks/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/directory/src/backend/oidc/jwks/tests.rs"]
 mod tests;

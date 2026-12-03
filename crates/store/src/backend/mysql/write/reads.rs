@@ -267,7 +267,7 @@ pub(super) fn missing_read() -> CommitError {
     )
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/store/src/backend/mysql/write/reads/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/store/src/backend/mysql/write/reads/tests.rs"]
 mod tests;

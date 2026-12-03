@@ -843,7 +843,7 @@ pub(crate) async fn purge_virtual_tombstones(server: &Server, account_id: u32) -
         .caused_by(trc::location!())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/store/folder/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange/src/store/folder/tests.rs"]
 mod tests;

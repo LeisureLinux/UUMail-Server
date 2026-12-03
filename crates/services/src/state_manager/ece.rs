@@ -210,7 +210,7 @@ pub fn generate_iv(nonce: &[u8], counter: usize) -> [u8; ECE_NONCE_LENGTH] {
     iv
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/services/src/state_manager/ece/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/services/src/state_manager/ece/tests.rs"]
 mod tests;

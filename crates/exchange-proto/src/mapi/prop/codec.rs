@@ -410,7 +410,7 @@ pub(crate) fn write_str_utf16(out: &mut Vec<u8>, s: &str) {
     out.extend_from_slice(&[0, 0]);
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/mapi/prop/codec/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange-proto/src/mapi/prop/codec/tests.rs"]
 mod tests;

@@ -20,8 +20,8 @@ pub const SALT_LEN: usize = 16;
 pub const TAG_LEN: usize = 16;
 pub const KEY_ID_LEN: usize = 4;
 
-const EXTRACT_SALT: &[u8] = b"stalwart-blob-v1";
-const FINGERPRINT_INFO: &[u8] = b"stalwart-blob-fingerprint";
+const EXTRACT_SALT: &[u8] = b"uumail-blob-v1";
+const FINGERPRINT_INFO: &[u8] = b"uumail-blob-fingerprint";
 const FINGERPRINT_LEN: usize = 16;
 const DERIVED_LEN: usize = BLOB_KEY_LEN + NONCE_LEN;
 const AAD_INLINE_LEN: usize = 64;

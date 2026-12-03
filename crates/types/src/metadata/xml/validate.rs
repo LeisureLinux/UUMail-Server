@@ -157,7 +157,7 @@ pub(crate) fn has_duplicates<'i, T, K: Ord>(items: &'i [T], key: impl Fn(&'i T) 
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/types/src/metadata/xml/validate/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/types/src/metadata/xml/validate/tests.rs"]
 mod tests;

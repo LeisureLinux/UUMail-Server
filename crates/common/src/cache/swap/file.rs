@@ -29,7 +29,7 @@ impl FileSwapStore {
             .await
             .map_err(|err| format!("Failed to create cache swap directory {root:?}: {err}"))?;
 
-        let probe = root.join(".stalwart-swap-probe");
+        let probe = root.join(".uumail-swap-probe");
         create_file(&probe)
             .await
             .map_err(|err| format!("Cache swap directory {root:?} is not writable: {err}"))?;

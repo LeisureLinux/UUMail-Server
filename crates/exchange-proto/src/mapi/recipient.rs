@@ -294,7 +294,7 @@ pub(crate) fn smtp_search_key(email: &str) -> Bytes {
     key.into()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/mapi/recipient/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/mapi/recipient/tests.rs"]
 mod tests;

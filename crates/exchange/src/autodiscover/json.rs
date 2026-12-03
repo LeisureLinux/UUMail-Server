@@ -80,7 +80,7 @@ pub(crate) fn json_response(
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/autodiscover/json/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange/src/autodiscover/json/tests.rs"]
 mod tests;

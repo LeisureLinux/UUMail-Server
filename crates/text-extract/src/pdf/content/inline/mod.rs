@@ -179,7 +179,7 @@ fn accept_at(data: &[u8], start: usize, length: u64) -> Option<usize> {
         .then_some(marker + END_MARKER.len())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/text-extract/src/pdf/content/inline/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/text-extract/src/pdf/content/inline/tests.rs"]
 mod tests;

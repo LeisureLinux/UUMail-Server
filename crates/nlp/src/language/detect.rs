@@ -13,7 +13,7 @@ pub const MAX_LANGUAGE_SAMPLE: usize = 4 << 10;
 const SAMPLE_WINDOWS: usize = 3;
 const SAMPLE_WINDOW: usize = MAX_LANGUAGE_SAMPLE / SAMPLE_WINDOWS;
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 pub static DETECT_CALLS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
 #[derive(Debug)]
@@ -77,7 +77,7 @@ impl LanguageDetector {
     }
 
     pub fn detect_single(text: &str) -> Option<(Language, f64)> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         DETECT_CALLS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let mut sample = String::new();
         if text.len() > MAX_LANGUAGE_SAMPLE {
@@ -186,7 +186,7 @@ impl From<Lang> for Language {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/nlp/src/language/detect/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/nlp/src/language/detect/tests.rs"]
 mod tests;

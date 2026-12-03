@@ -12,13 +12,13 @@ use jmap_proto::{
 use jmap_tools::{JsonPointer, JsonPointerItem, Key, Map, Value};
 use types::{id::Id, keyword::Keyword};
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap/src/email/contention.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap/src/email/contention.rs"]
 mod contention;
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap/src/email/patch.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap/src/email/patch.rs"]
 mod patch;
 pub mod copy;
 pub mod get;

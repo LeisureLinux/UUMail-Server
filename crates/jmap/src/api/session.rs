@@ -77,7 +77,7 @@ impl JmapAccount for Server {
                             | Capability::Sieve
                             | Capability::Quota
                             | Capability::EmailPush
-                            | Capability::Stalwart
+                            | Capability::UUMail
                     )
             })
             .collect::<CapabilityIds>();
@@ -213,7 +213,7 @@ impl AccountCapabilities for AccessToken {
                     Capability::WebSocket
                     | Capability::Principals
                     | Capability::PrincipalsAvailability
-                    | Capability::Stalwart => return true,
+                    | Capability::UUMail => return true,
                     Capability::Core
                     | Capability::PrincipalsOwner
                     | Capability::WebPushVapid
@@ -230,7 +230,7 @@ impl AccountCapabilities for AccessToken {
 
 pub fn capability_scopes(capability: Capability) -> OAuthScopes {
     match capability {
-        Capability::Core => OAuthScopes::INTEROPERABLE | OAuthScopes::STALWART,
+        Capability::Core => OAuthScopes::INTEROPERABLE | OAuthScopes::UUMAIL,
         Capability::Blob
         | Capability::Quota
         | Capability::Principals
@@ -250,7 +250,7 @@ pub fn capability_scopes(capability: Capability) -> OAuthScopes {
             OAuthScopes::CALENDARS
         }
         Capability::FileNode => OAuthScopes::FILES,
-        Capability::Stalwart => OAuthScopes::STALWART,
+        Capability::UUMail => OAuthScopes::UUMAIL,
     }
 }
 

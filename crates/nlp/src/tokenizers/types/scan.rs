@@ -57,7 +57,7 @@ fn non_ascii_stop<'x>(ch: char) -> StopChar<'x> {
     )
 }
 
-#[cfg(any(all(test, stalwart_tests), not(swar_alnum)))]
+#[cfg(any(all(test, uumail_tests), not(swar_alnum)))]
 mod sequential {
     use super::{
         super::{CLASS_ALPHA, StopChar, char_at, is_alphabetic},
@@ -92,7 +92,7 @@ mod sequential {
     }
 }
 
-#[cfg(any(all(test, stalwart_tests), swar_alnum))]
+#[cfg(any(all(test, uumail_tests), swar_alnum))]
 mod dispatch {
     use super::{
         super::{ASCII_ALNUM, CLASS_ALPHA, StopChar, is_alphabetic},
@@ -166,7 +166,7 @@ mod dispatch {
     }
 }
 
-#[cfg(any(all(test, stalwart_tests), swar_alnum))]
+#[cfg(any(all(test, uumail_tests), swar_alnum))]
 mod swar {
     use super::{
         super::{CLASS_ALPHA, CLASS_DIGIT},
@@ -216,7 +216,7 @@ mod swar {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/nlp/src/tokenizers/types/scan/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/nlp/src/tokenizers/types/scan/tests.rs"]
 mod tests;

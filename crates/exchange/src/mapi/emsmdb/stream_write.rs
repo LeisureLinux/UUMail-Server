@@ -526,7 +526,7 @@ fn write_at(bytes: &mut Vec<u8>, start: usize, data: &[u8]) {
     bytes.extend_from_slice(rest);
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/stream_write/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange/src/mapi/emsmdb/stream_write/tests.rs"]
 mod tests;

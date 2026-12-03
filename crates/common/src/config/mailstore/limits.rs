@@ -197,7 +197,7 @@ impl Display for EmailLimitError {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/config/mailstore/limits/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/config/mailstore/limits/tests.rs"]
 mod tests;

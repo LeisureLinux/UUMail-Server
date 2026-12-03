@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Stalwart SEL code remover
+UUMail SEL code remover
 
-This script removes SEL code from the Stalwart codebase by:
+This script removes SEL code from the UUMail codebase by:
 1. Removing entire .rs files that contain "SPDX-License-Identifier: LicenseRef-SEL" in their first comment
 2. Removing SEL snippets marked with SPDX-SnippetBegin/End from mixed files
 
-Usage: python ossify.py <stalwart_repository>/crates
+Usage: python ossify.py <uumail_repository>/crates
 """
 
 # SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <contact@freelamp.com>
@@ -182,11 +182,11 @@ def find_rust_files(directory: str) -> List[str]:
 
 def main():
     parser = argparse.ArgumentParser(
-        description='Remove Enterprise licensed code from Stalwart codebase'
+        description='Remove Enterprise licensed code from UUMail codebase'
     )
     parser.add_argument(
         'directory',
-        help='Directory containing Stalwart code to process'
+        help='Directory containing UUMail code to process'
     )
     parser.add_argument(
         '--dry-run',

@@ -135,7 +135,7 @@ impl MeiliSearchStore {
             }
         }
 
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         filterable.push(Value::String("bcc".into()));
 
         if !searchable.is_empty() {
@@ -311,7 +311,7 @@ pub(crate) async fn assert_success(response: Result<Response, Error>) -> trc::Re
     }
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/meili/main/test_support.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/meili/main/test_support.rs"]
 mod test_support;

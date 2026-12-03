@@ -154,7 +154,7 @@ impl DkimSignatureType {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/registry/src/utils/dkim/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/registry/src/utils/dkim/tests.rs"]
 mod tests;

@@ -84,7 +84,7 @@ fn hex_value(digit: u8) -> Option<u8> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/convert/category/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/convert/category/tests.rs"]
 mod tests;

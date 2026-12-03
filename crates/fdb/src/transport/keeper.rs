@@ -283,7 +283,7 @@ impl Keeper {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 pub(crate) fn future_sizes(peer: &Arc<PeerShared>, stream: TcpStream) -> (usize, usize, usize) {
     let detached = Arc::new(PeerShared::new(peer.address, peer.transport.clone()));
     let keeper = size_of_val(&Keeper::new(detached).run());

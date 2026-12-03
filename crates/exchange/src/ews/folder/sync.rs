@@ -408,7 +408,7 @@ fn invalid_state() -> Status<'static> {
     Status::error(ResponseCode::ErrorInvalidSyncStateData, INVALID_STATE)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/ews/folder/sync/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange/src/ews/folder/sync/tests.rs"]
 mod tests;

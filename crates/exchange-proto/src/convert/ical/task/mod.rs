@@ -159,7 +159,7 @@ fn due_of(series: &Series<'_>, main: &ICalendarComponent) -> Option<ZonedDateTim
         .or_else(|| series.span(main).map(|span| span.end))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange-proto/src/convert/ical/task/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/exchange-proto/src/convert/ical/task/tests.rs"]
 mod tests;

@@ -968,7 +968,7 @@ fn own_address(
     Ok(first)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/exchange/src/submit/tests.rs"]
+#[path = "../../../../uumail-tests/unit/exchange/src/submit/tests.rs"]
 mod tests;

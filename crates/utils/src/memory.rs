@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-#[cfg(any(target_os = "linux", all(test, stalwart_tests)))]
+#[cfg(any(target_os = "linux", all(test, uumail_tests)))]
 const CGROUP_V1_ROOT: &str = "/sys/fs/cgroup/memory";
-#[cfg(any(target_os = "linux", all(test, stalwart_tests)))]
+#[cfg(any(target_os = "linux", all(test, uumail_tests)))]
 const CGROUP_V1_FILES: &[&str] = &["memory.limit_in_bytes"];
-#[cfg(any(target_os = "linux", all(test, stalwart_tests)))]
+#[cfg(any(target_os = "linux", all(test, uumail_tests)))]
 const CGROUP_V2_ROOT: &str = "/sys/fs/cgroup";
-#[cfg(any(target_os = "linux", all(test, stalwart_tests)))]
+#[cfg(any(target_os = "linux", all(test, uumail_tests)))]
 const CGROUP_V2_FILES: &[&str] = &["memory.max", "memory.high"];
 
 pub fn available_memory() -> Option<u64> {
@@ -67,7 +67,7 @@ fn cgroup_memory_limit() -> Option<u64> {
     None
 }
 
-#[cfg(any(target_os = "linux", all(test, stalwart_tests)))]
+#[cfg(any(target_os = "linux", all(test, uumail_tests)))]
 #[derive(Clone, Copy)]
 struct CgroupMemory<'x> {
     root: &'static str,
@@ -75,7 +75,7 @@ struct CgroupMemory<'x> {
     path: &'x str,
 }
 
-#[cfg(any(target_os = "linux", all(test, stalwart_tests)))]
+#[cfg(any(target_os = "linux", all(test, uumail_tests)))]
 impl<'x> CgroupMemory<'x> {
     fn parse(line: &'x str) -> Option<Self> {
         let (_, entry) = line.split_once(':')?;
@@ -106,12 +106,12 @@ impl<'x> CgroupMemory<'x> {
     }
 }
 
-#[cfg(any(target_os = "linux", all(test, stalwart_tests)))]
+#[cfg(any(target_os = "linux", all(test, uumail_tests)))]
 fn parse_cgroup_limit(contents: &str) -> Option<u64> {
     contents.trim().parse().ok()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/utils/src/memory/tests.rs"]
+#[path = "../../../../uumail-tests/unit/utils/src/memory/tests.rs"]
 mod tests;

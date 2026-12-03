@@ -126,7 +126,7 @@ pub(crate) async fn resolve_mailbox(
     }))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/autodiscover/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange/src/autodiscover/tests.rs"]
 mod tests;

@@ -518,7 +518,7 @@ fn member<'a>(entry: &'a [u8], card: Option<&'a [u8]>) -> Option<DistMember<'a>>
     })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/convert/vcard/distlist/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange-proto/src/convert/vcard/distlist/tests.rs"]
 mod tests;

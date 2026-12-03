@@ -106,7 +106,7 @@ impl Email {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/spam-filter/src/modules/sanitize/test.rs"]
+#[path = "../../../../../uumail-tests/unit/spam-filter/src/modules/sanitize/test.rs"]
 mod test;

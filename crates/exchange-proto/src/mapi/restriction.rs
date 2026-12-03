@@ -550,7 +550,7 @@ fn write_tagged(out: &mut Vec<u8>, tag: PropTag, value: &PropValue<'_>, mode: Va
     encode_value_in(out, value, mode);
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/mapi/restriction/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/mapi/restriction/tests.rs"]
 mod tests;

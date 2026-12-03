@@ -227,7 +227,7 @@ fn int_property(db: &Db, cf: &Cf<'_>, name: &str) -> trc::Result<u64> {
         .map_err(into_error)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/rocksdb/blob_gc/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/rocksdb/blob_gc/tests.rs"]
 mod tests;

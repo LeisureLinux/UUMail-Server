@@ -58,7 +58,7 @@ impl WkdLookup for Server {
 
     async fn wkd_is_advanced(&self, domain: &str) -> Option<bool> {
         let advanced_host = format!("openpgpkey.{domain}");
-        #[cfg(not(stalwart_tests))]
+        #[cfg(not(uumail_tests))]
         let advanced = match self
             .core
             .smtp
@@ -72,7 +72,7 @@ impl WkdLookup for Server {
             Err(err) if err.is_no_records_found() => false,
             Err(_) => return None,
         };
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         let advanced = !advanced_host.is_empty() && WkdUrl::test_advanced(domain);
 
         Some(advanced)
@@ -105,7 +105,7 @@ impl WkdUrl {
         )
     }
 
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     fn test_advanced(domain: &str) -> bool {
         domain.starts_with("advanced.")
     }
@@ -127,7 +127,7 @@ fn local_part_hash(local_part: &str) -> String {
     encoded
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/gateway/discovery/wkd/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/gateway/discovery/wkd/tests.rs"]
 mod tests;

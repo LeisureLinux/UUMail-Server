@@ -268,7 +268,7 @@ pub(super) fn envelope_error<T, V>(
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/storage/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/storage/tests.rs"]
 mod tests;

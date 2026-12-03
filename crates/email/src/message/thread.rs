@@ -111,7 +111,7 @@ fn subject_thread_name<'x>(value: HeaderValue<'x>) -> &'x str {
     thread_name(floor_str(subject, MAX_VALUE_LEN))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/email/src/message/thread/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/email/src/message/thread/tests.rs"]
 mod tests;

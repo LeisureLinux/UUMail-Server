@@ -124,7 +124,7 @@ fn dedup_strings<'a>(items: &[Variable<'a>], arena: &'a Bump) -> &'a [Variable<'
     result.into_bump_slice()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/expr/functions/array/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/expr/functions/array/tests.rs"]
 mod tests;

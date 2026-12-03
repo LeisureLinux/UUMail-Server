@@ -15,7 +15,7 @@ mail-auth = { version = "0.16.0" }
 ahash = { version = "0.8", features = ["serde"] }
 jiff = "1.0.3"
 aws-lc-rs = { version = "1" }
-encodify = "1.0"
+encodify = { git = "https://github.com/LeisureLinux/encodify", tag = "v1.0.3-uumail1" }
 reqwest = { version = "0.13", default-features = false, features = ["rustls", "http2", "stream"]}
 futures = "0.3"
 form_urlencoded = "1.2.3"

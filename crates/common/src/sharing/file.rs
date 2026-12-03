@@ -212,7 +212,7 @@ fn is_readable(acl: &Bitmap<Acl>) -> bool {
     acl.contains(Acl::Read) || acl.contains(Acl::ReadItems)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/sharing/file/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/sharing/file/tests.rs"]
 mod tests;

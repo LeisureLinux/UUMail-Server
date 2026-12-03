@@ -561,7 +561,7 @@ const fn flags(priority: Priority, causality: Causality) -> u32 {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/grv/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/grv/tests.rs"]
 mod tests;

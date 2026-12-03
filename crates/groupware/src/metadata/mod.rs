@@ -118,7 +118,7 @@ pub(crate) fn tracked_kinds(bits: u8) -> MetadataKinds {
     MetadataKinds::from_bits(bits & METADATA_KINDS.bits()).unwrap_or(MetadataKinds::NONE)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/metadata/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/groupware/src/metadata/tests.rs"]
 mod tests;

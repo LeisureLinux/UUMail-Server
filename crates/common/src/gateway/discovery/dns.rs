@@ -185,7 +185,7 @@ impl KeyRecordLookup for Server {
     }
 
     async fn key_records(&self, name: String, record_type: RecordType) -> KeyRecords {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         if let Some(records) = test_records(&name) {
             return records;
         }
@@ -270,10 +270,10 @@ impl KeyRecords {
     }
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/gateway/discovery/dns/test_support.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/gateway/discovery/dns/test_support.rs"]
 pub mod test_support;
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 use test_support::test_records;

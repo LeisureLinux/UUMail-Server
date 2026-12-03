@@ -318,7 +318,7 @@ impl<'de> Deserialize<'de> for GlobPattern {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/utils/src/glob/tests.rs"]
+#[path = "../../../../uumail-tests/unit/utils/src/glob/tests.rs"]
 mod tests;

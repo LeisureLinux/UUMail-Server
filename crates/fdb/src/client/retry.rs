@@ -68,7 +68,7 @@ impl Default for Retry {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/retry/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/retry/tests.rs"]
 mod tests;

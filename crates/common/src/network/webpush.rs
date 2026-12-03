@@ -193,7 +193,7 @@ fn secret_key_from_explicit_params(pem: &str) -> Option<SecretKey> {
     SecretKey::from_sec1_der(private_key_info.private_key.as_bytes()).ok()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/network/webpush/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/network/webpush/tests.rs"]
 mod tests;

@@ -1137,7 +1137,7 @@ fn hash_credential_permissions(hasher: &mut AHasher, permissions: &structs::Cred
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/auth/access_token/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/auth/access_token/tests.rs"]
 mod tests;

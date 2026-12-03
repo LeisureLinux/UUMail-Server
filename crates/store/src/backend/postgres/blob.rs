@@ -19,7 +19,7 @@ impl PostgresStore {
             .prepare_cached("SELECT v FROM t WHERE k = $1")
             .await
             .map_err(into_error)?;
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         super::probe::record(super::probe::Statement::Read);
         conn.query_opt(&s, &[&key])
             .await
@@ -49,7 +49,7 @@ impl PostgresStore {
             )
             .await
             .map_err(into_error)?;
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         super::probe::record(super::probe::Statement::AutocommitWrite);
         conn.execute(&s, &[&key, &data])
             .await
@@ -63,7 +63,7 @@ impl PostgresStore {
             .prepare_cached("DELETE FROM t WHERE k = $1")
             .await
             .map_err(into_error)?;
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         super::probe::record(super::probe::Statement::AutocommitWrite);
         conn.execute(&s, &[&key])
             .await

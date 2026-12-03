@@ -62,8 +62,8 @@ impl OAuthScopes {
     pub const ALWAYS_ALLOWED: Self = Self(Self::OPENID.0 | Self::OFFLINE_ACCESS.0);
     pub const INTEROPERABLE: Self =
         Self(Self::MAIL.0 | Self::CONTACTS.0 | Self::CALENDARS.0 | Self::FILES.0);
-    pub const STALWART: Self = Self(Self::SECURITY.0 | Self::SETTINGS.0 | Self::FULL.0);
-    pub const GRANTABLE: Self = Self(Self::INTEROPERABLE.0 | Self::STALWART.0);
+    pub const UUMAIL: Self = Self(Self::SECURITY.0 | Self::SETTINGS.0 | Self::FULL.0);
+    pub const GRANTABLE: Self = Self(Self::INTEROPERABLE.0 | Self::UUMAIL.0);
     pub const ALL: Self = Self(Self::ALWAYS_ALLOWED.0 | Self::GRANTABLE.0);
     pub const DAV: Self = Self(Self::CONTACTS.0 | Self::CALENDARS.0 | Self::FILES.0);
     pub const EXPIRED_CREDENTIAL: Self = Self(Self::SECURITY.0 | Self::FULL.0);
@@ -91,9 +91,9 @@ impl OAuthScopes {
             "urn:ietf:params:oauth:scope:contacts" => OAuthScopes::CONTACTS,
             "urn:ietf:params:oauth:scope:calendars" => OAuthScopes::CALENDARS,
             "urn:ietf:params:oauth:scope:files" => OAuthScopes::FILES,
-            "urn:stalwart:oauth:scope:security" => OAuthScopes::SECURITY,
-            "urn:stalwart:oauth:scope:settings" => OAuthScopes::SETTINGS,
-            "urn:stalwart:oauth:scope:full" => OAuthScopes::FULL,
+            "urn:uumail:oauth:scope:security" => OAuthScopes::SECURITY,
+            "urn:uumail:oauth:scope:settings" => OAuthScopes::SETTINGS,
+            "urn:uumail:oauth:scope:full" => OAuthScopes::FULL,
         )
         .copied()
         .unwrap_or_default()
@@ -639,7 +639,7 @@ pub fn scope_data_types(scopes: OAuthScopes) -> Bitmap<DataType> {
     Bitmap::from_bits(SCOPE_DATA_TYPES[scopes.scoped_index()])
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/auth/oauth/scope/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/auth/oauth/scope/tests.rs"]
 mod tests;

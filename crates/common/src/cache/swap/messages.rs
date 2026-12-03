@@ -325,12 +325,12 @@ fn copy_uid(src: &[u64_ule]) -> Arc<[MessageUid]> {
         .collect()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/cache/swap/messages/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/cache/swap/messages/tests.rs"]
 mod tests;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/cache/swap/messages/perf_probe.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/cache/swap/messages/perf_probe.rs"]
 mod perf_probe;

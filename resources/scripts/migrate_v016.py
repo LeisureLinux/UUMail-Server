@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Stalwart v0.16 migration helper.
+UUMail v0.16 migration helper.
 
 Two modes:
 
-  dump    — pull all settings and principals from a Stalwart server via the
+  dump    — pull all settings and principals from a UUMail server via the
             management API into two JSON files.
 
   convert — read those two JSON files and emit:
-              * config.json   — plain DataStore object (Stalwart's main config)
+              * config.json   — plain DataStore object (UUMail's main config)
               * export.json   — NDJSON stream of `update`/`create` ops for
                                everything else, one op per line, in load order.
 
@@ -66,7 +66,7 @@ class ApiError(RuntimeError):
 class ConvertError(RuntimeError):
     pass
 
-class StalwartClient:
+class UUMailClient:
     def __init__(
         self,
         base_url: str,
@@ -234,9 +234,9 @@ def _principal_name(p: dict[str, Any]) -> str:
 
 def cmd_dump(args: argparse.Namespace) -> int:
     if args.token:
-        client = StalwartClient(args.url, token=args.token, verify=False)
+        client = UUMailClient(args.url, token=args.token, verify=False)
     elif args.username and args.password:
-        client = StalwartClient(
+        client = UUMailClient(
             args.url,
             username=args.username,
             password=args.password,
@@ -478,7 +478,7 @@ def apply_path_patches(value: Any, patches: list[tuple[str, str]]) -> tuple[Any,
         return (new_dict, count)
     return (value, 0)
 
-def detect_legacy_paths(settings: dict[str, str], prefix: str = "/opt/stalwart") -> int:
+def detect_legacy_paths(settings: dict[str, str], prefix: str = "/opt/uumail") -> int:
 
     needle = prefix.rstrip("/") + "/"
     exact = prefix.rstrip("/")
@@ -2045,14 +2045,14 @@ def cmd_convert(args: argparse.Namespace) -> int:
 
     patches: list[tuple[str, str]] = list(args.patch_paths or [])
     if not patches and not args.keep_paths:
-        legacy = detect_legacy_paths(settings, "/opt/stalwart")
+        legacy = detect_legacy_paths(settings, "/opt/uumail")
         if legacy:
             print(
-                f"notice: detected legacy Docker paths under /opt/stalwart in "
+                f"notice: detected legacy Docker paths under /opt/uumail in "
                 f"{legacy} settings.\n"
                 f"        the v0.16 Docker image mounts persistent data at "
-                f"/var/lib/stalwart.\n"
-                f"        rerun with --patch-paths /opt/stalwart=/var/lib/stalwart "
+                f"/var/lib/uumail.\n"
+                f"        rerun with --patch-paths /opt/uumail=/var/lib/uumail "
                 f"to rewrite,\n"
                 f"        or pass --keep-paths to suppress this notice "
                 f"(e.g. for binary deployments).",
@@ -2099,13 +2099,13 @@ def cmd_convert(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        description="Dump / migrate a Stalwart server via its management API.",
+        description="Dump / migrate a UUMail server via its management API.",
     )
     sub = p.add_subparsers(dest="command", required=True)
 
     d = sub.add_parser("dump", help="Dump settings and principals to JSON files.")
     d.add_argument("--url", required=True,
-                   help="Base URL of the Stalwart server, e.g. https://mail.example.com")
+                   help="Base URL of the UUMail server, e.g. https://mail.example.com")
     d.add_argument("--token", help="Bearer token.")
     d.add_argument("--username", help="Admin username for HTTP Basic auth.")
     d.add_argument("--password", help="Admin password for HTTP Basic auth.")
@@ -2132,7 +2132,7 @@ def build_parser() -> argparse.ArgumentParser:
                    help="Rewrite paths beginning with SOURCE to DEST in both "
                         "config.json and export.json. May be passed multiple "
                         "times. Use to migrate Docker deployments from "
-                        "/opt/stalwart to /var/lib/stalwart.")
+                        "/opt/uumail to /var/lib/uumail.")
     c.add_argument("--keep-paths", action="store_true",
                    help="Suppress the legacy-path detection notice. Use when "
                         "the on-disk paths in the v0.15 deployment are also "

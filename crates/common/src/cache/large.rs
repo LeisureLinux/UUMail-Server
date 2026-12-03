@@ -712,7 +712,7 @@ fn admits_resources(
     false
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/cache/large/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/cache/large/tests.rs"]
 mod tests;

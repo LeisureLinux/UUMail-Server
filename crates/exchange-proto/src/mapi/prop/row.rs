@@ -648,7 +648,7 @@ impl<'a> Iterator for RowCells<'a, '_, '_> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/mapi/prop/row/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange-proto/src/mapi/prop/row/tests.rs"]
 mod tests;

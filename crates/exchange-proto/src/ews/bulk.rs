@@ -387,7 +387,7 @@ fn write_property(out: &mut impl RecordSink, property: &RawProperty<'_>) {
     out.push(property.value);
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/ews/bulk/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/ews/bulk/tests.rs"]
 mod tests;

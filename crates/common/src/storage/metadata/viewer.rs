@@ -400,7 +400,7 @@ pub(super) fn parse_owner_key(key: &[u8]) -> trc::Result<(u32, u8)> {
         .ok_or_else(|| trc::Error::corrupted_key(key, None, trc::location!()))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/storage/metadata/viewer/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/storage/metadata/viewer/tests.rs"]
 mod tests;

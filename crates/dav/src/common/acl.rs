@@ -601,7 +601,7 @@ pub(crate) fn current_user_privilege_set(acl_bitmap: Bitmap<Acl>) -> Vec<Privile
     privileges
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/dav/src/common/acl/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/dav/src/common/acl/tests.rs"]
 mod tests;

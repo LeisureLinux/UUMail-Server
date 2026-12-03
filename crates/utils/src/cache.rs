@@ -755,12 +755,12 @@ impl<K: Eq + Hash + CacheItemWeight, V: Clone + CacheItemWeight> ResolverCache<K
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/utils/src/cache/tests.rs"]
+#[path = "../../../../uumail-tests/unit/utils/src/cache/tests.rs"]
 mod tests;
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/utils/src/cache/test_support.rs"]
+#[path = "../../../../uumail-tests/unit/utils/src/cache/test_support.rs"]
 mod test_support;

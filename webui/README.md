@@ -14,7 +14,7 @@
 
 悠邮 WebUI 是基于 schema 驱动的单页应用，用于管理 UUMail 邮件服务器。登录后从服务端 `/api/schema` 获取 JSON schema，动态生成所有表单、列表、导航和布局——没有硬编码的对象类型、字段名或布局。
 
-> 本目录是从 [stalwartlabs/webui](https://github.com/stalwartlabs/webui) fork 而来，已移除企业版代码并完成简体中文本地化。
+> 本目录是从 [uumaillabs/webui](https://github.com/UUMail-WebUI/UUMail-WebUI) fork 而来，已移除企业版代码并完成简体中文本地化。
 
 ## 功能特性
 
@@ -60,7 +60,7 @@ OAuth 2.0 客户端 ID 不是构建时设置，而是在运行时从 `index.html
 <meta name="oauth-client-id" content="" />
 ```
 
-服务端在返回页面时重写 `content` 属性，因此一份构建可用于任何部署。未配置时属性留空，后台回退到 `stalwart-webui`（兼容标识）。
+服务端在返回页面时重写 `content` 属性，因此一份构建可用于任何部署。未配置时属性留空，后台回退到 `uumail-webui`（兼容标识）。
 
 ### 开发模式跳过 OAuth
 
@@ -102,7 +102,7 @@ npm run preview
 
 ## 许可证
 
-本项目（UUMail WebUI，fork 自 Stalwart WebUI）采用 [GNU Affero General Public License v3.0](./LICENSES/AGPL-3.0-only.txt)（AGPL-3.0）授权。所有专有的 Stalwart Enterprise License（SEL）代码已移除。每个源文件头部均按 [REUSE](https://reuse.software/) 规范标注许可。
+本项目（UUMail WebUI，fork 自 UUMail WebUI）采用 [GNU Affero General Public License v3.0](./LICENSES/AGPL-3.0-only.txt)（AGPL-3.0）授权。所有专有的 UUMail Enterprise License（SEL）代码已移除。每个源文件头部均按 [REUSE](https://reuse.software/) 规范标注许可。
 
 ## 版权
 

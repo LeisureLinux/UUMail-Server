@@ -185,7 +185,7 @@ fn decode_literal(raw: &[u8], out: &mut Vec<u8>) {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/object/string/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/text-extract/src/pdf/object/string/tests.rs"]
 mod tests;

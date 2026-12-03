@@ -19,7 +19,7 @@ pub use minid::MinimalId;
 pub use stat::Stat;
 pub use verbs::{NspiBody, NspiRequest, parse_nspi, write_nspi_success};
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/mapi/nspi/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange-proto/src/mapi/nspi/tests.rs"]
 mod tests;

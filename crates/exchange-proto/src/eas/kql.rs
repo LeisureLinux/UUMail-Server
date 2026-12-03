@@ -283,7 +283,7 @@ fn nested(depth: usize) -> Result<usize, TooDeep> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/eas/kql/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/eas/kql/tests.rs"]
 mod tests;

@@ -327,7 +327,7 @@ fn reverse_runs(visual: &str, out: &mut String) {
     out.push_str(visual.get(copied..).unwrap_or_default());
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/layout/line/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/text-extract/src/pdf/layout/line/tests.rs"]
 mod tests;

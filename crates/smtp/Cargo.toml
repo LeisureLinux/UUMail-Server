@@ -44,10 +44,10 @@ serde_json = "1.0"
 rkyv.workspace = true
 compact_str = "0.10.0"
 hashify = { version = "0.3" }
-encodify = "1.0"
+encodify = { git = "https://github.com/LeisureLinux/encodify", tag = "v1.0.3-uumail1" }
 memchr = "2.8"
 
-[target.'cfg(stalwart_tests)'.dependencies]
+[target.'cfg(uumail_tests)'.dependencies]
 mail-auth = { version = "0.16.0", features = ["test"] }
 
 [dev-dependencies]

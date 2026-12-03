@@ -190,7 +190,7 @@ impl<T: JmapObject> GetRequest<T> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-proto/src/method/get/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-proto/src/method/get/tests.rs"]
 mod tests;

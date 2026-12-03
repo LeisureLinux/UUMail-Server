@@ -347,7 +347,7 @@ fn escape(out: &mut dyn fmt::Write, text: &str, context: Escape) -> fmt::Result 
     out.write_str(text.get(last..).unwrap_or_default())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/types/src/metadata/xml/writer/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/types/src/metadata/xml/writer/tests.rs"]
 mod tests;

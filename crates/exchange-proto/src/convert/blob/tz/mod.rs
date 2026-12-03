@@ -455,7 +455,7 @@ fn relative_date(local: DateTime) -> SystemTime {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange-proto/src/convert/blob/tz/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/exchange-proto/src/convert/blob/tz/tests.rs"]
 mod tests;

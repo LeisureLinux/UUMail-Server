@@ -171,7 +171,7 @@ fn plausible_tail(data: &[u8], end: usize) -> bool {
     true
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/text-extract/src/pdf/content/inline/markers/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/text-extract/src/pdf/content/inline/markers/tests.rs"]
 mod tests;

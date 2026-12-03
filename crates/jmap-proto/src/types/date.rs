@@ -307,7 +307,7 @@ impl From<u64> for UTCDate {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-proto/src/types/date/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-proto/src/types/date/tests.rs"]
 mod tests;

@@ -675,7 +675,7 @@ fn descendants(cache: &GroupwareResources, document_id: u32, max_depth: usize) -
     ids
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap/src/file/query/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap/src/file/query/tests.rs"]
 mod tests;

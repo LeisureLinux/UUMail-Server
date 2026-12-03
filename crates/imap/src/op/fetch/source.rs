@@ -69,7 +69,7 @@ impl DecodedSources {
         self.len() == 0
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(super) fn bytes_held(&self) -> usize {
         [&self.source, &self.leaf]
             .into_iter()

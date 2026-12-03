@@ -190,7 +190,7 @@ impl Entry {
         }
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(super) fn counter_value(&self) -> i64 {
         match &self.payload {
             Payload::Counter(counter) => counter.load(Ordering::Relaxed),

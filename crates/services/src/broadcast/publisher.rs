@@ -212,7 +212,7 @@ impl<'x> Intake<'x> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/services/src/broadcast/publisher/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/services/src/broadcast/publisher/tests.rs"]
 mod tests;

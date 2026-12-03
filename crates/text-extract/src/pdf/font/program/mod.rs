@@ -14,9 +14,9 @@ mod sfnt;
 mod truetype;
 mod type1;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/text-extract/src/pdf/font/program/tests/mod.rs"]
+#[path = "../../../../../../../uumail-tests/unit/text-extract/src/pdf/font/program/tests/mod.rs"]
 mod tests;
 
 pub(crate) use self::cff::Cff;
@@ -56,7 +56,7 @@ impl<'x> CodeNames<'x> {
         self.names.get(usize::from(code)).copied().flatten()
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn iter(&self) -> impl Iterator<Item = (u8, &'x [u8])> + '_ {
         (0..=u8::MAX)
             .zip(self.names.iter())

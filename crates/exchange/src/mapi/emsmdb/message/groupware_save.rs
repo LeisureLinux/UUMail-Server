@@ -895,7 +895,7 @@ fn etag_origin(etag: &str) -> Option<u64> {
     etag.strip_prefix('"')?.strip_suffix('"')?.parse().ok()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/message/groupware_save/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/exchange/src/mapi/emsmdb/message/groupware_save/tests.rs"]
 mod tests;

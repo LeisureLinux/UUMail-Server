@@ -5,7 +5,7 @@
  */
 
 use crate::BlobStore;
-use encodify::base32::STALWART;
+use encodify::base32::UUMAIL;
 use registry::schema::structs;
 use std::{io::SeekFrom, ops::Range, path::PathBuf, sync::Arc};
 use tokio::{
@@ -119,7 +119,7 @@ impl FsStore {
         for byte in key.iter().take(self.hash_levels) {
             path.push(format!("{:x}", byte));
         }
-        path.push(STALWART.encode(key));
+        path.push(UUMAIL.encode(key));
         path
     }
 }

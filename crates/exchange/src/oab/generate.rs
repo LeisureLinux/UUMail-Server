@@ -35,9 +35,9 @@ use store::{
 use trc::AddContext;
 use types::blob_hash::BlobHash;
 
-#[cfg(not(stalwart_tests))]
+#[cfg(not(uumail_tests))]
 pub const OAB_REFRESH: u64 = 3600;
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 pub const OAB_REFRESH: u64 = 0;
 pub const OAB_LEASE: u64 = 600;
 pub const OAB_BLOB_HOLD: u64 = OAB_LEASE + 300;

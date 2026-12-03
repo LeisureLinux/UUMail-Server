@@ -147,7 +147,7 @@ pub struct Context<'x> {
 
 #[derive(Debug, Clone, Copy, Eq, PartialEq, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -184,7 +184,7 @@ impl Envelope {
 
 #[derive(Debug, Clone, Eq, PartialEq, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -197,7 +197,7 @@ pub type ExternalId = u32;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub(crate) struct FileCarbonCopy<T> {
@@ -240,7 +240,7 @@ pub enum VirusStatus {
     Virus,
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/sieve/src/tests/mod.rs"]
+#[path = "../../../../uumail-tests/unit/sieve/src/tests/mod.rs"]
 mod tests;

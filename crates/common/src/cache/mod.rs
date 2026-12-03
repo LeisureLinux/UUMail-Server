@@ -259,7 +259,7 @@ impl CacheItemWeight for GroupwareResources {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/cache/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/cache/tests.rs"]
 mod tests;

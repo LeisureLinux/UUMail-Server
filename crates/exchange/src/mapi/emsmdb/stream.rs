@@ -373,7 +373,7 @@ enum ReleaseOwner {
     Message(Option<u32>, Option<u32>),
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/stream/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange/src/mapi/emsmdb/stream/tests.rs"]
 mod tests;

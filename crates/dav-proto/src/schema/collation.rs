@@ -10,7 +10,7 @@ use types::collation::unicode_casemap;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum Collation {
@@ -21,7 +21,7 @@ pub enum Collation {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum MatchType {
@@ -208,7 +208,7 @@ impl TextMatch {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/dav-proto/src/schema/collation/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/dav-proto/src/schema/collation/tests.rs"]
 mod tests;

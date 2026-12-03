@@ -166,8 +166,8 @@ impl Runtime {
         #[allow(unused_mut)]
         let mut allowed_capabilities = AHashSet::from_iter(Capability::all().iter().cloned());
 
-        #[cfg(all(test, stalwart_tests))]
-        allowed_capabilities.insert(Capability::Other("vnd.stalwart.testsuite".to_string()));
+        #[cfg(all(test, uumail_tests))]
+        allowed_capabilities.insert(Capability::Other("vnd.uumail.testsuite".to_string()));
 
         Runtime {
             allowed_capabilities,

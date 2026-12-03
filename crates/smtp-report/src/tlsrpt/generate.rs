@@ -180,7 +180,7 @@ impl TlsReport {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/smtp-report/src/tlsrpt/generate/test.rs"]
+#[path = "../../../../../uumail-tests/unit/smtp-report/src/tlsrpt/generate/test.rs"]
 mod test;

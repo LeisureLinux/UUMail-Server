@@ -566,7 +566,7 @@ impl<'s> Values<'s> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/sieve/src/bytecode/view/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/sieve/src/bytecode/view/tests.rs"]
 mod tests;

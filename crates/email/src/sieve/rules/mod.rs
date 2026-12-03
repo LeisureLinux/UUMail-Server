@@ -33,7 +33,7 @@ pub mod managed;
 
 pub const MANAGED_SCRIPT_NAME: &str = "managed";
 pub const MANAGED_SCRIPT_ID: u32 = 0;
-pub const SENDER_AUTHENTICATED_ENV: &str = "vnd.stalwart.sender-authenticated";
+pub const SENDER_AUTHENTICATED_ENV: &str = "vnd.uumail.sender-authenticated";
 pub const NOT_JUNK_FLAG: &str = "$notjunk";
 pub const FLAGGED_FLAG: &str = "\\Flagged";
 pub const MAX_SIZE_KB: u64 = 1 << 32;
@@ -877,7 +877,7 @@ impl Display for RuleError {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/email/src/sieve/rules/tests/mod.rs"]
+#[path = "../../../../../../uumail-tests/unit/email/src/sieve/rules/tests/mod.rs"]
 mod tests;

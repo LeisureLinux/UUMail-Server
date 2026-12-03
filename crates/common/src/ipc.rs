@@ -448,7 +448,7 @@ impl EmailPush {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/common/src/ipc/tests.rs"]
+#[path = "../../../../uumail-tests/unit/common/src/ipc/tests.rs"]
 mod tests;

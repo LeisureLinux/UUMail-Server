@@ -15,7 +15,7 @@ use crate::compiler::{
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub(crate) struct Redirect {
@@ -29,7 +29,7 @@ pub(crate) struct Redirect {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Copy)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -41,7 +41,7 @@ pub enum NotifyItem {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -53,7 +53,7 @@ pub enum Notify {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Copy)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -74,7 +74,7 @@ pub enum Ret {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -94,7 +94,7 @@ pub enum ByTime<T> {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Copy)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]

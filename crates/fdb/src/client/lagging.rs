@@ -217,7 +217,7 @@ fn header<V>(
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/lagging/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/lagging/tests.rs"]
 mod tests;

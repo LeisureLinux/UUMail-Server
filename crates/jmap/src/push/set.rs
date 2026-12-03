@@ -509,7 +509,7 @@ fn email_push_error(description: &'static str) -> SetError<PushSubscriptionPrope
         .with_description(description)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap/src/push/set/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap/src/push/set/tests.rs"]
 mod tests;

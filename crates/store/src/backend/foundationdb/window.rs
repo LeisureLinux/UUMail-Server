@@ -125,7 +125,7 @@ pub(super) async fn read_keys<'k>(
         while window.len() < width
             && let Some((index, key)) = keys.next()
         {
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             super::probe::point_read(key);
             let read = trx.get(key);
             window.push_back(async move { (index, read.await) });
@@ -323,7 +323,7 @@ impl Head<'_> {
     where
         F: FnMut(usize, &[u8], &[u8]) -> trc::Result<bool> + Send,
     {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         super::probe::range_batch(page);
         let mut bytes = 0;
         for KeyValue { key, value } in page {
@@ -415,7 +415,7 @@ async fn read_chunks(
         RangeOptions::default(),
     )?;
     while let Some(page) = chunks.next(snapshot).await? {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         super::probe::range_batch(&page);
         for KeyValue { key, value } in &page {
             if is_chunk_of(key, base) {

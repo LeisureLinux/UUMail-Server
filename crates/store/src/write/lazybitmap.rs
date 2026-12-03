@@ -114,7 +114,7 @@ impl AsRef<RoaringBitmap> for LazyBitmap {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/write/lazybitmap/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/write/lazybitmap/tests.rs"]
 mod tests;

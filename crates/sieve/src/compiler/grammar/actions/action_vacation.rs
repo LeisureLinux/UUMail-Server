@@ -19,7 +19,7 @@ use crate::{
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub(crate) struct Vacation {
@@ -32,7 +32,7 @@ pub(crate) struct Vacation {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub(crate) struct TestVacation {
@@ -44,7 +44,7 @@ pub(crate) struct TestVacation {
 
 #[derive(Debug, Clone, PartialEq, Eq, Copy)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]

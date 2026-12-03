@@ -175,7 +175,7 @@ impl<'x> EndSessionParams<'x> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/http/src/auth/oauth/logout/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/http/src/auth/oauth/logout/tests.rs"]
 mod tests;

@@ -40,7 +40,7 @@ pub(crate) struct BurstHold {
     share: TimeoutShare,
     open: Option<OpenBurst>,
     yields: YieldGate,
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     stats: BurstStats,
 }
 
@@ -85,7 +85,7 @@ pub(crate) enum Hold {
     TimedOut { queued: u64 },
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct BurstStats {
     pub bursts: u64,
@@ -107,7 +107,7 @@ pub struct BurstStats {
 impl BurstHold {
     pub(crate) fn admits_yield(&mut self, depth: u64) -> bool {
         let admits = self.yields.admits(depth);
-        #[cfg(all(test, stalwart_tests))]
+        #[cfg(all(test, uumail_tests))]
         {
             self.stats.yields += u32::from(admits);
             self.stats.yield_skips += u32::from(!admits);
@@ -128,7 +128,7 @@ impl BurstHold {
         self.open = None;
         self.split = 0;
         self.armed = false;
-        #[cfg(all(test, stalwart_tests))]
+        #[cfg(all(test, uumail_tests))]
         {
             self.stats.gated += 1;
         }
@@ -183,7 +183,7 @@ impl BurstHold {
                     open.late += frames;
                     open.split = true;
                 }
-                #[cfg(all(test, stalwart_tests))]
+                #[cfg(all(test, uumail_tests))]
                 {
                     self.stats.joins += 1;
                 }
@@ -200,7 +200,7 @@ impl BurstHold {
                         (frames > queued, true)
                     }
                 };
-                #[cfg(all(test, stalwart_tests))]
+                #[cfg(all(test, uumail_tests))]
                 {
                     let held = !matches!(hold, Hold::None);
                     self.stats.holds += u64::from(held);
@@ -262,14 +262,14 @@ impl BurstHold {
             };
         self.armed = self.split >= if self.armed { DISARM_BELOW } else { ARM_AT };
         self.share.spend_burst();
-        #[cfg(all(test, stalwart_tests))]
+        #[cfg(all(test, uumail_tests))]
         {
             self.stats.bursts += 1;
             self.stats.split += u64::from(open.split);
         }
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn stats(&self) -> BurstStats {
         BurstStats {
             armed: self.armed,

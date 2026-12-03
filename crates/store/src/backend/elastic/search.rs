@@ -18,9 +18,9 @@ use crate::{
 use serde_json::{Map, Value, json};
 use std::{cmp::Ordering, fmt::Write};
 
-#[cfg(not(stalwart_tests))]
+#[cfg(not(uumail_tests))]
 const SEARCH_PAGE_SIZE: usize = 10_000;
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 const SEARCH_PAGE_SIZE: usize = 100;
 
 impl ElasticSearchStore {
@@ -385,7 +385,7 @@ fn json_serialize_str(request: &mut String, value: &str) {
     request.push('"');
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/elastic/search/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/elastic/search/tests.rs"]
 mod tests;

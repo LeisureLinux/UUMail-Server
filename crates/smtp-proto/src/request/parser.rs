@@ -1449,7 +1449,7 @@ struct MaybeZeroCopy<'y> {
     data: Cow<'y, str>,
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/smtp-proto/src/request/parser/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/smtp-proto/src/request/parser/tests.rs"]
 mod tests;

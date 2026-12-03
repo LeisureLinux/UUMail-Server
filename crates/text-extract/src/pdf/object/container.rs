@@ -149,7 +149,7 @@ impl<'a> Iterator for DictIter<'a> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/object/container/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/text-extract/src/pdf/object/container/tests.rs"]
 mod tests;

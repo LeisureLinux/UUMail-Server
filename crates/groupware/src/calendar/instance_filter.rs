@@ -336,7 +336,7 @@ fn entry_texts(entry: &ArchivedICalendarEntry, all_texts: bool) -> impl Iterator
     )
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/calendar/instance_filter/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/groupware/src/calendar/instance_filter/tests.rs"]
 mod tests;

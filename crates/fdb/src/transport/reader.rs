@@ -20,7 +20,7 @@ use std::{
 use tokio::io::{AsyncRead, AsyncReadExt};
 
 const MIN_FREE: usize = 256;
-#[cfg(any(target_os = "linux", all(test, stalwart_tests)))]
+#[cfg(any(target_os = "linux", all(test, uumail_tests)))]
 pub(crate) const QUEUED_READ_CAP: usize = 256 << 10;
 
 pub(crate) async fn run<R: AsyncRead + ReadGate + Unpin>(
@@ -36,7 +36,7 @@ pub(crate) async fn run<R: AsyncRead + ReadGate + Unpin>(
     loop {
         let gated = if hello && buf.bytes.is_empty() && gate.is_armed() {
             let gated = half.gate(&mut gate, &mut buf).await;
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, uumail_tests))]
             peer.record_gate(gate.stats());
             match gated {
                 Ok(gated) => gated,
@@ -49,7 +49,7 @@ pub(crate) async fn run<R: AsyncRead + ReadGate + Unpin>(
             Gated::Read(read) => (Ok(read), true),
             Gated::Pass => {
                 buf.reserve(hello.then_some(peer.framing));
-                #[cfg(all(test, stalwart_tests))]
+                #[cfg(all(test, uumail_tests))]
                 peer.record_rx_capacity(buf.bytes.capacity());
                 (half.read_buf(&mut buf.bytes).await, false)
             }
@@ -146,7 +146,7 @@ impl ReceiveBuffer {
         }
     }
 
-    #[cfg(any(target_os = "linux", all(test, stalwart_tests)))]
+    #[cfg(any(target_os = "linux", all(test, uumail_tests)))]
     pub(crate) fn reserve_queued(&mut self, queued: usize) {
         let wanted = queued.min(QUEUED_READ_CAP);
         if wanted > self.bytes.capacity() - self.bytes.len() {
@@ -179,7 +179,7 @@ impl ReceiveBuffer {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/transport/reader/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/transport/reader/tests.rs"]
 mod tests;

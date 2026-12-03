@@ -9,9 +9,9 @@ mod line;
 mod script;
 mod shift;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/layout/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/text-extract/src/pdf/layout/tests.rs"]
 mod tests;
 
 use self::{

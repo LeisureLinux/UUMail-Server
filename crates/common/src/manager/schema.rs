@@ -29,12 +29,12 @@ impl Server {
             Some(version) => {
                 let base = version & !DATABASE_SCHEMA_OSS_FLAG;
                 if base == DATABASE_SCHEMA_VERSION_BASE {
-                    // UUMail: 接受上游 Stalwart AGPL3/SEL 版创建的数据目录。
+                    // UUMail: 接受上游 UUMail AGPL3/SEL 版创建的数据目录。
                     // 两者 schema 结构相同（同一 fork 基础），只是 OSS flag 不同；
                     // 升级时直接改写版本标记为本版期望值。
                     trc::event!(
                         Server(trc::ServerEvent::Startup),
-                        Details = "Migrating data store schema flag from upstream Stalwart to UUMail",
+                        Details = "Migrating data store schema flag from upstream UUMail to UUMail",
                     );
                     self.write_schema_version().await
                 } else if base < DATABASE_SCHEMA_VERSION_BASE {

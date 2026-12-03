@@ -177,7 +177,7 @@ impl Transport {
         self.owner.shared.protocol_version()
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn detached_peer(&self, address: PeerAddress) -> Peer {
         Peer::from_counted(Arc::new(PeerShared::new(
             address,
@@ -185,7 +185,7 @@ impl Transport {
         )))
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub fn has_peer(&self, address: PeerAddress) -> bool {
         self.owner.shared.peers.lock().contains_key(&address)
     }

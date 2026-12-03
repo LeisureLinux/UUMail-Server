@@ -14,7 +14,7 @@ export function DefaultLogo() {
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 360 96"
-      aria-label={t('logo.stalwartAlt', 'UUMail 悠邮 Logo')}
+      aria-label={t('logo.uumailAlt', 'UUMail 悠邮 Logo')}
       className="h-7 w-auto max-w-[320px]"
       role="img"
     >

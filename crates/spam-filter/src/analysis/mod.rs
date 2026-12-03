@@ -263,7 +263,7 @@ pub(crate) fn contains_ignore_ascii_case(text: &str, needle: &str) -> bool {
     })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/spam-filter/src/analysis/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/spam-filter/src/analysis/tests.rs"]
 mod tests;

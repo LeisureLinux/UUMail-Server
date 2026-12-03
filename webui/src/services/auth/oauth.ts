@@ -12,7 +12,7 @@ import i18n from '@/i18n';
 
 const SCOPES_OVERRIDE = import.meta.env.VITE_OAUTH_SCOPES as string | undefined;
 
-const SESSION_PREFIX = 'stalwart-oauth-';
+const SESSION_PREFIX = 'uumail-oauth-';
 
 export interface DiscoveryResponse {
   authorization_endpoint: string;
@@ -20,7 +20,7 @@ export interface DiscoveryResponse {
   end_session_endpoint?: string;
   scopes_supported?: string[];
   client_id_metadata_document_supported?: boolean;
-  stalwart_required_scopes?: string[];
+  uumail_required_scopes?: string[];
   protected_resources?: string[];
 }
 
@@ -30,13 +30,13 @@ export function getMetaScopes(): string[] {
 }
 
 export function selectScopes(
-  discovery: Pick<DiscoveryResponse, 'scopes_supported' | 'stalwart_required_scopes'>,
+  discovery: Pick<DiscoveryResponse, 'scopes_supported' | 'uumail_required_scopes'>,
   override: string | undefined = SCOPES_OVERRIDE,
   extra: string[] = getMetaScopes(),
 ): string {
   const trimmed = override?.trim();
   if (trimmed) return trimmed;
-  const required = discovery.stalwart_required_scopes;
+  const required = discovery.uumail_required_scopes;
   const scopes = Array.isArray(required)
     ? required.filter((scope) => typeof scope === 'string' && scope.length > 0)
     : discovery.scopes_supported?.includes('openid')

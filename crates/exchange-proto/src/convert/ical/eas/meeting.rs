@@ -238,7 +238,7 @@ fn global_obj_id(uid: &str, instance_date: Option<(u16, u8, u8)>) -> Cow<'static
     String::from_utf8(out).map(Cow::Owned).unwrap_or_default()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange-proto/src/convert/ical/eas/meeting/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/exchange-proto/src/convert/ical/eas/meeting/tests.rs"]
 mod tests;

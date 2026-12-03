@@ -437,7 +437,7 @@ impl Slots {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/codec/write/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/codec/write/tests.rs"]
 mod tests;

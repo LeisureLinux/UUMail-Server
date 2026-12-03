@@ -29,7 +29,7 @@ pub fn locale_or_default(name: &str) -> &'static Locale {
     locale_by_language(language).unwrap_or(&EN_US_LOCALES)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/common/src/i18n/tests.rs"]
+#[path = "../../../../uumail-tests/unit/common/src/i18n/tests.rs"]
 mod tests;

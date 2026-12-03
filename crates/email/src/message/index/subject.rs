@@ -48,7 +48,7 @@ pub fn search_subject_query(text: &str) -> Cow<'_, str> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/email/src/message/index/subject/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/email/src/message/index/subject/tests.rs"]
 mod tests;

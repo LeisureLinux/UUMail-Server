@@ -96,7 +96,7 @@ impl Server {
 
     pub(crate) async fn delay_failed_authentication(&self) {
         // Random delay to mitigate user enumeration attacks
-        #[cfg(not(stalwart_tests))]
+        #[cfg(not(uumail_tests))]
         {
             use store::rand::{self, RngExt};
 
@@ -900,7 +900,7 @@ impl AuthRequest {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/auth/authentication/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/auth/authentication/tests.rs"]
 mod tests;

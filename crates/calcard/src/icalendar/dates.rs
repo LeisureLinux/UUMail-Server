@@ -26,7 +26,7 @@ use std::{
 
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize)
 )]
 pub struct CalendarExpand {
@@ -37,7 +37,7 @@ pub struct CalendarExpand {
 /// One instance of a calendar component, with its end already resolved.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize)
 )]
 pub struct CalendarEvent {
@@ -48,7 +48,7 @@ pub struct CalendarEvent {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize)
 )]
 pub struct CalendarError {
@@ -58,7 +58,7 @@ pub struct CalendarError {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize)
 )]
 pub enum CalendarErrorType {
@@ -861,7 +861,7 @@ impl Display for CalendarErrorType {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/calcard/src/icalendar/dates/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/calcard/src/icalendar/dates/tests.rs"]
 mod tests;

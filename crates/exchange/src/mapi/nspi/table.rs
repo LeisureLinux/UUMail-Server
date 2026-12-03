@@ -349,7 +349,7 @@ fn text_of<'a>(entry: &AbView<'a>, tag: PropTag) -> Option<Cow<'a, str>> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/mapi/nspi/table/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange/src/mapi/nspi/table/tests.rs"]
 pub mod tests;

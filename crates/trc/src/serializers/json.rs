@@ -314,7 +314,7 @@ impl<'de> serde::Deserialize<'de> for MetricType {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/trc/src/serializers/json/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/trc/src/serializers/json/tests.rs"]
 mod tests;

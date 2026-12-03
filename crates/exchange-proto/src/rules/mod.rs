@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/rules/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/rules/tests.rs"]
 mod tests;
 
 use std::ops::RangeInclusive;

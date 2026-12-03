@@ -620,7 +620,7 @@ pub(crate) fn transport_error(error: TransportError) -> Error {
     })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/dispatch/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/dispatch/tests.rs"]
 mod tests;

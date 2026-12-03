@@ -10,9 +10,9 @@ use mail_parser::{Message, MessagePart, PartId};
 use memchr::{memrchr, memrchr3};
 use std::{borrow::Cow, sync::OnceLock};
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/spam-filter/src/texts/tests.rs"]
+#[path = "../../../../uumail-tests/unit/spam-filter/src/texts/tests.rs"]
 mod tests;
 
 const MAX_TEXT_BYTES_PER_RAW_BYTE: usize = 3;

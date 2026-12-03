@@ -23,7 +23,7 @@ pub(crate) struct Visited {
 pub(crate) struct Page<'d> {
     pub(crate) dict: Dict<'d>,
     #[cfg_attr(
-        not(all(test, stalwart_tests)),
+        not(all(test, uumail_tests)),
         expect(
             dead_code,
             reason = "page identity is reported by the corpus inspection test"
@@ -33,7 +33,7 @@ pub(crate) struct Page<'d> {
     pub(crate) resources: Option<Dict<'d>>,
     pub(crate) media_box: Option<Array<'d>>,
     #[cfg_attr(
-        not(all(test, stalwart_tests)),
+        not(all(test, uumail_tests)),
         expect(
             dead_code,
             reason = "rotation never changes content order, only the page-tree tests read it"

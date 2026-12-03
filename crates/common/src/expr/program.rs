@@ -938,7 +938,7 @@ fn max_depth(ops: &[Op], incoming: &mut Vec<u32>) -> usize {
     max
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/expr/program/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/expr/program/tests.rs"]
 mod tests;

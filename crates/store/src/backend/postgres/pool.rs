@@ -79,13 +79,13 @@ impl PgConn {
         if !matches!(self.rollback_outcome(), RollbackOutcome::Succeeded) {
             return false;
         }
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         let statement = if crate::backend::sql_fault::fire() {
             crate::backend::sql_fault::FAILING_ROLLBACK
         } else {
             ROLLBACK
         };
-        #[cfg(not(stalwart_tests))]
+        #[cfg(not(uumail_tests))]
         let statement = ROLLBACK;
         match self.client.simple_query_raw(statement).now_or_never() {
             Some(Ok(stream)) => {
@@ -98,7 +98,7 @@ impl PgConn {
 
     fn check_deferred_rollback(&mut self) -> RecycleResult<trc::Error> {
         if let RollbackOutcome::Failed = self.rollback_outcome() {
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             crate::backend::sql_fault::record_detection(
                 crate::backend::sql_fault::Detection::Checkout,
             );

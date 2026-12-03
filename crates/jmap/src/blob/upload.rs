@@ -22,7 +22,7 @@ use std::future::Future;
 use trc::AddContext;
 use types::{blob::BlobClass, id::Id};
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 pub static DISABLE_UPLOAD_QUOTA: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(true);
 
@@ -229,7 +229,7 @@ impl BlobUpload for Server {
             .is_upload_allowed(access_token)
             .caused_by(trc::location!())?;
 
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         {
             // Used for concurrent upload tests
             if data == b"sleep" {
@@ -250,12 +250,12 @@ impl BlobUpload for Server {
                     .ctx(trc::Key::Total, self.core.jmap.upload_tmp_quota_amount)
                     .ctx(trc::Key::Expires, status.expires_in));
 
-                #[cfg(stalwart_tests)]
+                #[cfg(uumail_tests)]
                 if !DISABLE_UPLOAD_QUOTA.load(std::sync::atomic::Ordering::Relaxed) {
                     return err;
                 }
 
-                #[cfg(not(stalwart_tests))]
+                #[cfg(not(uumail_tests))]
                 return err;
             }
         }

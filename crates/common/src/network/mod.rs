@@ -331,7 +331,7 @@ pub fn ip_to_bytes_prefix(prefix: u8, ip: &IpAddr) -> Vec<u8> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/network/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/network/tests.rs"]
 mod tests;

@@ -759,7 +759,7 @@ impl Display for VariableType {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/sieve/src/compiler/lexer/string/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/sieve/src/compiler/lexer/string/tests.rs"]
 mod tests;

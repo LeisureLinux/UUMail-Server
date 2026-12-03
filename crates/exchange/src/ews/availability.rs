@@ -1090,7 +1090,7 @@ fn fault_response(ctx: &EwsContext, (code, text): Refusal) -> HttpResponse {
     ews_response(out).with_status_code(StatusCode::INTERNAL_SERVER_ERROR)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/ews/availability/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange/src/ews/availability/tests.rs"]
 mod tests;

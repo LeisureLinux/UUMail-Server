@@ -115,7 +115,7 @@ impl TaskLockManager for Server {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/services/src/task_manager/lock/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/services/src/task_manager/lock/tests.rs"]
 mod tests;

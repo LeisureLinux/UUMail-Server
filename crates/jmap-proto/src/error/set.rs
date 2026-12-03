@@ -120,7 +120,7 @@ pub enum SetErrorType {
     NoSupportedScheduleMethods,
     #[serde(rename = "mdnAlreadySent")]
     MdnAlreadySent,
-    // Stalwart registry errors
+    // UUMail registry errors
     #[serde(rename = "objectIsLinked")]
     ObjectIsLinked,
     #[serde(rename = "invalidForeignKey")]

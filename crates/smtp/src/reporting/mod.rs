@@ -117,7 +117,7 @@ impl AggregateTimestamp for AggregateFrequency {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/smtp/src/reporting/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/smtp/src/reporting/tests.rs"]
 mod tests;

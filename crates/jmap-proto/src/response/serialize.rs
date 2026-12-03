@@ -28,7 +28,7 @@ where
     serializer.collect_str(&format_args!("{value:x}"))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-proto/src/response/serialize/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-proto/src/response/serialize/tests.rs"]
 mod tests;

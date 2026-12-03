@@ -589,7 +589,7 @@ impl<'de> Deserialize<'de> for Call<RequestMethod<'de>> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-proto/src/request/parser/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-proto/src/request/parser/tests.rs"]
 mod tests;

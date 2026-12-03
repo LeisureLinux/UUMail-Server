@@ -8,7 +8,7 @@ use crate::{
     Command, ResponseCode, ResponseType, StatusResponse, protocol::metadata::MetadataCode,
 };
 use compact_str::CompactString;
-use encodify::{base32::STALWART, base64::STANDARD, utf7::IMAP};
+use encodify::{base32::UUMAIL, base64::STANDARD, utf7::IMAP};
 use std::fmt::Display;
 use types::id::Id;
 use types::keyword::Keyword;
@@ -81,7 +81,7 @@ impl ObjectId {
     pub fn decode_id(value: &[u8]) -> Option<Id> {
         match value {
             [b'a', _, ..] => None,
-            _ => STALWART.decode_u64(value).ok().map(Id::new),
+            _ => UUMAIL.decode_u64(value).ok().map(Id::new),
         }
     }
 
@@ -107,7 +107,7 @@ impl ObjectId {
                 }
                 first = false;
                 buf.extend_from_slice(key);
-                STALWART.encode_u64_append(value.id(), buf);
+                UUMAIL.encode_u64_append(value.id(), buf);
             }
         }
         buf.push(b')');
@@ -1050,7 +1050,7 @@ impl Display for Command {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/imap-proto/src/protocol/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/imap-proto/src/protocol/tests.rs"]
 mod tests;

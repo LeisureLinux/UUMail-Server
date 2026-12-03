@@ -466,7 +466,7 @@ fn line_end(bytes: &[u8]) -> usize {
     memchr2(b'\r', b'\n', bytes).unwrap_or(bytes.len())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/smtp-proto/src/response/parser/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/smtp-proto/src/response/parser/tests.rs"]
 mod tests;

@@ -321,7 +321,7 @@ fn sanitize_text(text: &str) -> String {
     out
 }
 
-#[cfg(all(test, stalwart_tests, feature = "postgres"))]
+#[cfg(all(test, uumail_tests, feature = "postgres"))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/search/document/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/search/document/tests.rs"]
 mod tests;

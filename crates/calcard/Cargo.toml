@@ -12,7 +12,7 @@ ahash = "0.8.14"
 jiff = "1.0.3"
 hashify = "0.3"
 memchr = "2.8"
-encodify = "1.0"
+encodify = { git = "https://github.com/LeisureLinux/encodify", tag = "v1.0.3-uumail1" }
 mail-parser = "1.0"
 simdutf8 = "0.1.5"
 smallvec = { version = "1.16", features = ["union"] }

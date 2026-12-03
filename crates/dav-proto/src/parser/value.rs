@@ -21,9 +21,9 @@ use quick_xml::{
 use std::{borrow::Cow, mem};
 use types::metadata::{XmlAttribute, XmlElement, XmlError, XmlName, XmlNode, XmlValue};
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/dav-proto/src/parser/value/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/dav-proto/src/parser/value/tests.rs"]
 mod tests;
 
 const XML_LANG: &str = "xml:lang";

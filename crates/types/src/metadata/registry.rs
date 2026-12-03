@@ -120,7 +120,7 @@ pub(crate) fn known_xml_namespace(id: u8) -> Option<&'static str> {
         .copied()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 pub(crate) fn known_xml_namespace_count() -> usize {
     KNOWN_XML_NAMESPACES.len()
 }

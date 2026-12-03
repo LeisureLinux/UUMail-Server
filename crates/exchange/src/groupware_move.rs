@@ -620,7 +620,7 @@ fn object_component(ical: &ArchivedICalendar) -> SupportedComponent {
         .unwrap_or(SupportedComponent::Other)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/exchange/src/groupware_move/tests.rs"]
+#[path = "../../../../uumail-tests/unit/exchange/src/groupware_move/tests.rs"]
 mod tests;

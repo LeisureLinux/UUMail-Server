@@ -125,7 +125,7 @@ pub(crate) fn push_decoded(value: &[u8], out: &mut Output<'_>) {
     out.push_utf8(rest);
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/text-extract/src/xml/attr/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/text-extract/src/xml/attr/tests.rs"]
 mod tests;

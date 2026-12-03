@@ -14,7 +14,7 @@ bytes = "1"
 calcard = { path = "../calcard", optional = true }
 compact_str = "0.10.0"
 crc32fast = "1.5"
-encodify = "1.0"
+encodify = { git = "https://github.com/LeisureLinux/encodify", tag = "v1.0.3-uumail1" }
 hashbrown = "0.17.2"
 hashify = "0.3"
 html5ever = "0.40"

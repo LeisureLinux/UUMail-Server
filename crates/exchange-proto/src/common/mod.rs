@@ -30,7 +30,7 @@ pub use token::{TOKEN_MAX, TokenBuf};
 pub use utf16::Utf16Le;
 pub use writer::LeWriter;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/common/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/common/tests.rs"]
 mod tests;

@@ -37,7 +37,7 @@ pub struct OpenIdMetadata<'x> {
     pub client_id_metadata_document_supported: bool,
     pub protected_resources: &'x [Box<str>],
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub stalwart_required_scopes: Option<&'static [&'static str]>,
+    pub uumail_required_scopes: Option<&'static [&'static str]>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -134,7 +134,7 @@ impl OpenIdHandler for Server {
             authorization_response_iss_parameter_supported: true,
             client_id_metadata_document_supported: true,
             protected_resources: &self.core.network.resources.identifiers,
-            stalwart_required_scopes: matches!(request, OidcMetadataRequest::Discover { .. })
+            uumail_required_scopes: matches!(request, OidcMetadataRequest::Discover { .. })
                 .then_some(DISCOVER_REQUIRED_SCOPES),
             issuer: issuer.to_string(),
         })

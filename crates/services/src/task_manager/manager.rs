@@ -518,7 +518,7 @@ fn is_enabled(task_type: TaskType, roles: &ClusterRoles) -> bool {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/services/src/task_manager/manager/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/services/src/task_manager/manager/tests.rs"]
 mod tests;

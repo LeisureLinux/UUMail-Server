@@ -1369,7 +1369,7 @@ impl ThreadMerge {
 mod checks;
 pub mod group;
 pub mod recheck;
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/email/src/message/ingest/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/email/src/message/ingest/tests.rs"]
 mod tests;

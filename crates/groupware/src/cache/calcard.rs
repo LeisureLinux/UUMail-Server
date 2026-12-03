@@ -492,7 +492,7 @@ pub(super) fn push_scheduling_container(builder: &mut ResourceChunkBuilder, docu
     });
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/cache/calcard/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/groupware/src/cache/calcard/tests.rs"]
 mod tests;

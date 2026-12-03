@@ -214,7 +214,7 @@ pub(crate) async fn read_named_properties(
         .caused_by(trc::location!())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/store/named/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange/src/store/named/tests.rs"]
 mod tests;

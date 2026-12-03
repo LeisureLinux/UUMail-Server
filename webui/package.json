@@ -1,11 +1,11 @@
 {
-  "name": "stalwart-webui",
+  "name": "uumail-webui",
   "private": true,
   "version": "2.1.1",
-  "stalwart": {
+  "uumail": {
     "minServerVersion": "1.0.0"
   },
-  "description": "Stalwart WebUI",
+  "description": "UUMail WebUI",
   "type": "module",
   "scripts": {
     "dev": "vite",

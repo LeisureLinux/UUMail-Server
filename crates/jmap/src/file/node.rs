@@ -573,7 +573,7 @@ impl ResolveCreatedReference<FileNodeProperty, FileNodeValue> for NoResolver {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap/src/file/node/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap/src/file/node/tests.rs"]
 mod tests;

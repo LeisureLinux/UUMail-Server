@@ -2821,8 +2821,8 @@ pub enum SieveCapability {
     Spamtest = 44,
     Spamtestplus = 45,
     Virustest = 46,
-    VndStalwartWhile = 47,
-    VndStalwartExpressions = 48,
+    VndUUMailWhile = 47,
+    VndUUMailExpressions = 48,
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]

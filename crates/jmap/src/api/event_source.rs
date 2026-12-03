@@ -87,9 +87,9 @@ impl EventSourceHandler for Server {
         }
 
         let mut ping = if ping > 0 {
-            #[cfg(not(stalwart_tests))]
+            #[cfg(not(uumail_tests))]
             let interval = std::cmp::max(ping, 30);
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             let interval = ping;
             let interval_duration = Duration::from_secs(interval as u64);
 

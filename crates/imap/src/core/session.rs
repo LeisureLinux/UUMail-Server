@@ -359,7 +359,7 @@ impl<T: SessionStream> super::SessionData<T> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/imap/src/core/session/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/imap/src/core/session/tests.rs"]
 mod tests;

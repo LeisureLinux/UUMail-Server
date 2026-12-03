@@ -500,7 +500,7 @@ impl<'x> NameCounts<'x> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/scheduling/attendee/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/groupware/src/scheduling/attendee/tests.rs"]
 mod tests;

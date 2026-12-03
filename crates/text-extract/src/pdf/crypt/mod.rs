@@ -11,9 +11,9 @@ mod legacy;
 mod modern;
 mod rc4;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/crypt/tests/mod.rs"]
+#[path = "../../../../../../uumail-tests/unit/text-extract/src/pdf/crypt/tests/mod.rs"]
 mod tests;
 
 use aws_lc_rs::cipher::DecryptingKey;
@@ -77,7 +77,7 @@ pub(crate) struct Decryptor {
     aes256: Option<DecryptingKey>,
     stream_method: CryptMethod,
     string_method: CryptMethod,
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     encrypt_metadata: bool,
 }
 
@@ -105,7 +105,7 @@ impl Decryptor {
                 aes256: None,
                 stream_method,
                 string_method,
-                #[cfg(all(test, stalwart_tests))]
+                #[cfg(all(test, uumail_tests))]
                 encrypt_metadata: dict.encrypt_metadata,
             });
         }
@@ -125,12 +125,12 @@ impl Decryptor {
             aes256,
             stream_method,
             string_method,
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, uumail_tests))]
             encrypt_metadata: dict.encrypt_metadata || version < PADDED_KEY_V,
         })
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn encrypts_metadata(&self) -> bool {
         self.encrypt_metadata
     }

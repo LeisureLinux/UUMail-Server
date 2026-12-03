@@ -308,7 +308,7 @@ fn within(hours: &WorkHours, utc: i64, duration: i64) -> bool {
         && end <= i64::from(hours.end_minutes).min(MINUTES_PER_DAY)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/ews/availability/suggest/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange/src/ews/availability/suggest/tests.rs"]
 mod tests;

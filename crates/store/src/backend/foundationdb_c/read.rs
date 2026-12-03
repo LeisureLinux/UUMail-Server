@@ -192,7 +192,7 @@ impl FdbStore {
             loop {
                 match stream.try_next().await {
                     Ok(Some(values)) => {
-                        #[cfg(stalwart_tests)]
+                        #[cfg(uumail_tests)]
                         super::probe::range_batch(&values);
                         read_key.clear();
                         if values.more()
@@ -377,7 +377,7 @@ impl FdbStore {
     pub(super) async fn apply_read_version(&self, trx: Transaction) -> trc::Result<Transaction> {
         trx.set_option(TransactionOption::ReadYourWritesDisable)
             .map_err(into_error)?;
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         if let Some(version) = super::probe::pinned_read_version() {
             trx.set_read_version(version);
             return Ok(trx);
@@ -399,7 +399,7 @@ impl FdbStore {
             self.version.refreshed(read_version);
         }
 
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         super::probe::read_version_applied(&trx).await;
 
         Ok(trx)

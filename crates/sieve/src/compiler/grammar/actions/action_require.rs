@@ -100,7 +100,7 @@ impl CompilerState<'_> {
                 merged.extend(capabilities);
                 *capabilties = merged.into_boxed_slice();
             } else {
-                #[cfg(all(test, stalwart_tests))]
+                #[cfg(all(test, uumail_tests))]
                 panic!(
                     "Invalid require instruction position {}.",
                     self.block.require_pos

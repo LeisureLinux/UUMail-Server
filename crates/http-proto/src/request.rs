@@ -15,9 +15,9 @@ use crate::HttpRequest;
 const MIN_FIRST_BODY_ALLOCATION: usize = 4 * 1024;
 const MIN_BODY_GROWTH: usize = 64 * 1024;
 const BODY_GROWTH_FACTOR: usize = 4;
-#[cfg(not(stalwart_tests))]
+#[cfg(not(uumail_tests))]
 const BODY_FRAME_TIMEOUT: Duration = Duration::from_secs(60);
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 const BODY_FRAME_TIMEOUT: Duration = Duration::from_secs(5);
 
 #[inline]

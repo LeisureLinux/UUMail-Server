@@ -40,7 +40,7 @@ rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem
 reqwest = { version = "0.13", default-features = false, features = ["rustls", "http2", "stream"]}
 serde = { version = "1.0", features = ["derive"]}
 serde_json = { version = "1.0", features = ["raw_value"] }
-encodify = "1.0"
+encodify = { git = "https://github.com/LeisureLinux/encodify", tag = "v1.0.3-uumail1" }
 x509-parser = "0.18"
 pem = "4.0"
 jiff = "1.0.3"
@@ -74,7 +74,7 @@ lz4_flex = { version = "0.14", features = ["frame"], default-features = false }
 hickory-proto = "0.26.3"
 nohash-hasher = "0.2.0"
 quick_cache = "0.7"
-zxcvbn = "3.1.1"
+zxcvbn = { git = "https://github.com/LeisureLinux/zxcvbn-rs", tag = "v3.1.1-uumail1" }
 pkcs8 = { version = "0.11.0", features = ["alloc", "std"] }
 quick-xml = "0.42"
 percent-encoding = "2.3.2"
@@ -91,7 +91,7 @@ libc = "0.2.191"
 [target.'cfg(target_os = "linux")'.dependencies]
 sd-notify = "0.5"
 
-[target.'cfg(stalwart_tests)'.dependencies]
+[target.'cfg(uumail_tests)'.dependencies]
 dns-update = { version = "0.6.3", features = ["test_provider"] }
 
 [features]

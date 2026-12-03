@@ -325,7 +325,7 @@ pub(crate) fn special_name(folder: SpecialFolder) -> Arc<str> {
     Arc::from(folder.display_name())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/folders/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange/src/folders/tests.rs"]
 mod tests;

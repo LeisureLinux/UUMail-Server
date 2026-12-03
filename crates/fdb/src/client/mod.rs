@@ -21,7 +21,7 @@ pub(crate) mod lookup;
 pub(crate) mod proxies;
 pub(crate) mod read_version;
 pub(crate) mod retry;
-#[cfg_attr(not(all(test, stalwart_tests)), expect(dead_code))]
+#[cfg_attr(not(all(test, uumail_tests)), expect(dead_code))]
 pub(crate) mod server;
 pub(crate) mod storage;
 pub(crate) mod transaction;
@@ -293,7 +293,7 @@ impl Cluster {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/tests.rs"]
 mod tests;

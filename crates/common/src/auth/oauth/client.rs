@@ -449,7 +449,7 @@ impl ClientRejection {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/auth/oauth/client/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/auth/oauth/client/tests.rs"]
 mod tests;

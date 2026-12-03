@@ -68,7 +68,7 @@ pub fn itip_unscheduled_update(
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/scheduling/event_create/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/groupware/src/scheduling/event_create/tests.rs"]
 mod tests;

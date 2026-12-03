@@ -338,7 +338,7 @@ pub(crate) fn readable(key: &[u8]) -> Result<bool> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/transaction/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/transaction/tests.rs"]
 mod tests;

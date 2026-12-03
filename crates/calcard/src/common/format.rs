@@ -318,7 +318,7 @@ pub(crate) trait BufferedWrite: Write {
 
 impl<W: Write + ?Sized> BufferedWrite for W {}
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/calcard/src/common/format/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/calcard/src/common/format/tests.rs"]
 mod tests;

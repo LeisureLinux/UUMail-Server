@@ -195,7 +195,7 @@ pub fn push_file(builder: &mut ResourceChunkBuilder, node: &ArchivedFileNode, do
     });
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/cache/file/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/groupware/src/cache/file/tests.rs"]
 mod tests;

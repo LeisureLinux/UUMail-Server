@@ -299,7 +299,7 @@ fn encode_value_property(
     encode_value(out, value, CountWidth::Rop);
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/mapi/rule_logic/message/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange-proto/src/mapi/rule_logic/message/tests.rs"]
 mod tests;

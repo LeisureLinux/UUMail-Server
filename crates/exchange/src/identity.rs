@@ -139,7 +139,7 @@ pub(crate) async fn primary_address(
     Ok(None)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/exchange/src/identity/tests.rs"]
+#[path = "../../../../uumail-tests/unit/exchange/src/identity/tests.rs"]
 mod tests;

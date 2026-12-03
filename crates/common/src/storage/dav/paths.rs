@@ -377,7 +377,7 @@ impl PathIndex {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/storage/dav/paths/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/storage/dav/paths/tests.rs"]
 mod tests;

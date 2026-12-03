@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-use encodify::base32::STALWART;
+use encodify::base32::UUMAIL;
 use jmap_tools::{Element, Property, Value};
 use std::{
     io::{Cursor, Write},
@@ -327,7 +327,7 @@ impl BlobId {
 
     #[inline]
     pub fn from_base32(value: impl AsRef<[u8]>) -> Option<Self> {
-        BlobId::from_iter(&mut STALWART.decoder(value.as_ref()))
+        BlobId::from_iter(&mut UUMAIL.decoder(value.as_ref()))
     }
 
     #[allow(clippy::should_implement_trait)]
@@ -444,7 +444,7 @@ impl std::fmt::Display for BlobId {
         write!(
             f,
             "{}",
-            STALWART.display(bytes.get_ref().get(..len).unwrap_or_default())
+            UUMAIL.display(bytes.get_ref().get(..len).unwrap_or_default())
         )
     }
 }
@@ -455,7 +455,7 @@ impl<'x, P: Property, E: Element + From<BlobId>> From<BlobId> for Value<'x, P, E
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/types/src/blob/tests.rs"]
+#[path = "../../../../uumail-tests/unit/types/src/blob/tests.rs"]
 mod tests;

@@ -180,7 +180,7 @@ pub(crate) fn account_key(account_id: u32, class: ExchangeClass) -> ValueKey<Val
     exchange_key(account_id, Collection::Principal, 0, class)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/store/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange/src/store/tests.rs"]
 mod tests;

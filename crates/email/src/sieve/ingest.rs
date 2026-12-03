@@ -878,7 +878,7 @@ impl SieveScriptIngest for Server {
                     ctx.resume(input);
                 }
 
-                #[cfg(stalwart_tests)]
+                #[cfg(uumail_tests)]
                 Err(sieve::runtime::RuntimeError::ScriptErrorMessage(err)) => {
                     panic!("Sieve test failed: {}", err);
                 }

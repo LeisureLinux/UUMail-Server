@@ -584,7 +584,7 @@ fn collector_seen(context: &SyncContext, key: ReplKey, cn: ChangeNumber) -> bool
         || matches!(&context.phase, SyncPhase::Collecting(imported) if imported.seen.contains(key, cn))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/ics/upload/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/exchange/src/mapi/emsmdb/ics/upload/tests.rs"]
 mod tests;

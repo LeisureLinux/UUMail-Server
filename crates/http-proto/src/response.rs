@@ -387,7 +387,7 @@ impl ToHttpResponse for JsonProblemResponse {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/http-proto/src/response/tests.rs"]
+#[path = "../../../../uumail-tests/unit/http-proto/src/response/tests.rs"]
 mod tests;

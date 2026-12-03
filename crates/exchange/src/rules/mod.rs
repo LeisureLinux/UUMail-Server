@@ -596,7 +596,7 @@ pub async fn rule_addresses(server: &Server, account: &AccountCache) -> trc::Res
     Ok(out)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/rules/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange/src/rules/tests.rs"]
 mod tests;

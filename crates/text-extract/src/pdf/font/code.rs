@@ -125,7 +125,7 @@ fn take(bytes: &[u8], len: usize, valid: bool) -> Code {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/font/code/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/text-extract/src/pdf/font/code/tests.rs"]
 mod tests;

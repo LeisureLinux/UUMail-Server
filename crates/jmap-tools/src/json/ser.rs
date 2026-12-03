@@ -47,7 +47,7 @@ impl Serialize for Number {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-tools/src/json/ser/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-tools/src/json/ser/tests.rs"]
 mod tests;

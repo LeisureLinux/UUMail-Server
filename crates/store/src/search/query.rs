@@ -1106,12 +1106,12 @@ impl GlobalContext<'_> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/search/query_differential.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/search/query_differential.rs"]
 mod differential;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/search/query/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/search/query/tests.rs"]
 mod tests;

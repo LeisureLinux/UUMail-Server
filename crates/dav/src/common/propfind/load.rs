@@ -23,9 +23,9 @@ use types::{
     field::{CalendarEventField, CalendarNotificationField, ContactField, Field},
 };
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/dav/src/common/propfind/load/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/dav/src/common/propfind/load/tests.rs"]
 mod tests;
 
 pub(super) const PROPFIND_BATCH_SIZE: usize = 256;

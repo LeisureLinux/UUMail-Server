@@ -181,7 +181,7 @@ fn key(event: QueueEvent) -> ValueKey<ValueClass> {
     ValueKey::from(ValueClass::Queue(QueueClass::MessageEvent(event)))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/smtp/src/queue/walk/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/smtp/src/queue/walk/tests.rs"]
 mod tests;

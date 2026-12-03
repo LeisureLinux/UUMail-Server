@@ -533,12 +533,12 @@ impl AlternativesFailed {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/balance/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/balance/tests.rs"]
 mod tests;
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/balance/test_support.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/balance/test_support.rs"]
 mod test_support;

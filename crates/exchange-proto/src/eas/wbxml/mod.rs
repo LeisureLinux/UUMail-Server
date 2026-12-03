@@ -32,7 +32,7 @@ pub(crate) const TAG_CONTENT: u8 = 0x40;
 pub(crate) const TAG_ATTRIBUTES: u8 = 0x80;
 pub(crate) const HEADER: [u8; 4] = [WBXML_VERSION, PUBLIC_ID_UNKNOWN, 0x6A, 0x00];
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/eas/wbxml/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange-proto/src/eas/wbxml/tests.rs"]
 mod tests;

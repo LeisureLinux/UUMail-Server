@@ -113,10 +113,10 @@ async fn store_maintenance(server: &Server, task: &TaskStoreMaintenance) -> trc:
                 .query::<RoaringBitmap>(RegistryQuery::new(ObjectType::Account))
                 .await?
             {
-                #[cfg(stalwart_tests)]
+                #[cfg(uumail_tests)]
                 let status = TaskStatus::at(now);
 
-                #[cfg(not(stalwart_tests))]
+                #[cfg(not(uumail_tests))]
                 let status =
                     TaskStatus::at(now + rand::RngExt::random_range(&mut rand::rng(), 0..=300));
 
@@ -242,7 +242,7 @@ async fn store_maintenance(server: &Server, task: &TaskStoreMaintenance) -> trc:
         | TaskStoreMaintenanceType::ResetRateLimiters
         | TaskStoreMaintenanceType::ResetBlobQuotas
         | TaskStoreMaintenanceType::RemoveAuthTokens => {
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             if let Some(test_var) = task.shard_index {
                 use crate::task_manager::outcome::{Failure, RetryClass};
 

@@ -733,7 +733,7 @@ fn locate(rows: &[TableRow], bookmark: &TableBookmark, len: u32) -> (u32, bool) 
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/table/rops/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/exchange/src/mapi/emsmdb/table/rops/tests.rs"]
 mod tests;

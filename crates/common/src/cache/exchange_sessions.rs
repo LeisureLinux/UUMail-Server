@@ -260,7 +260,7 @@ fn kind_count(entries: &[SessionEntry], kind: TypeId) -> usize {
     entries.iter().filter(|entry| entry.kind == kind).count()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/cache/exchange_sessions/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/cache/exchange_sessions/tests.rs"]
 mod tests;

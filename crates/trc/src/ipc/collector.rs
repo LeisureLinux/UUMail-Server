@@ -95,7 +95,7 @@ const MAX_COALESCED_PASSES: u32 = 64;
 pub(crate) static COLLECTOR_THREAD: LazyLock<Arc<CollectorThread>> = LazyLock::new(|| {
     Arc::new(
         Builder::new()
-            .name("stalwart-collector".to_string())
+            .name("uumail-collector".to_string())
             .spawn(move || {
                 Collector::default().collect();
             })
@@ -407,13 +407,13 @@ impl Dispatcher {
 
 #[inline(always)]
 fn missing_span_id(_event: &Event<EventDetails>) {
-    #[cfg(any(feature = "dev_mode", stalwart_tests))]
+    #[cfg(any(feature = "dev_mode", uumail_tests))]
     eprintln!("Missing span ID: {_event:?}");
 }
 
 #[inline(always)]
 fn unregistered_span_id(_span_id: u64, _event: &Event<EventDetails>) {
-    #[cfg(any(feature = "dev_mode", stalwart_tests))]
+    #[cfg(any(feature = "dev_mode", uumail_tests))]
     if _span_id != 0 {
         eprintln!("Unregistered span ID: {_event:?}");
     }

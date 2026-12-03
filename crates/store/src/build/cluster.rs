@@ -352,7 +352,7 @@ impl From<NodeSlot> for ClusterNode {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/build/cluster/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/build/cluster/tests.rs"]
 mod tests;

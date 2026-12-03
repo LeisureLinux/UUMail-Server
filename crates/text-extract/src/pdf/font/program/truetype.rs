@@ -16,7 +16,7 @@ const NO_CODE_POINT: u32 = u32::MAX;
 #[derive(Debug, Clone)]
 pub(crate) struct TrueType<'x> {
     num_glyphs: Option<u16>,
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     cmap: Option<Cmap<'x>>,
     unicode: Option<CmapSubtable<'x>>,
     symbol: Option<CmapSubtable<'x>>,
@@ -54,7 +54,7 @@ impl<'x> TrueType<'x> {
         }
         Some(Self {
             num_glyphs,
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, uumail_tests))]
             cmap,
             unicode,
             symbol,
@@ -67,12 +67,12 @@ impl<'x> TrueType<'x> {
         self.num_glyphs
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn cmap(&self) -> Option<&Cmap<'x>> {
         self.cmap.as_ref()
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn unicode_cmap(&self) -> Option<&CmapSubtable<'x>> {
         self.unicode.as_ref()
     }
@@ -139,18 +139,18 @@ fn rank(code: u32) -> (bool, u32) {
 }
 
 impl GlyphUnicodeMap {
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn get(&self, glyph: u16) -> Option<char> {
         let index = self.glyphs.binary_search(&glyph).ok()?;
         self.code_points.get(index).copied()
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn len(&self) -> usize {
         self.glyphs.len()
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn is_empty(&self) -> bool {
         self.glyphs.is_empty()
     }

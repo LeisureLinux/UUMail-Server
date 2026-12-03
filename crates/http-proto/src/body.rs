@@ -59,7 +59,7 @@ impl Body for PrefixedBody {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/http-proto/src/body/tests.rs"]
+#[path = "../../../../uumail-tests/unit/http-proto/src/body/tests.rs"]
 mod tests;

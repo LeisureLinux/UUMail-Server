@@ -151,7 +151,7 @@ pub fn parse_response_stream(stream: &[u8]) -> Result<ParsedStream<'_>, BodyErro
     })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/mapi/stream/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/mapi/stream/tests.rs"]
 mod tests;

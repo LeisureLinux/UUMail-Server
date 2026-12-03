@@ -148,7 +148,7 @@ impl std::fmt::Display for XmlError {
 
 impl std::error::Error for XmlError {}
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/xml/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/xml/tests.rs"]
 mod tests;

@@ -186,7 +186,7 @@ fn block_size(fields: &[u32]) -> u16 {
 
 const _: () = assert!(RpcHeaderExt::LEN + 8 + 12 + 8 <= 36);
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/mapi/aux_buffer/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/mapi/aux_buffer/tests.rs"]
 mod tests;

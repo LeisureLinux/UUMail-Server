@@ -541,7 +541,7 @@ fn escape_xml(text: &str) -> Cow<'_, str> {
     text.into()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/smtp-report/src/dmarc/generate/test.rs"]
+#[path = "../../../../../uumail-tests/unit/smtp-report/src/dmarc/generate/test.rs"]
 mod test;

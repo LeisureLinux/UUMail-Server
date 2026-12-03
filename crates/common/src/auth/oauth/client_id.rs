@@ -10,7 +10,7 @@ use store::blake3;
 use utils::codec::leb128::{Leb128Reader, Leb128Writer};
 
 pub const CLIENT_ID_HEADER: &str = "swc1.";
-const CLIENT_ID_KEY_CONTEXT: &str = "stalwart-oauth-client-id-sw1";
+const CLIENT_ID_KEY_CONTEXT: &str = "uumail-oauth-client-id-sw1";
 const CLIENT_ID_VERSION: u8 = 1;
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -100,7 +100,7 @@ fn take_string(bytes: &mut &[u8]) -> Option<String> {
     Some(value)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/auth/oauth/client_id/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/auth/oauth/client_id/tests.rs"]
 mod tests;

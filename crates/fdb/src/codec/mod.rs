@@ -13,7 +13,7 @@ pub mod write;
 pub use read::DecodeError;
 pub use uid::Uid;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/codec/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/codec/tests.rs"]
 mod tests;

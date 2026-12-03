@@ -56,7 +56,7 @@ impl ImapResponse for Response {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/imap-proto/src/protocol/thread/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/imap-proto/src/protocol/thread/tests.rs"]
 mod tests;

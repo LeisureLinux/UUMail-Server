@@ -581,7 +581,7 @@ fn challenge_zone<'x>(zone: &'x str, domain: &'x str) -> &'x str {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/network/acme/order/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/network/acme/order/tests.rs"]
 mod tests;

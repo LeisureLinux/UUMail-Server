@@ -1,9 +1,9 @@
 # UUMail 悠邮 — Fork 版权分析与企业功能移除说明
 
 > 更新日期：2026-11-29
-> 上游：`https://github.com/stalwartlabs/stalwart.git`，克隆点 `0b1342eda2eb8a211f44e1d6308cbf9d7ed61aeb`（v1.2.1，2026-11-25）
-> 本仓库：`https://github.com/LeisureLinux/UUMail-Server`（`origin`），`upstream` 指向 stalwart
-> 关联仓库：`https://github.com/stalwartlabs/webui.git`（v2.1.1，已 vendor 到 `webui/`）
+> 上游：`https://github.com/LeisureLinux/UUMail-Server.git`，克隆点 `0b1342eda2eb8a211f44e1d6308cbf9d7ed61aeb`（v1.2.1，2026-11-25）
+> 本仓库：`https://github.com/LeisureLinux/UUMail-Server`（`origin`），`upstream` 指向 uumail
+> 关联仓库：`https://github.com/UUMail-WebUI/UUMail-WebUI.git`（v2.1.1，已 vendor 到 `webui/`）
 
 ## 1. 结论速览
 
@@ -83,5 +83,5 @@ cargo run --release -p uumail
 ## 6. 注意事项
 
 - 数据库 schema 版本：原代码用 `DATABASE_SCHEMA_VERSION_BASE | OSS_FLAG`（无 enterprise feature 时）区分社区版 schema。本 fork 已固定为社区版 schema，与上游 Community Edition 数据格式兼容。
-- 现有 Stalwart 企业版数据（tenant、archived items、dashboard 配置等）在本 fork 中不再支持。
+- 现有 UUMail 企业版数据（tenant、archived items、dashboard 配置等）在本 fork 中不再支持。
 - 上游后续版本的更新需要手动 rebase 到 `upstream/main`，并重新执行企业代码移除脚本。

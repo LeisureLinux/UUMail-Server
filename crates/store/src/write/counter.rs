@@ -351,7 +351,7 @@ impl From<AccountCounter> for ValueClass {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/write/counter/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/write/counter/tests.rs"]
 mod tests;

@@ -234,7 +234,7 @@ impl Display for CssColor {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/calendar/color/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/groupware/src/calendar/color/tests.rs"]
 mod tests;

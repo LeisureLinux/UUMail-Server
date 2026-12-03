@@ -431,7 +431,7 @@ impl ConfidenceStore for f32 {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/spam-filter/src/analysis/score/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/spam-filter/src/analysis/score/tests.rs"]
 mod tests;

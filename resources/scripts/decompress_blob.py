@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Decode a raw Stalwart blob object into its original bytes.
+"""Decode a raw UUMail blob object into its original bytes.
 
-Stalwart appends a one-byte compression marker to every blob it writes to the
+UUMail appends a one-byte compression marker to every blob it writes to the
 blob store (see BlobStore::put_blob in crates/store/src/dispatch/blob.rs):
 
   0x00  (NONE_MARKER)  the preceding bytes are the verbatim payload

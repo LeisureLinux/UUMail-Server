@@ -457,7 +457,7 @@ pub fn crc32c_base64(data: &[u8]) -> String {
     STANDARD.encode(crc_fast::crc32_iscsi(data).to_be_bytes())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/s3/src/client/tests.rs"]
+#[path = "../../../../uumail-tests/unit/s3/src/client/tests.rs"]
 mod tests;

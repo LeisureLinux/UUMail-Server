@@ -329,7 +329,7 @@ fn has_private_key(jwks: &serde_json::Value) -> bool {
 async fn fetch_cimd_document(url: Url) -> Result<(Vec<u8>, u64), CimdError> {
     let display_url = url.to_string();
     let response = OutboundClient::new(
-        http_client_builder(cfg!(stalwart_tests))
+        http_client_builder(cfg!(uumail_tests))
             .user_agent(USER_AGENT)
             .timeout(CIMD_FETCH_TIMEOUT),
         OutboundPolicy::PublicOnly,
@@ -410,7 +410,7 @@ impl store::write::ArchiveCompression for CimdClient {
     const COMPRESSION: store::write::Compression = store::write::Compression::None;
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/auth/oauth/cimd/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/auth/oauth/cimd/tests.rs"]
 mod tests;

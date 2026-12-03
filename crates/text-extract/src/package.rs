@@ -264,7 +264,7 @@ impl<'a> Package<'a, '_> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/text-extract/src/package/tests.rs"]
+#[path = "../../../../uumail-tests/unit/text-extract/src/package/tests.rs"]
 mod tests;

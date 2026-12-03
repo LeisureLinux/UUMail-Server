@@ -554,7 +554,7 @@ impl Timestamp {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 pub(crate) fn assert_fold_width(text: &str, context: &str) {
     let mut lines = text.split("\r\n").peekable();
     let is_v21 = text.contains("\r\nVERSION:2.1\r\n");

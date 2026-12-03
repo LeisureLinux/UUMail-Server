@@ -34,7 +34,7 @@ use store::{
     registry::bootstrap::Bootstrap,
 };
 
-const REFRESH_NONCE_KEY_CONTEXT: &str = "stalwart-oauth-refresh-nonce-sw1";
+const REFRESH_NONCE_KEY_CONTEXT: &str = "uumail-oauth-refresh-nonce-sw1";
 
 #[derive(Clone)]
 pub struct OAuthConfig {
@@ -278,7 +278,7 @@ fn random_secret() -> String {
         .collect()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/auth/oauth/config/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/auth/oauth/config/tests.rs"]
 mod tests;

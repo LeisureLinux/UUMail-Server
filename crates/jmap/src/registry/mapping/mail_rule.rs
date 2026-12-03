@@ -661,7 +661,7 @@ fn invalid(description: String) -> SetError<Property> {
     SetError::invalid_properties().with_description(description)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/jmap/src/registry/mapping/mail_rule/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/jmap/src/registry/mapping/mail_rule/tests.rs"]
 mod tests;

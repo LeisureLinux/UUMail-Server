@@ -5,9 +5,9 @@
  */
 
 mod shared_key;
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/azure/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/azure/tests.rs"]
 mod tests;
 
 use crate::BlobStore;
@@ -29,7 +29,7 @@ use azure_storage_blob::{
     BlobClient, BlobContainerClient, BlobContainerClientOptions,
     models::{BlobClientDownloadOptions, HttpRange},
 };
-use encodify::base32::STALWART;
+use encodify::base32::UUMAIL;
 use futures::StreamExt;
 use registry::schema::{
     enums::AzureEnvironment,
@@ -45,7 +45,7 @@ const MAX_PREALLOCATION: usize = 64 * 1024 * 1024;
 
 pub struct AzureStore {
     client: BlobContainerClient,
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     container: BlobContainerClient,
     prefix: Option<Box<str>>,
 }
@@ -152,7 +152,7 @@ impl AzureStore {
         };
 
         Ok(BlobStore::Azure(Arc::new(AzureStore {
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             container: BlobContainerClient::new(
                 container_url,
                 credential.clone(),
@@ -242,12 +242,12 @@ impl AzureStore {
 
     fn build_key(&self, key: &[u8]) -> String {
         if let Some(prefix) = &self.prefix {
-            let mut out = String::with_capacity(prefix.len() + STALWART.encoded_len(key.len()));
+            let mut out = String::with_capacity(prefix.len() + UUMAIL.encoded_len(key.len()));
             out.push_str(prefix);
-            STALWART.encode_append(key, &mut out);
+            UUMAIL.encode_append(key, &mut out);
             out
         } else {
-            STALWART.encode(key)
+            UUMAIL.encode(key)
         }
     }
 }
@@ -363,7 +363,7 @@ fn into_error(err: impl Display) -> trc::Error {
     trc::StoreEvent::AzureError.reason(err)
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/azure/test_support.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/azure/test_support.rs"]
 mod test_support;

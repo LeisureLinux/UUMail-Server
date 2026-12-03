@@ -154,7 +154,7 @@ impl GatewayConfig {
         if !proxy_is_valid {
             return OutboundClient::default();
         }
-        let builder = http_client_builder(cfg!(stalwart_tests))
+        let builder = http_client_builder(cfg!(uumail_tests))
             .connect_timeout(HTTP_CONNECT_TIMEOUT)
             .timeout(timeout);
         let redirects = Redirects::Limited(HTTP_MAX_REDIRECTS);

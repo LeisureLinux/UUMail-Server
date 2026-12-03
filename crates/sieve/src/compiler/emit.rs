@@ -709,7 +709,7 @@ impl Codegen<'_> {
                 };
                 self.emit_op(&op);
             }
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, uumail_tests))]
             Instruction::TestCmd(arguments) => {
                 let arguments = self.list(arguments);
                 self.emit_op(&ops::TestCmd { arguments });
@@ -1024,7 +1024,7 @@ impl Codegen<'_> {
                 };
                 self.emit_op(&op);
             }
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, uumail_tests))]
             Test::TestCmd(cmd) => {
                 let op = ops::TestCmdTest {
                     arguments: self.list(&cmd.arguments),

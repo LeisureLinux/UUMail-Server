@@ -255,7 +255,7 @@ fn mutation(mutation: commit_buffer::Mutation<'_>) -> wire::Mutation<'_> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/commit/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/client/commit/tests.rs"]
 mod tests;

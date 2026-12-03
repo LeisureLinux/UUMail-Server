@@ -89,7 +89,7 @@ pub(crate) async fn run<W: AsyncWrite + Unpin>(
         if let Some(take) = take {
             burst.record(take, taken.wrapping_sub(previous), received);
         }
-        #[cfg(all(test, stalwart_tests))]
+        #[cfg(all(test, uumail_tests))]
         if coalesce == Coalesce::Burst {
             peer.record_burst(burst.stats());
         }
@@ -149,7 +149,7 @@ async fn requeue() {
     .await
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/transport/writer/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/transport/writer/tests.rs"]
 mod tests;

@@ -123,27 +123,27 @@ impl Peer {
         self.shared.stats()
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub fn rx_capacity(&self) -> usize {
         self.shared.rx_capacity()
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub fn gate_stats(&self) -> super::gate::GateStats {
         self.shared.gate_stats()
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub fn burst_stats(&self) -> super::burst::BurstStats {
         self.shared.burst_stats()
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn shared(&self) -> &Arc<PeerShared> {
         &self.shared
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub fn future_sizes(&self, stream: tokio::net::TcpStream) -> (usize, usize, usize) {
         super::keeper::future_sizes(&self.shared, stream)
     }

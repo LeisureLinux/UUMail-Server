@@ -764,7 +764,7 @@ fn verify_pkce(
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/http/src/auth/oauth/token/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/http/src/auth/oauth/token/tests.rs"]
 mod tests;

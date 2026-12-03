@@ -2149,7 +2149,7 @@ where
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/calcard/src/jscontact/export/convert/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/calcard/src/jscontact/export/convert/tests.rs"]
 mod tests;

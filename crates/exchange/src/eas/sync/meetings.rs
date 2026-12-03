@@ -458,7 +458,7 @@ fn series_sequence(event: &ArchivedICalendar) -> i32 {
         })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/eas/sync/meetings/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange/src/eas/sync/meetings/tests.rs"]
 mod tests;

@@ -9,7 +9,7 @@ pub mod page;
 pub mod query;
 pub mod state;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap/src/changes/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap/src/changes/tests.rs"]
 mod tests;

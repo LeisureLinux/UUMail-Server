@@ -353,7 +353,7 @@ impl<'de, 'a: 'de, 'ctx: 'de, P: Property, E: Element> MapAccess<'de>
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-tools/src/json/deserializer/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-tools/src/json/deserializer/tests.rs"]
 mod tests;

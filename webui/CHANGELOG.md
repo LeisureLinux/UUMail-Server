@@ -92,7 +92,7 @@ All notable changes to this project will be documented in this file. This projec
 ### Changed
 
 ### Fixed
-- Actions page hidden on Stalwart 1.0: create-only objects such as `x:Action` are now shown to accounts holding their Create permission (#27).
+- Actions page hidden on UUMail 1.0: create-only objects such as `x:Action` are now shown to accounts holding their Create permission (#27).
 
 ## [2.0.0] - 2026-10-26
 

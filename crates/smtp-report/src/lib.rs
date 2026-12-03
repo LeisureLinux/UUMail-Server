@@ -128,12 +128,12 @@ impl From<String> for ReportError {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/smtp-report/src/test.rs"]
+#[path = "../../../../uumail-tests/unit/smtp-report/src/test.rs"]
 mod test;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/smtp-report/src/test_util.rs"]
+#[path = "../../../../uumail-tests/unit/smtp-report/src/test_util.rs"]
 pub(crate) mod test_util;

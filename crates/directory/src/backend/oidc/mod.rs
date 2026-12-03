@@ -227,9 +227,9 @@ impl ExternalScopes {
             "urn:ietf:params:oauth:scope:contacts" => ExternalScopes::CONTACTS,
             "urn:ietf:params:oauth:scope:calendars" => ExternalScopes::CALENDARS,
             "urn:ietf:params:oauth:scope:files" => ExternalScopes::FILES,
-            "urn:stalwart:oauth:scope:security" => ExternalScopes::SECURITY,
-            "urn:stalwart:oauth:scope:settings" => ExternalScopes::SETTINGS,
-            "urn:stalwart:oauth:scope:full" => ExternalScopes::FULL,
+            "urn:uumail:oauth:scope:security" => ExternalScopes::SECURITY,
+            "urn:uumail:oauth:scope:settings" => ExternalScopes::SETTINGS,
+            "urn:uumail:oauth:scope:full" => ExternalScopes::FULL,
         )
         .copied()
         .unwrap_or_default()

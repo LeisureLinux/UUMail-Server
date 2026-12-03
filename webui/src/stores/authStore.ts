@@ -147,7 +147,7 @@ export const useAuthStore = create<AuthState>()(
       },
     }),
     {
-      name: 'stalwart-auth',
+      name: 'uumail-auth',
       storage: {
         getItem: (name) => {
           const value = sessionStorage.getItem(name);

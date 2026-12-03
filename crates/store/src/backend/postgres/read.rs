@@ -40,7 +40,7 @@ impl PostgresStore {
             .await
             .map_err(into_error)?;
         let key = key.serialize(0);
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         super::probe::record(super::probe::Statement::Read);
         conn.query_opt(&s, &[&key])
             .await
@@ -61,7 +61,7 @@ impl PostgresStore {
             .await
             .map_err(into_error)?;
         let key = key.serialize(0);
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         super::probe::record(super::probe::Statement::Read);
         conn.query_opt(&s, &[&key])
             .await
@@ -105,7 +105,7 @@ impl PostgresStore {
 
             let result = match conn.prepare_cached(statement).await {
                 Ok(s) => {
-                    #[cfg(stalwart_tests)]
+                    #[cfg(uumail_tests)]
                     super::probe::record(super::probe::Statement::Iterate);
                     match &bound {
                         Some(bound) => {
@@ -138,7 +138,7 @@ impl PostgresStore {
                                 };
 
                                 fetched += 1;
-                                #[cfg(stalwart_tests)]
+                                #[cfg(uumail_tests)]
                                 super::probe::row_sent();
                                 if skip_resumed {
                                     skip_resumed = false;
@@ -148,7 +148,7 @@ impl PostgresStore {
                                 }
 
                                 if !cb(key, value)? || !plan.consume_row() {
-                                    #[cfg(stalwart_tests)]
+                                    #[cfg(uumail_tests)]
                                     super::probe::drain(rows.as_mut()).await;
                                     return Ok(());
                                 }
@@ -240,7 +240,7 @@ impl PostgresStore {
             .prepare_cached(&self.sql.get(subspace).get_value)
             .await
             .map_err(into_error)?;
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         super::probe::record(super::probe::Statement::Read);
         match conn.query_opt(&s, &[&key]).await {
             Ok(Some(row)) => row.try_get(0).map_err(into_error),
@@ -319,7 +319,7 @@ async fn points_attempt(
     if pending.len() <= size {
         let rows = match conn.prepare_cached(query).await {
             Ok(statement) => {
-                #[cfg(stalwart_tests)]
+                #[cfg(uumail_tests)]
                 super::probe::record(super::probe::Statement::Iterate);
                 conn.query_raw(&statement, [pending as &(dyn ToSql + Sync)])
                     .await
@@ -346,7 +346,7 @@ async fn points_attempt(
     };
     while !pending.is_empty() {
         let (chunk, rest) = pending.split_at(pending.len().min(size));
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         super::probe::record(super::probe::Statement::Iterate);
         let rows = conn
             .query_raw(&statement, [&chunk as &(dyn ToSql + Sync)])
@@ -482,7 +482,7 @@ async fn ranges_attempt(
             let s = conn
                 .prepare_cached(&range_query(table, column.is_selected(), chunk.len()))
                 .await?;
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             super::probe::record(super::probe::Statement::Iterate);
             conn.query_raw(
                 &s,
@@ -517,7 +517,7 @@ async fn ranges_attempt(
             let s = conn
                 .prepare_cached(&range_query(table, column.is_selected(), chunk.len()))
                 .await?;
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             super::probe::record(super::probe::Statement::Iterate);
             conn.query_raw(
                 &s,
@@ -551,7 +551,7 @@ async fn ranges_attempt(
 }
 
 async fn commit_read(conn: &PooledConn) -> Result<(), tokio_postgres::Error> {
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     if crate::backend::sql_fault::fire() {
         return conn.batch_execute("SELECT 1/0").await;
     }
@@ -597,7 +597,7 @@ async fn emit(
     loop {
         match rows.try_next().await {
             Ok(Some(row)) => {
-                #[cfg(stalwart_tests)]
+                #[cfg(uumail_tests)]
                 super::probe::row_sent();
                 let key = row.try_get::<_, &[u8]>(0).map_err(into_error)?;
                 let counter;
@@ -618,7 +618,7 @@ async fn emit(
                 }
 
                 if !cb(key, value)? {
-                    #[cfg(stalwart_tests)]
+                    #[cfg(uumail_tests)]
                     super::probe::drain(rows.as_mut()).await;
                     return Ok(Emitted::Stopped);
                 }

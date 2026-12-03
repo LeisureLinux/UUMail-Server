@@ -92,7 +92,7 @@ impl<T: SwapCached> Lifecycle<u32, Arc<T>> for SwapEviction {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/cache/swap/evict/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/cache/swap/evict/tests.rs"]
 mod tests;

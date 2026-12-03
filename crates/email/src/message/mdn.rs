@@ -567,7 +567,7 @@ fn is_valid_extension_name(name: &str) -> bool {
         && report_field(name).is_none()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/email/src/message/mdn/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/email/src/message/mdn/tests.rs"]
 mod tests;

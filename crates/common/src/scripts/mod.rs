@@ -69,7 +69,7 @@ impl<T: AsRef<str>> IsMixedCharset for T {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/scripts/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/scripts/tests.rs"]
 mod tests;

@@ -374,7 +374,7 @@ fn tree_order(nodes: &[Node<'_>], by_date: &[usize]) -> Vec<usize> {
     ordered
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange/src/ews/item/conversation/items/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/exchange/src/ews/item/conversation/items/tests.rs"]
 mod tests;

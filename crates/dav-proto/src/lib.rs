@@ -89,10 +89,10 @@ pub enum Condition<'x> {
 
 #[derive(Debug, Default, PartialEq, Eq, Clone, Copy)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
-#[cfg_attr(all(test, stalwart_tests), serde(tag = "type", content = "data"))]
+#[cfg_attr(all(test, uumail_tests), serde(tag = "type", content = "data"))]
 pub enum Timeout {
     Infinite,
     Second(u64),
@@ -102,7 +102,7 @@ pub enum Timeout {
 
 #[derive(Debug, Default, PartialEq, Eq, Clone, Copy)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum Depth {

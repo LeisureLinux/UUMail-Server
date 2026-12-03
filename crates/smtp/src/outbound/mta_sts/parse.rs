@@ -83,7 +83,7 @@ impl ParsePolicy for Policy {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/smtp/src/outbound/mta_sts/parse/test.rs"]
+#[path = "../../../../../../uumail-tests/unit/smtp/src/outbound/mta_sts/parse/test.rs"]
 mod test;

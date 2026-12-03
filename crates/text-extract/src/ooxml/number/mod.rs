@@ -6,9 +6,9 @@
 
 mod decimal;
 mod render;
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/ooxml/number/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/text-extract/src/ooxml/number/tests.rs"]
 mod tests;
 
 use crate::{output::Output, xml::Tag};

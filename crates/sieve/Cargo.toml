@@ -15,7 +15,7 @@ mail-parser = { version = "1.0", features = ["full_encoding"] }
 fancy-regex = "0.20.2"
 bumpalo = { version = "3.20", features = ["collections"] }
 memchr = "2.8"
-encodify = "1.0"
+encodify = { git = "https://github.com/LeisureLinux/encodify", tag = "v1.0.3-uumail1" }
 smallvec = "1.16"
 hashbrown = "0.17.2"
 hashify = "0.3"

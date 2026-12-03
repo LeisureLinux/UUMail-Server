@@ -364,7 +364,7 @@ impl Display for RequestError<'_> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-proto/src/error/request/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-proto/src/error/request/tests.rs"]
 mod tests;

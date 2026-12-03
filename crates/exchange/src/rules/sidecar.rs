@@ -322,7 +322,7 @@ pub fn queue_changes(batch: &mut BatchBuilder, account_id: u32, changes: Vec<Sid
         });
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/rules/sidecar/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange/src/rules/sidecar/tests.rs"]
 mod tests;

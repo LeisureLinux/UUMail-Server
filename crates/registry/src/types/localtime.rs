@@ -262,7 +262,7 @@ impl IntoValue for LocalDate {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/registry/src/types/localtime/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/registry/src/types/localtime/tests.rs"]
 mod tests;

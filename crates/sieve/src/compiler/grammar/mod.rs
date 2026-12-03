@@ -22,7 +22,7 @@ pub mod tests;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -80,7 +80,7 @@ pub enum Capability {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -95,7 +95,7 @@ pub enum AddressPart {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -111,7 +111,7 @@ pub enum MatchType {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -126,7 +126,7 @@ pub enum RelationalMatch {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -140,7 +140,7 @@ pub enum Comparator {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct Clear {
@@ -151,7 +151,7 @@ pub struct Clear {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct Invalid {
@@ -162,7 +162,7 @@ pub struct Invalid {
 
 #[derive(Debug, Eq, PartialEq, Clone)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, uumail_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub(crate) struct While {
@@ -469,7 +469,7 @@ impl CompilerState<'_> {
                     });
                 }
             } else {
-                #[cfg(all(test, stalwart_tests))]
+                #[cfg(all(test, uumail_tests))]
                 panic!("Argument out of range {arg_num}");
             }
         }
@@ -866,8 +866,8 @@ impl Display for Capability {
             Capability::SpamTest => f.write_str("spamtest"),
             Capability::SpamTestPlus => f.write_str("spamtestplus"),
             Capability::VirusTest => f.write_str("virustest"),
-            Capability::While => f.write_str("vnd.stalwart.while"),
-            Capability::Expressions => f.write_str("vnd.stalwart.expressions"),
+            Capability::While => f.write_str("vnd.uumail.while"),
+            Capability::Expressions => f.write_str("vnd.uumail.expressions"),
             Capability::Other(capability) => f.write_str(capability),
         }
     }
@@ -925,8 +925,8 @@ fn lookup_capabilities(input: &str) -> Option<Capability> {
         "virustest" => Some(Capability::VirusTest),
 
         // Extensions
-        "vnd.stalwart.while" => Some(Capability::While),
-        "vnd.stalwart.expressions" => Some(Capability::Expressions),
+        "vnd.uumail.while" => Some(Capability::While),
+        "vnd.uumail.expressions" => Some(Capability::Expressions),
         _ => None,
     )
 }

@@ -33,7 +33,7 @@ impl<'x, F> Tokenizer<'x, F>
 where
     F: Fn(&str, bool) -> Result<Token, String>,
 {
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub fn new(expr: &'x str, token_map: F) -> Self {
         Self::from_iter(expr.as_bytes().iter().enumerate().peekable(), token_map)
     }

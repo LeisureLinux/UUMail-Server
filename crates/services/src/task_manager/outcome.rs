@@ -380,7 +380,7 @@ fn schedule_retry(
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/services/src/task_manager/outcome/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/services/src/task_manager/outcome/tests.rs"]
 mod tests;

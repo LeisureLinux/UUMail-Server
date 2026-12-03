@@ -85,7 +85,7 @@ impl ConsumerContext for CustomContext {
     fn commit_callback(&self, _: KafkaResult<()>, _: &TopicPartitionList) {}
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/coordinator/src/backend/kafka/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/coordinator/src/backend/kafka/tests.rs"]
 mod tests;

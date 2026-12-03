@@ -229,7 +229,7 @@ fn memchr(needle: u8, haystack: &[u8]) -> Option<usize> {
     haystack.iter().position(|&b| b == needle)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/network/dkim/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/network/dkim/tests.rs"]
 mod tests;

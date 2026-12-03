@@ -369,7 +369,7 @@ fn archived_condition_to_value(
     Value::Object(Map::with_capacity(1).with_key_value(Key::Borrowed(key), value))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap/src/push/get/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap/src/push/get/tests.rs"]
 mod tests;

@@ -222,7 +222,7 @@ impl std::fmt::Debug for CertificateResolver {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/network/tls/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/network/tls/tests.rs"]
 mod tests;

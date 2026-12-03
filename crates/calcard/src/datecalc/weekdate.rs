@@ -63,7 +63,7 @@ impl WeekDate {
     /// is the first day in the week. That is, the first week date of a year
     /// starts on the given weekday and is the first week whose majority of
     /// days (>= 4) falls in the same Gregorian year.
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn from_date(start: Weekday, date: Date) -> Option<WeekDate> {
         let mut start_of_year = week_start_of_year(start, date.year())?;
         if date < start_of_year {
@@ -169,7 +169,7 @@ fn week_start_of_year(start: Weekday, year: i16) -> Option<Date> {
     date_in_first_week.checked_sub(diff_from_start.days()).ok()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/calcard/src/datecalc/weekdate/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/calcard/src/datecalc/weekdate/tests.rs"]
 mod tests;

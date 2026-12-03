@@ -260,7 +260,7 @@ fn thread_key(account_id: u32, hash: Hash128, document_id: u32) -> ValueKey<Valu
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/email/src/message/ingest/recheck/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/email/src/message/ingest/recheck/tests.rs"]
 mod tests;

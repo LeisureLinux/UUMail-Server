@@ -101,7 +101,7 @@ impl ScopeRules {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 impl ScopeRules {
     fn len(&self) -> usize {
         self.rules.len()
@@ -348,7 +348,7 @@ fn conjunct_guard<'e>(node: &Node<'e>, variable: ExpressionVariable) -> Option<V
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/expr/guard/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/expr/guard/tests.rs"]
 mod tests;

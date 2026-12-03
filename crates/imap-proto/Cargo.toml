@@ -8,7 +8,7 @@ types = { path = "../types" }
 utils = { path = "../utils" }
 mail-parser = { version = "1.0", features = ["full_encoding"] } 
 ahash = { version = "0.8" }
-encodify = "1.0"
+encodify = { git = "https://github.com/LeisureLinux/encodify", tag = "v1.0.3-uumail1" }
 jiff = "1.0.3"
 trc = { path = "../trc" }
 hashify = { version = "0.3" }

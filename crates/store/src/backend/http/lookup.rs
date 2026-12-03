@@ -38,7 +38,7 @@ impl HttpStoreGet for Arc<HttpStore> {
     }
 
     fn contains(&self, key: &str) -> bool {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         {
             if self.config.url.contains("phishtank.com")
                 || self.config.url.contains("openphish.com")
@@ -298,7 +298,7 @@ fn lookup_key(key: &str) -> Cow<'_, str> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/http/lookup/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/http/lookup/tests.rs"]
 mod tests;

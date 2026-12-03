@@ -33,12 +33,12 @@ use tokio::sync::{mpsc, oneshot};
 use trc::{AddContext, SearchIndexEvent};
 use types::collection::Collection;
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 pub static INDEX_FLUSH_BARRIER: std::sync::Mutex<
     Option<(SearchIndex, u32, Arc<tokio::sync::Barrier>)>,
 > = std::sync::Mutex::new(None);
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 pub static PARTITION_SLICE_MS: std::sync::atomic::AtomicU64 =
     std::sync::atomic::AtomicU64::new(PARTITION_SLICE.as_millis() as u64);
 
@@ -107,9 +107,9 @@ async fn drain_partition(
     has_cleared_index: &mut bool,
 ) -> PartitionOutcome {
     let started = Instant::now();
-    #[cfg(not(stalwart_tests))]
+    #[cfg(not(uumail_tests))]
     let slice = PARTITION_SLICE;
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     let slice = Duration::from_millis(PARTITION_SLICE_MS.load(Ordering::Relaxed));
     let mut lease = started + Duration::from_secs(LOCK_EXPIRY);
     let mut from_document = None;
@@ -270,7 +270,7 @@ async fn process_items(
     let consumed = consumed.items(items);
     let (processed, remaining) = items.split_at_checked(consumed).unwrap_or((items, &[]));
 
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     {
         let barrier = INDEX_FLUSH_BARRIER.lock().ok().and_then(|mut slot| {
             slot.take_if(|(index, account_id, _)| {
@@ -884,7 +884,7 @@ fn delete_email_metadata(
     Ok(())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/services/src/index_queue/index/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/services/src/index_queue/index/tests.rs"]
 mod tests;

@@ -187,7 +187,7 @@ impl MergePreRead {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/foundationdb_c/preread/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/foundationdb_c/preread/tests.rs"]
 mod tests;

@@ -8,9 +8,9 @@ use super::value::ValueEncoder;
 use crate::proto::writer::{LenHint, ProtoWriter};
 
 const SERVER_VERSION: &str = env!("CARGO_PKG_VERSION");
-const SDK_NAME: &str = "stalwart";
+const SDK_NAME: &str = "uumail";
 const SDK_LANGUAGE: &str = "rust";
-const SCOPE_NAME: &str = "stalwart";
+const SCOPE_NAME: &str = "uumail";
 
 const ENVELOPE_RESOURCE: u32 = 1;
 const RESOURCE_ATTRIBUTES: u32 = 1;

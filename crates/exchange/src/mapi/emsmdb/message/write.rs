@@ -1211,7 +1211,7 @@ fn set_text(bag: &mut ContentBag, tag: PropTag, text: &str) {
     bag.set(PropKey::tag(tag.id()), OwnedPropValue::Unicode(text.into()));
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/message/write/tests.rs"]
+#[path = "../../../../../../../uumail-tests/unit/exchange/src/mapi/emsmdb/message/write/tests.rs"]
 mod tests;

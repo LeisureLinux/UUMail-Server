@@ -13,7 +13,7 @@ store = { path = "../store" }
 email = { path = "../email" }
 trc = { path = "../trc" }
 registry = { path = "../registry" }
-encodify = "1.0"
+encodify = { git = "https://github.com/LeisureLinux/encodify", tag = "v1.0.3-uumail1" }
 sieve-rs = { path = "../sieve" }
 tokio = { version = "1.54", features = ["full"] }
 tokio-rustls = { version = "0.26", default-features = false, features = ["aws_lc_rs", "tls12"] }

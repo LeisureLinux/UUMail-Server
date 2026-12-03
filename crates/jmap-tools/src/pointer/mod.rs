@@ -6,9 +6,9 @@
 
 pub(crate) mod eval;
 pub(crate) mod parser;
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-tools/src/pointer/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-tools/src/pointer/tests.rs"]
 mod tests;
 
 use crate::{Element, Key, Property, Value};

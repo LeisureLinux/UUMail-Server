@@ -24,7 +24,7 @@ const COMMIT: &str = "COMMIT";
 
 pub(super) struct Flight<F: Future> {
     pending: IntoIter<Pin<Box<MaybeDone<F>>>>,
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     probes: Vec<crate::backend::postgres::probe::Statement>,
 }
 
@@ -199,7 +199,7 @@ impl<'s> Transaction<'s> {
     pub(super) fn previous_rollback_failed(&mut self) -> bool {
         let failed = matches!(self.conn.rollback_outcome(), RollbackOutcome::Failed);
         if failed {
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             crate::backend::sql_fault::record_detection(
                 crate::backend::sql_fault::Detection::Retry,
             );
@@ -340,11 +340,11 @@ pub(super) fn dispatch<'r>(
     client: &'r Client,
     requests: impl Iterator<Item = Request<'r>>,
 ) -> Flight<impl Future<Output = Result<Response, tokio_postgres::Error>> + 'r> {
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     let mut probes = Vec::with_capacity(requests.size_hint().0);
     let pending = requests
         .map(|request| {
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             probes.push(request.probe());
             Box::pin(maybe_done(request.send(client)))
         })
@@ -353,7 +353,7 @@ pub(super) fn dispatch<'r>(
 
     Flight {
         pending,
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         probes,
     }
 }
@@ -363,9 +363,9 @@ where
     F: Future<Output = Result<Response, tokio_postgres::Error>>,
 {
     pub(super) async fn send(&mut self) -> Result<(), CommitError> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::backend::postgres::probe::record_flight();
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         let mut probes = self.probes.iter();
 
         let pending = self.pending.as_mut_slice();
@@ -376,7 +376,7 @@ where
                 {
                     return Poll::Ready(future.as_mut().take_output());
                 }
-                #[cfg(stalwart_tests)]
+                #[cfg(uumail_tests)]
                 if let Some(statement) = probes.next() {
                     crate::backend::postgres::probe::record(*statement);
                 }
@@ -412,7 +412,7 @@ fn unexpected_response() -> CommitError {
     )
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/store/src/backend/postgres/write/flight/test_support.rs"]
+#[path = "../../../../../../../uumail-tests/unit/store/src/backend/postgres/write/flight/test_support.rs"]
 mod test_support;

@@ -541,7 +541,7 @@ impl FromStr for Key {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/trc/src/event/conv/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/trc/src/event/conv/tests.rs"]
 mod tests;

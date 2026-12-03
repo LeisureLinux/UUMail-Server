@@ -241,7 +241,7 @@ impl RelationalMatch {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/sieve/src/runtime/tests/comparator/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/sieve/src/runtime/tests/comparator/tests.rs"]
 mod tests;

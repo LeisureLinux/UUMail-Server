@@ -55,11 +55,11 @@ pub(crate) struct FirstReadGate {
     window: Window,
     #[cfg(target_os = "linux")]
     recheck_in: u32,
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     stats: GateStats,
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct GateStats {
     pub probes: u64,
@@ -86,7 +86,7 @@ impl FirstReadGate {
             window: Window::Closed,
             #[cfg(target_os = "linux")]
             recheck_in: 0,
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, uumail_tests))]
             stats: GateStats::default(),
         }
     }
@@ -115,7 +115,7 @@ impl FirstReadGate {
         }
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn stats(&self) -> GateStats {
         self.stats
     }
@@ -125,7 +125,7 @@ impl FirstReadGate {
 impl FirstReadGate {
     fn record(&mut self, grew: bool) {
         self.timeouts = self.timeouts << 1 | u16::from(!grew);
-        #[cfg(all(test, stalwart_tests))]
+        #[cfg(all(test, uumail_tests))]
         {
             self.stats.waits += 1;
             self.stats.timeouts += u64::from(!grew);
@@ -138,7 +138,7 @@ impl FirstReadGate {
     fn disable(&mut self) {
         self.arming = Arming::Off;
         self.timer = None;
-        #[cfg(all(test, stalwart_tests))]
+        #[cfg(all(test, uumail_tests))]
         {
             self.stats.disabled = true;
         }
@@ -249,7 +249,7 @@ mod linux {
         let queued = loop {
             poll_fn(|cx| stream.poll_read_ready(cx)).await?;
             match stream.try_io(Interest::READABLE, || {
-                #[cfg(all(test, stalwart_tests))]
+                #[cfg(all(test, uumail_tests))]
                 {
                     gate.stats.queue_reads += 1;
                 }
@@ -260,7 +260,7 @@ mod linux {
                 Err(_) => return Ok(Gated::Pass),
             }
         };
-        #[cfg(all(test, stalwart_tests))]
+        #[cfg(all(test, uumail_tests))]
         {
             gate.stats.probes += 1;
         }
@@ -270,7 +270,7 @@ mod linux {
         let wait = match open_window(gate, stream.as_fd()) {
             Some((mss, max_queued)) if queued <= max_queued => {
                 let aligned = queued % mss == 0;
-                #[cfg(all(test, stalwart_tests))]
+                #[cfg(all(test, uumail_tests))]
                 {
                     gate.stats.unaligned += u64::from(!aligned);
                 }
@@ -472,7 +472,7 @@ mod linux {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/transport/gate/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/fdb/src/transport/gate/tests.rs"]
 mod tests;

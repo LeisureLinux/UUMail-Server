@@ -480,7 +480,7 @@ impl ICalendarValue {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/calcard/src/jscalendar/import/params/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/calcard/src/jscalendar/import/params/tests.rs"]
 mod tests;

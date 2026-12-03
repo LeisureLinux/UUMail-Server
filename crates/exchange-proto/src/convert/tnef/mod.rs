@@ -227,7 +227,7 @@ impl<'a> TnefReader<'a> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/convert/tnef/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange-proto/src/convert/tnef/tests.rs"]
 mod tests;

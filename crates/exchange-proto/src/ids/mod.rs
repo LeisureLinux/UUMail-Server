@@ -22,7 +22,7 @@ pub mod xid;
 pub use eid::{Cn, Eid, Fid, Gid, Globcnt, LongTermId, Mid, ReplGuid, ReplId};
 pub use xid::Xid;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/ids/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange-proto/src/ids/tests.rs"]
 mod tests;

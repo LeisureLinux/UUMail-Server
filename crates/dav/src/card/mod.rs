@@ -101,7 +101,7 @@ impl From<CardWriteError> for DavError {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/dav/src/card/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/dav/src/card/tests.rs"]
 mod tests;

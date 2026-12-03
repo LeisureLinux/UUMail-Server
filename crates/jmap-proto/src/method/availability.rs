@@ -100,7 +100,7 @@ impl<'de> Deserialize<'de> for GetAvailabilityRequest {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-proto/src/method/availability/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-proto/src/method/availability/tests.rs"]
 mod tests;

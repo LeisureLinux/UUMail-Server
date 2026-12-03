@@ -255,7 +255,7 @@ impl BootstrapExprExt for Bootstrap {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 impl IfBlock {
     pub(crate) fn compile_test(if_then: &[(&str, &str)], default: &str) -> Self {
         use registry::schema::prelude::ObjectType;

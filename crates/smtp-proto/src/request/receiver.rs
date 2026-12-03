@@ -325,7 +325,7 @@ impl DummyLineReceiver {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/smtp-proto/src/request/receiver/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/smtp-proto/src/request/receiver/tests.rs"]
 mod tests;

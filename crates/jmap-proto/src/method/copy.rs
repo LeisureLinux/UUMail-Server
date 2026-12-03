@@ -244,7 +244,7 @@ impl<P: Property, E: Element<Property = P> + JmapObjectId> CopySourceId<P> for V
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-proto/src/method/copy/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-proto/src/method/copy/tests.rs"]
 mod tests;

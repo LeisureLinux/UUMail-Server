@@ -637,7 +637,7 @@ fn sanitize_or_lower(rcpt: &str) -> String {
     sanitize_email(rcpt).unwrap_or_else(|| rcpt.to_lowercase())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/smtp/src/inbound/dkim/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/smtp/src/inbound/dkim/tests.rs"]
 mod tests;

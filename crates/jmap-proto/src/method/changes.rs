@@ -87,7 +87,7 @@ impl<T: JmapObject> ChangesResponse<T> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-proto/src/method/changes/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-proto/src/method/changes/tests.rs"]
 mod tests;

@@ -295,7 +295,7 @@ fn read_u32(bytes: &mut std::slice::Iter<u8>) -> Option<u32> {
     Some(u32::from_be_bytes(buf))
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/smtp/src/inbound/milter/protocol/test_support.rs"]
+#[path = "../../../../../../uumail-tests/unit/smtp/src/inbound/milter/protocol/test_support.rs"]
 mod test_support;

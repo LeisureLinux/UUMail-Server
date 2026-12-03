@@ -29,7 +29,7 @@ pub(super) fn is_uppercase(ch: char) -> bool {
     bmp_bit(&UPPERCASE_BMP, ch as u32).unwrap_or_else(|| ch.is_uppercase())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/nlp/src/tokenizers/unicode/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/nlp/src/tokenizers/unicode/tests.rs"]
 mod tests;

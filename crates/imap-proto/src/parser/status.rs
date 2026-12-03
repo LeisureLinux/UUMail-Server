@@ -88,7 +88,7 @@ impl Status {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/imap-proto/src/parser/status/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/imap-proto/src/parser/status/tests.rs"]
 mod tests;

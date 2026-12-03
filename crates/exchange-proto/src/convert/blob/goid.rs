@@ -194,7 +194,7 @@ fn push_hex<'a>(out: &mut String, bytes: impl Iterator<Item = &'a u8>) {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/convert/blob/goid/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange-proto/src/convert/blob/goid/tests.rs"]
 mod tests;

@@ -146,7 +146,7 @@ pub fn merge_subscription(batch: &mut BatchBuilder, subscriber: u32, subscribe: 
     });
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/email/src/mailbox/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/email/src/mailbox/tests.rs"]
 mod tests;

@@ -646,7 +646,7 @@ impl From<&State> for ErrorType {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/sieve/src/compiler/lexer/tokenizer/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/sieve/src/compiler/lexer/tokenizer/tests.rs"]
 mod tests;

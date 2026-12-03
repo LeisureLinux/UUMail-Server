@@ -695,7 +695,7 @@ pub(crate) fn id_only(id: ItemId<'static>) -> Item<'static> {
     }))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/ews/item/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange/src/ews/item/tests.rs"]
 mod tests;

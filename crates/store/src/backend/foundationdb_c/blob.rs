@@ -205,7 +205,7 @@ impl FdbStore {
                 return Ok(());
             }
 
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             crate::write::record_retry(retry_count);
             tokio::time::sleep(commit_backoff(retry_count)).await;
             retry_count += 1;
@@ -229,7 +229,7 @@ impl FdbStore {
                 return Ok(true);
             }
 
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             crate::write::record_retry(retry_count);
             tokio::time::sleep(commit_backoff(retry_count)).await;
             retry_count += 1;

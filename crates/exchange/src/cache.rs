@@ -482,7 +482,7 @@ fn weight(cache: &ExchangeAccountCache) -> u64 {
             .map_or(0, |meta| meta.size())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/exchange/src/cache/tests.rs"]
+#[path = "../../../../uumail-tests/unit/exchange/src/cache/tests.rs"]
 mod tests;

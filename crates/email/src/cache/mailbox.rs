@@ -436,7 +436,7 @@ fn resolve_paths(
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 pub(crate) fn mailboxes_cache_from(mailboxes: &[(u32, Mailbox)]) -> MailboxesCache {
     let mut cache = MailboxesCacheBuilder {
         items: Default::default(),
@@ -621,7 +621,7 @@ fn shared_str_size(value: &Arc<str>) -> usize {
     2 * size_of::<usize>() + value.len()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/email/src/cache/mailbox/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/email/src/cache/mailbox/tests.rs"]
 mod tests;

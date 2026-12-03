@@ -6,9 +6,9 @@
 
 mod entry;
 mod maintenance;
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/local/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/local/tests.rs"]
 mod tests;
 
 use self::entry::{Entry, EntryKey, NEVER};

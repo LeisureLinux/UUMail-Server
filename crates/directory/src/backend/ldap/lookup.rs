@@ -388,7 +388,7 @@ fn result_to_trace(rs: &ResultEntry) -> trc::Value {
         .into()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/directory/src/backend/ldap/lookup/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/directory/src/backend/ldap/lookup/tests.rs"]
 mod tests;

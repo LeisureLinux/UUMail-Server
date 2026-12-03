@@ -864,7 +864,7 @@ pub fn itip_method(ical: &ICalendar) -> Result<&ICalendarMethod, ItipError> {
         .ok_or(ItipError::MissingMethod)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/scheduling/inbound/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/groupware/src/scheduling/inbound/tests.rs"]
 mod tests;

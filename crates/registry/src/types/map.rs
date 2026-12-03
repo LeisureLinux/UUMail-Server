@@ -446,7 +446,7 @@ impl<T: MapItem> IntoIterator for Map<T> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/registry/src/types/map/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/registry/src/types/map/tests.rs"]
 mod tests;

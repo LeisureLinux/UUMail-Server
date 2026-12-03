@@ -238,7 +238,7 @@ fn has_ascii_lowering_char(haystack: &[u8]) -> bool {
     })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/utils/src/text/ignore_case/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/utils/src/text/ignore_case/tests.rs"]
 mod tests;

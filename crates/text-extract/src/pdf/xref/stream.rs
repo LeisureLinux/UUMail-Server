@@ -113,7 +113,7 @@ fn big_endian(bytes: &[u8]) -> u64 {
         .fold(0u64, |value, &byte| value << 8 | u64::from(byte))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/xref/stream/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/text-extract/src/pdf/xref/stream/tests.rs"]
 mod tests;

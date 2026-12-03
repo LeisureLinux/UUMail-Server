@@ -5,7 +5,7 @@
  */
 
 use mail_builder::headers::message_id::generate_message_id_header;
-#[cfg(not(all(test, stalwart_tests)))]
+#[cfg(not(all(test, uumail_tests)))]
 use mail_builder::mime;
 use std::time::SystemTime;
 
@@ -18,7 +18,7 @@ pub(crate) fn unix_time() -> i64 {
 }
 
 #[inline(always)]
-#[cfg(not(all(test, stalwart_tests)))]
+#[cfg(not(all(test, uumail_tests)))]
 pub(crate) fn make_boundary() -> String {
     mime::make_boundary(".")
 }

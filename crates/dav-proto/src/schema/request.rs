@@ -18,10 +18,10 @@ use types::{TimeRange, metadata::XmlValue};
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
-#[cfg_attr(all(test, stalwart_tests), serde(tag = "type", content = "data"))]
+#[cfg_attr(all(test, uumail_tests), serde(tag = "type", content = "data"))]
 pub enum PropFind {
     #[default]
     PropName,
@@ -31,7 +31,7 @@ pub enum PropFind {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct PropertyUpdate {
@@ -40,7 +40,7 @@ pub struct PropertyUpdate {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum PropertyUpdateOp {
@@ -50,7 +50,7 @@ pub enum PropertyUpdateOp {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct DavPropertyValue {
@@ -60,7 +60,7 @@ pub struct DavPropertyValue {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct MkCol {
@@ -70,7 +70,7 @@ pub struct MkCol {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct LockInfo {
@@ -81,10 +81,10 @@ pub struct LockInfo {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
-#[cfg_attr(all(test, stalwart_tests), serde(tag = "type"))]
+#[cfg_attr(all(test, uumail_tests), serde(tag = "type"))]
 pub enum Report {
     AddressbookQuery(AddressbookQuery),
     AddressbookMultiGet(MultiGet),
@@ -101,7 +101,7 @@ pub enum Report {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct ExpandProperty {
@@ -110,7 +110,7 @@ pub struct ExpandProperty {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct ExpandPropertyItem {
@@ -120,7 +120,7 @@ pub struct ExpandPropertyItem {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct AddressbookQuery {
@@ -131,7 +131,7 @@ pub struct AddressbookQuery {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct VCardPropertyWithGroup {
@@ -141,7 +141,7 @@ pub struct VCardPropertyWithGroup {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct CalendarQuery {
@@ -152,10 +152,10 @@ pub struct CalendarQuery {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
-#[cfg_attr(all(test, stalwart_tests), serde(tag = "type", content = "data"))]
+#[cfg_attr(all(test, uumail_tests), serde(tag = "type", content = "data"))]
 pub enum Timezone {
     Name(String),
     Id(String),
@@ -164,7 +164,7 @@ pub enum Timezone {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct FreeBusyQuery {
@@ -173,7 +173,7 @@ pub struct FreeBusyQuery {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct MultiGet {
@@ -183,7 +183,7 @@ pub struct MultiGet {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct SyncCollection {
@@ -195,7 +195,7 @@ pub struct SyncCollection {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum FilterTest {
@@ -206,10 +206,10 @@ pub enum FilterTest {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
-#[cfg_attr(all(test, stalwart_tests), serde(tag = "type", content = "data"))]
+#[cfg_attr(all(test, uumail_tests), serde(tag = "type", content = "data"))]
 pub enum Presence<T> {
     IsNotDefined,
     IsDefined(T),
@@ -217,7 +217,7 @@ pub enum Presence<T> {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct CompFilter {
@@ -227,7 +227,7 @@ pub struct CompFilter {
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct CompFilterMatch {
@@ -238,7 +238,7 @@ pub struct CompFilterMatch {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct CalendarPropFilter {
@@ -248,7 +248,7 @@ pub struct CalendarPropFilter {
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct CalendarPropMatch {
@@ -258,10 +258,10 @@ pub struct CalendarPropMatch {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
-#[cfg_attr(all(test, stalwart_tests), serde(tag = "type", content = "data"))]
+#[cfg_attr(all(test, uumail_tests), serde(tag = "type", content = "data"))]
 pub enum PropValueMatch {
     TimeRange(TimeRange),
     Text(TextMatch),
@@ -269,7 +269,7 @@ pub enum PropValueMatch {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct ParamFilter<P> {
@@ -279,7 +279,7 @@ pub struct ParamFilter<P> {
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct CardFilter {
@@ -289,7 +289,7 @@ pub struct CardFilter {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct CardPropFilter {
@@ -299,7 +299,7 @@ pub struct CardPropFilter {
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct CardPropMatch {
@@ -310,7 +310,7 @@ pub struct CardPropMatch {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct TextMatch {
@@ -318,13 +318,13 @@ pub struct TextMatch {
     pub value: String,
     pub collation: Collation,
     pub negate: bool,
-    #[cfg_attr(all(test, stalwart_tests), serde(skip))]
+    #[cfg_attr(all(test, uumail_tests), serde(skip))]
     pub(crate) needle: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct Acl {
@@ -333,7 +333,7 @@ pub struct Acl {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct AclPrincipalPropSet {
@@ -342,7 +342,7 @@ pub struct AclPrincipalPropSet {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct PrincipalMatch {
@@ -352,7 +352,7 @@ pub struct PrincipalMatch {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum PrincipalMatchProperties {
@@ -362,7 +362,7 @@ pub enum PrincipalMatchProperties {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct PrincipalPropertySearch {
@@ -374,7 +374,7 @@ pub struct PrincipalPropertySearch {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct PropertySearch {

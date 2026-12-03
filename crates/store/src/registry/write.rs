@@ -220,10 +220,10 @@ impl RegistryStore {
             .map(|id| id.id())
             .or_else(|| (object_type == ObjectType::Account).then_some(item_id));
 
-        #[cfg(not(stalwart_tests))]
+        #[cfg(not(uumail_tests))]
         let set_keys = &set_index.keys;
 
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         let set_keys = set_index
             .keys
             .iter()

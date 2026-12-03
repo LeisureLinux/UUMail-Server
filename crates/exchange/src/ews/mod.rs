@@ -307,7 +307,7 @@ async fn owns_address(server: &Server, address: &str, account_id: u32) -> trc::R
     Ok(server.account_id_from_email(address, false).await? == Some(account_id))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/ews/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange/src/ews/tests.rs"]
 mod tests;

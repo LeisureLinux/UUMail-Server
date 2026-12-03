@@ -457,9 +457,9 @@ pub fn parse_oauth_scope(scope: &str) -> Option<OAuthScope> {
         "urn:ietf:params:oauth:scope:contacts" => OAuthScope::Contacts,
         "urn:ietf:params:oauth:scope:calendars" => OAuthScope::Calendars,
         "urn:ietf:params:oauth:scope:files" => OAuthScope::Files,
-        "urn:stalwart:oauth:scope:security" => OAuthScope::Security,
-        "urn:stalwart:oauth:scope:settings" => OAuthScope::Settings,
-        "urn:stalwart:oauth:scope:full" => OAuthScope::Full,
+        "urn:uumail:oauth:scope:security" => OAuthScope::Security,
+        "urn:uumail:oauth:scope:settings" => OAuthScope::Settings,
+        "urn:uumail:oauth:scope:full" => OAuthScope::Full,
     )
     .copied()
 }
@@ -542,7 +542,7 @@ pub fn validate_grant_metadata(
     Ok(())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/auth/oauth/registration/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/auth/oauth/registration/tests.rs"]
 mod tests;

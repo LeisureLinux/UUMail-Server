@@ -199,7 +199,7 @@ impl PacedQueue {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/services/src/index_queue/reindex/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/services/src/index_queue/reindex/tests.rs"]
 mod tests;

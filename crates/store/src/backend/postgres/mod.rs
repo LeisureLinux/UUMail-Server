@@ -26,9 +26,9 @@ pub mod lookup;
 pub mod main;
 pub mod pool;
 mod pooled;
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/postgres/probe.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/postgres/probe.rs"]
 pub mod probe;
 pub mod read;
 pub mod search;

@@ -464,7 +464,7 @@ fn ascii_matcher(needle: &str) -> Option<AhoCorasick> {
         .ok()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/services/src/state_manager/email_push/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/services/src/state_manager/email_push/tests.rs"]
 mod tests;

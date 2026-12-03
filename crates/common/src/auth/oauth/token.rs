@@ -22,7 +22,7 @@ pub const FAILED_TO_DECODE_TOKEN: &str = concat!(
 );
 
 pub(crate) const TOKEN_HEADER: &str = "sw1.";
-pub(super) const TOKEN_KEY_CONTEXT: &str = "stalwart-oauth-token-sw1";
+pub(super) const TOKEN_KEY_CONTEXT: &str = "uumail-oauth-token-sw1";
 const OAUTH_EPOCH: u64 = 946684800; // Jan 1, 2000
 
 pub struct TokenInfo {
@@ -326,7 +326,7 @@ fn seconds_since_oauth_epoch() -> u64 {
         .saturating_sub(OAUTH_EPOCH)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/auth/oauth/token/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/auth/oauth/token/tests.rs"]
 mod tests;

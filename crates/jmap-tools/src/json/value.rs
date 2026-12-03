@@ -597,7 +597,7 @@ impl Element for () {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-tools/src/json/value/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-tools/src/json/value/tests.rs"]
 mod tests;

@@ -186,7 +186,7 @@ impl<'a> Reader<'a> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 pub(super) fn table_stats(collection: CidCollection) -> Option<(usize, usize, usize)> {
     collection.table().map(|table| {
         (

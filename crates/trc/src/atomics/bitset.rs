@@ -69,7 +69,7 @@ impl<const N: usize> AtomicBitset<N> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/trc/src/atomics/bitset/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/trc/src/atomics/bitset/tests.rs"]
 mod tests;

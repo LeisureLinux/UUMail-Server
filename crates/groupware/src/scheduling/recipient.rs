@@ -73,7 +73,7 @@ pub(crate) fn itip_messages_per_recipient(
     Ok(result)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/scheduling/recipient/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/groupware/src/scheduling/recipient/tests.rs"]
 mod tests;

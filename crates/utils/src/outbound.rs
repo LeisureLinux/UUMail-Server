@@ -66,7 +66,7 @@ impl Default for OutboundClient {
 #[derive(Debug, Clone, Copy, Default)]
 struct PublicResolver;
 
-#[cfg(all(stalwart_tests, not(test)))]
+#[cfg(all(uumail_tests, not(test)))]
 pub static TEST_HTTPS_ORIGIN: std::sync::RwLock<Option<String>> = std::sync::RwLock::new(None);
 
 impl OutboundPolicy {
@@ -205,7 +205,7 @@ impl OutboundClient {
     }
 
     pub fn request(&self, method: Method, url: &str) -> Result<RequestBuilder, OutboundError> {
-        #[cfg(all(stalwart_tests, not(test)))]
+        #[cfg(all(uumail_tests, not(test)))]
         if let Ok(origin) = TEST_HTTPS_ORIGIN.read()
             && let Some(origin) = origin.as_deref()
             && self
@@ -277,7 +277,7 @@ impl Display for OutboundError {
 impl std::error::Error for OutboundError {}
 
 fn is_public_domain(domain: &str) -> bool {
-    #[cfg(all(stalwart_tests, not(test)))]
+    #[cfg(all(uumail_tests, not(test)))]
     if domain.eq_ignore_ascii_case("localhost") {
         return true;
     }
@@ -300,7 +300,7 @@ fn is_special_use_suffix(suffix: &[u8]) -> bool {
 }
 
 fn is_permitted_ip(ip: IpAddr) -> bool {
-    #[cfg(all(stalwart_tests, not(test)))]
+    #[cfg(all(uumail_tests, not(test)))]
     if ip.is_loopback() {
         return true;
     }
@@ -411,7 +411,7 @@ fn is_global_ipv6(ip: &Ipv6Addr) -> bool {
         || is_orchid)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/utils/src/outbound/tests.rs"]
+#[path = "../../../../uumail-tests/unit/utils/src/outbound/tests.rs"]
 mod tests;

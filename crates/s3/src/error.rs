@@ -265,7 +265,7 @@ impl From<reqwest::Error> for Error {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/s3/src/error/tests.rs"]
+#[path = "../../../../uumail-tests/unit/s3/src/error/tests.rs"]
 mod tests;

@@ -422,7 +422,7 @@ fn try_unwrap_coded_url(url: &str) -> &str {
         .unwrap_or(url)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/dav-proto/src/parser/header/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/dav-proto/src/parser/header/tests.rs"]
 mod tests;

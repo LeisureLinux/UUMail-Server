@@ -19,7 +19,7 @@ impl BlobStore {
         range: Range<usize>,
         keys: &BlobKeyring,
     ) -> trc::Result<Option<Vec<u8>>> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         {
             crate::dispatch::StoreOps::count_blob_get();
             crate::dispatch::ops::wait(crate::dispatch::Latency::BlobGet).await;
@@ -28,7 +28,7 @@ impl BlobStore {
         let start_time = Instant::now();
         let result = self.get_raw_blob(key).await.caused_by(trc::location!())?;
 
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_blob_get_bytes(&result);
 
         trc::event!(
@@ -112,7 +112,7 @@ impl BlobStore {
 
     async fn write_blob(&self, key: &[u8], data: trc::Result<Vec<u8>>) -> trc::Result<()> {
         let data = data?;
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         {
             crate::dispatch::StoreOps::count_blob_put(data.len());
             crate::dispatch::ops::wait(crate::dispatch::Latency::BlobPut).await;
@@ -154,7 +154,7 @@ impl BlobStore {
     }
 
     pub async fn delete_blob(&self, key: &[u8]) -> trc::Result<bool> {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         crate::dispatch::StoreOps::count_blob_delete();
 
         let start_time = Instant::now();
@@ -213,7 +213,7 @@ async fn delete_blobs_timed(
     keys: &[&[u8]],
     delete: impl Future<Output = trc::Result<()>>,
 ) -> trc::Result<()> {
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     crate::dispatch::StoreOps::count_blob_delete();
 
     let start_time = Instant::now();
@@ -228,7 +228,7 @@ async fn delete_blobs_timed(
     result
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/dispatch/blob/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/dispatch/blob/tests.rs"]
 mod tests;

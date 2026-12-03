@@ -307,7 +307,7 @@ impl Head {
     where
         F: FnMut(usize, &[u8], &[u8]) -> trc::Result<bool> + Send,
     {
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         super::probe::range_batch(values);
         let mut bytes = 0;
         for row in values.iter() {
@@ -401,7 +401,7 @@ async fn read_chunks(
     );
     loop {
         let values = trx.get_range(&chunks, 1, snapshot).await?;
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         super::probe::range_batch(&values);
         for row in values.iter() {
             if is_chunk_of(row.key(), base) {

@@ -1199,7 +1199,7 @@ impl From<&ArchivedAlarmOffset> for AlarmOffset {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/calendar/alarm/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/groupware/src/calendar/alarm/tests.rs"]
 mod tests;

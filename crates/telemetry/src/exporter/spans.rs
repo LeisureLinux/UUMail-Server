@@ -122,7 +122,7 @@ pub fn report_discarded_spans(events: usize, spans: usize) {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/telemetry/src/exporter/spans/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/telemetry/src/exporter/spans/tests.rs"]
 mod tests;

@@ -44,7 +44,7 @@ impl RocksDbStore {
                         batch: &mut batch,
                         result: assigned_ids,
                         counter_slot: slot.as_ref().map_or(0, CounterSlot::byte),
-                        #[cfg(stalwart_tests)]
+                        #[cfg(uumail_tests)]
                         probe: &self.probe,
                     };
                     txn.txn_opts.set_snapshot(true);
@@ -59,14 +59,14 @@ impl RocksDbStore {
 
             match attempt {
                 Ok(()) => {
-                    #[cfg(stalwart_tests)]
+                    #[cfg(uumail_tests)]
                     self.probe.record_commit(retry_count);
                     return Ok(());
                 }
                 Err(err) => match err.kind() {
                     ErrorKind::Busy | ErrorKind::MergeInProgress | ErrorKind::TryAgain => {
                         if retry_count < MAX_COMMIT_ATTEMPTS && start.elapsed() < MAX_COMMIT_TIME {
-                            #[cfg(stalwart_tests)]
+                            #[cfg(uumail_tests)]
                             {
                                 self.probe.record_retry(err.kind());
                                 crate::write::record_retry(retry_count);
@@ -186,7 +186,7 @@ struct RocksDBTransaction<'x, 'y> {
     batch: &'x mut Batch<'y>,
     result: &'x mut AssignedIds,
     counter_slot: u8,
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     probe: &'x super::probe::RocksDbProbe,
 }
 
@@ -374,7 +374,7 @@ impl RocksDBTransaction<'_, '_> {
             }
         }
 
-        #[cfg(stalwart_tests)]
+        #[cfg(uumail_tests)]
         self.probe.stall();
 
         txn.commit().map_err(Into::into)

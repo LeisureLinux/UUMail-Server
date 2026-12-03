@@ -48,7 +48,7 @@ pub(crate) struct Cff<'x> {
     ros: Option<[i64; 3]>,
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct Ros<'x> {
     pub(crate) registry: &'x [u8],
@@ -124,7 +124,7 @@ impl<'x> Cff<'x> {
         self.ros.is_some()
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn ros(&self) -> Option<Ros<'x>> {
         let [registry, ordering, supplement] = self.ros?;
         Some(Ros {

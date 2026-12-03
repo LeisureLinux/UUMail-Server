@@ -74,7 +74,7 @@ fn image_property(bytes: &[u8], property: &str) -> Option<Variable<'static>> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/scripts/functions/image/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/scripts/functions/image/tests.rs"]
 mod tests;

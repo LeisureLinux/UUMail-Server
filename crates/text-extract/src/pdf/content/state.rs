@@ -75,7 +75,7 @@ impl Matrix {
         Matrix { a, b, c, d, e, f }
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn translation(x: f64, y: f64) -> Self {
         Matrix {
             e: finite(x),
@@ -101,7 +101,7 @@ impl Matrix {
         self.f = finite(self.f + x * self.b + y * self.d);
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn apply(&self, x: f64, y: f64) -> (f64, f64) {
         (
             x * self.a + y * self.c + self.e,
@@ -211,7 +211,7 @@ impl StateStack {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/content/state/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/text-extract/src/pdf/content/state/tests.rs"]
 mod tests;

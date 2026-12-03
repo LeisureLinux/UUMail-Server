@@ -799,7 +799,7 @@ impl Iterator for KeywordsIter {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/email/src/message/messagedata/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/email/src/message/messagedata/tests.rs"]
 mod tests;

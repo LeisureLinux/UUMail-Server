@@ -256,7 +256,7 @@ impl RocksDbStore {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/rocksdb/read/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/store/src/backend/rocksdb/read/tests.rs"]
 mod tests;

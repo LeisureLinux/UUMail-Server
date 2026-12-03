@@ -124,17 +124,17 @@ impl<'a> Document<'a> {
         self.source.into_budget()
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn used_bytes(&self) -> u64 {
         self.source.used_bytes()
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn truncated(&self) -> bool {
         self.source.truncated()
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, uumail_tests))]
     pub(crate) fn repaired(&self) -> bool {
         self.repaired.get().is_some()
     }

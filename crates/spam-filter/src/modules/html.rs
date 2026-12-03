@@ -952,7 +952,7 @@ pub(crate) fn is_invisible(ch: char) -> bool {
     ch.is_zwsp() || ch.is_obscured() || (ch.is_control() && !matches!(ch, '\n' | '\t' | '\r'))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/spam-filter/src/modules/html/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/spam-filter/src/modules/html/tests.rs"]
 mod tests;

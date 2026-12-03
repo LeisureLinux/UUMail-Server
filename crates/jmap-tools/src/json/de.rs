@@ -317,12 +317,12 @@ impl<'de, P: Property, E: Element<Property = P>> Visitor<'de> for ValueSeed<'_, 
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-tools/src/json/de/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-tools/src/json/de/tests.rs"]
 mod tests;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-tools/src/json/de/testkit.rs"]
+#[path = "../../../../../uumail-tests/unit/jmap-tools/src/json/de/testkit.rs"]
 pub(crate) mod testkit;

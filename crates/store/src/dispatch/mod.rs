@@ -12,20 +12,20 @@ pub mod lookup;
 pub mod search;
 pub mod store;
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/dispatch/ops.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/dispatch/ops.rs"]
 pub mod ops;
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 pub use ops::{CommitFailureGuard, Latency, LatencyGuard, OpsSnapshot, StoreOps, SubspaceOps};
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/dispatch/rocksdb_skips.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/dispatch/rocksdb_skips.rs"]
 pub mod rocksdb_skips;
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 pub use rocksdb_skips::RocksDbSkips;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -248,7 +248,7 @@ impl DocumentSet for () {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/dispatch/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/store/src/dispatch/tests.rs"]
 mod tests;

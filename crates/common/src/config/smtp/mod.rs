@@ -34,7 +34,7 @@ pub struct SmtpConfig {
 }
 
 #[derive(Debug, Clone)]
-//#[cfg_attr(stalwart_tests, derive(PartialEq, Eq))]
+//#[cfg_attr(uumail_tests, derive(PartialEq, Eq))]
 pub struct QueueRateLimiter {
     pub id: ObjectId,
     pub expr: IfBlock,

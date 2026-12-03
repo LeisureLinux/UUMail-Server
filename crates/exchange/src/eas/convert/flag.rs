@@ -588,7 +588,7 @@ fn borrowed<'a>(flag: &'a EmailFlag<'static>) -> EmailFlag<'a> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/eas/convert/flag/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/exchange/src/eas/convert/flag/tests.rs"]
 mod tests;

@@ -21,10 +21,10 @@ use types::{
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
-#[cfg_attr(all(test, stalwart_tests), serde(tag = "type", content = "data"))]
+#[cfg_attr(all(test, uumail_tests), serde(tag = "type", content = "data"))]
 pub enum DavProperty {
     WebDav(WebDavProperty),
     CardDav(CardDavProperty),
@@ -35,10 +35,10 @@ pub enum DavProperty {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
-#[cfg_attr(all(test, stalwart_tests), serde(tag = "type", content = "data"))]
+#[cfg_attr(all(test, uumail_tests), serde(tag = "type", content = "data"))]
 pub enum WebDavProperty {
     CreationDate,
     DisplayName,
@@ -72,10 +72,10 @@ pub enum WebDavProperty {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
-#[cfg_attr(all(test, stalwart_tests), serde(tag = "type", content = "data"))]
+#[cfg_attr(all(test, uumail_tests), serde(tag = "type", content = "data"))]
 pub enum CardDavProperty {
     AddressbookDescription,
     SupportedAddressData,
@@ -83,14 +83,14 @@ pub enum CardDavProperty {
     MaxResourceSize,
     AddressData {
         properties: Vec<CardDavPropertyName>,
-        #[cfg_attr(all(test, stalwart_tests), serde(skip))]
+        #[cfg_attr(all(test, uumail_tests), serde(skip))]
         version: Option<VCardVersion>,
     },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct CardDavPropertyName {
@@ -101,10 +101,10 @@ pub struct CardDavPropertyName {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
-#[cfg_attr(all(test, stalwart_tests), serde(tag = "type", content = "data"))]
+#[cfg_attr(all(test, uumail_tests), serde(tag = "type", content = "data"))]
 pub enum CalDavProperty {
     CalendarDescription,
     CalendarTimezone,
@@ -127,7 +127,7 @@ pub enum CalDavProperty {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum AvailabilityNamespace {
@@ -137,10 +137,10 @@ pub enum AvailabilityNamespace {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
-#[cfg_attr(all(test, stalwart_tests), serde(tag = "type", content = "data"))]
+#[cfg_attr(all(test, uumail_tests), serde(tag = "type", content = "data"))]
 pub enum PrincipalProperty {
     AlternateURISet,
     PrincipalURL,
@@ -157,7 +157,7 @@ pub enum PrincipalProperty {
 
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct CalendarData {
@@ -169,7 +169,7 @@ pub struct CalendarData {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct CalDavPropertyName {
@@ -180,7 +180,7 @@ pub struct CalDavPropertyName {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(transparent)]
@@ -188,7 +188,7 @@ pub struct Rfc1123DateTime(pub(crate) i64);
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum DavValue {
@@ -212,7 +212,7 @@ pub enum DavValue {
     AclRestrictions(AclRestrictions),
     Response(Box<Response>),
     Dead(Box<XmlValue<'static>>),
-    #[cfg_attr(all(test, stalwart_tests), serde(skip))]
+    #[cfg_attr(all(test, uumail_tests), serde(skip))]
     DeadEncoded(EncodedDavValue),
     SupportedAddressData,
     SupportedCalendarData,
@@ -223,7 +223,7 @@ pub enum DavValue {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum ReportSet {
@@ -242,14 +242,14 @@ pub enum ReportSet {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct Comp(pub ICalendarComponentType);
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct SupportedCollation {
@@ -259,7 +259,7 @@ pub struct SupportedCollation {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum ResourceType {
@@ -273,21 +273,21 @@ pub enum ResourceType {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct LockDiscovery(pub List<ActiveLock>);
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct ActiveLock {
     pub lock_scope: LockScope,
     pub lock_type: LockType,
     pub depth: Depth,
-    #[cfg_attr(all(test, stalwart_tests), serde(skip))]
+    #[cfg_attr(all(test, uumail_tests), serde(skip))]
     pub owner: Option<EncodedDavValue>,
     pub timeout: Timeout,
     pub lock_token: Option<Href>,
@@ -296,14 +296,14 @@ pub struct ActiveLock {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct SupportedLock(pub List<LockEntry>);
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub struct LockEntry {
@@ -313,7 +313,7 @@ pub struct LockEntry {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum LockType {
@@ -323,7 +323,7 @@ pub enum LockType {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum LockScope {
@@ -333,7 +333,7 @@ pub enum LockScope {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[cfg_attr(
-    all(test, stalwart_tests),
+    all(test, uumail_tests),
     derive(serde::Serialize, serde::Deserialize)
 )]
 pub enum Privilege {

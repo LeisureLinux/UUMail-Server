@@ -82,7 +82,7 @@ fn quota_outcome(result: trc::Result<()>) -> trc::Result<bool> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/storage/metadata/quota/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/storage/metadata/quota/tests.rs"]
 mod tests;

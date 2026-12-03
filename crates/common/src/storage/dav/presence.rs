@@ -131,7 +131,7 @@ impl FilePresence {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/storage/dav/presence/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/storage/dav/presence/tests.rs"]
 mod tests;

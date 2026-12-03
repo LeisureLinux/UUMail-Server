@@ -45,7 +45,7 @@ const INDEX_PAGE: &str = "index.html";
 const BASE_HREF: &str = "<base href=\"/\"";
 const OAUTH_CLIENT_ID: &str = "<meta name=\"oauth-client-id\" content=\"\"";
 const OAUTH_SCOPES: &str = "<meta name=\"oauth-scopes\" content=\"\"";
-const APP_MANIFEST: &str = "stalwart-app.json";
+const APP_MANIFEST: &str = "uumail-app.json";
 const MAX_APP_MANIFEST_SIZE: u64 = 4 * 1024;
 
 #[derive(Deserialize)]
@@ -873,7 +873,7 @@ fn is_scope_token(scope: &str) -> bool {
             .all(|byte| matches!(byte, 0x21 | 0x23..=0x5B | 0x5D..=0x7E))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/manager/application/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/common/src/manager/application/tests.rs"]
 mod tests;

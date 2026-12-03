@@ -396,7 +396,7 @@
   },
   "logo": {
     "alt": "Logo",
-    "stalwartAlt": "UUMail Logo"
+    "uumailAlt": "UUMail Logo"
   },
   "logout": "Logout",
   "language": {

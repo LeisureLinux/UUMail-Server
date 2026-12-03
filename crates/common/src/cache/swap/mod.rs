@@ -146,7 +146,7 @@ pub struct SwapTier {
     handoff: Arc<SwapHandoff>,
     writes: AtomicU64,
     dirty_targets: AtomicU64,
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     reads: AtomicU64,
 }
 
@@ -443,7 +443,7 @@ impl SwapTier {
                 }),
                 writes: AtomicU64::new(0),
                 dirty_targets: AtomicU64::new(0),
-                #[cfg(stalwart_tests)]
+                #[cfg(uumail_tests)]
                 reads: AtomicU64::new(0),
             },
             receiver,
@@ -474,7 +474,7 @@ impl SwapTier {
         snapshot
     }
 
-    #[cfg(not(stalwart_tests))]
+    #[cfg(not(uumail_tests))]
     fn record_read(&self, _: &trc::Result<Option<Vec<u8>>>) {}
 
     pub async fn store(&self, key: SwapKey, data: &[u8]) -> trc::Result<()> {
@@ -524,12 +524,12 @@ impl SwapTier {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/cache/swap/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/cache/swap/tests.rs"]
 mod tests;
 
-#[cfg(stalwart_tests)]
+#[cfg(uumail_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/cache/swap/test_support.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/cache/swap/test_support.rs"]
 mod test_support;

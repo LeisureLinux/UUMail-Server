@@ -19,7 +19,7 @@ import type {
 } from '@/types/jmap';
 import type { Schema } from '@/types/schema';
 
-export const MANAGEMENT_CAPABILITY = 'urn:stalwart:jmap';
+export const MANAGEMENT_CAPABILITY = 'urn:uumail:jmap';
 
 const JMAP_USING = [
   'urn:ietf:params:jmap:core',

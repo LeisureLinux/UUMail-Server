@@ -387,7 +387,7 @@ impl Default for CountryTable {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/network/asn/table/tests.rs"]
+#[path = "../../../../../../uumail-tests/unit/common/src/network/asn/table/tests.rs"]
 mod tests;

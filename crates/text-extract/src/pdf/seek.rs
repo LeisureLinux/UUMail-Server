@@ -33,7 +33,7 @@ impl Seek {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/text-extract/src/pdf/seek/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/text-extract/src/pdf/seek/tests.rs"]
 mod tests;

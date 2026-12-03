@@ -527,7 +527,7 @@ impl Pickle for trc::Key {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/registry/src/pickle/tests.rs"]
+#[path = "../../../../uumail-tests/unit/registry/src/pickle/tests.rs"]
 mod tests;

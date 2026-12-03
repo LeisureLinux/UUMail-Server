@@ -554,7 +554,7 @@ async fn begin_read(conn: &mut Conn) -> trc::Result<Result<Transaction<'_>, mysq
     tx_opts
         .with_consistent_snapshot(true)
         .with_isolation_level(IsolationLevel::RepeatableRead);
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     if crate::backend::sql_fault::is_armed() {
         conn.query_drop("START TRANSACTION WITH CONSISTENT SNAPSHOT")
             .await
@@ -573,13 +573,13 @@ async fn begin_read(conn: &mut Conn) -> trc::Result<Result<Transaction<'_>, mysq
 }
 
 async fn end_failed_begin(conn: &mut PooledConn) -> trc::Result<()> {
-    #[cfg(stalwart_tests)]
+    #[cfg(uumail_tests)]
     let statement = if crate::backend::sql_fault::fire() {
         "SELECT 1 FROM injected_missing_table"
     } else {
         "ROLLBACK"
     };
-    #[cfg(not(stalwart_tests))]
+    #[cfg(not(uumail_tests))]
     let statement = "ROLLBACK";
     let ended = conn.query_drop(statement).await;
     conn.end_transaction(ended)

@@ -868,7 +868,7 @@ async fn ingest_email(
     Ok((email, row))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, uumail_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/store/object/tests.rs"]
+#[path = "../../../../../uumail-tests/unit/exchange/src/store/object/tests.rs"]
 mod tests;

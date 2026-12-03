@@ -73,7 +73,7 @@ impl FdbStore {
                 trx.set_option(options::TransactionOption::PriorityBatch)
                     .map_err(into_error)?;
             }
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             super::probe::report_conflicts(&trx);
 
             let mut preread = if counter_keys.is_empty() {
@@ -342,7 +342,7 @@ impl FdbStore {
             }
 
             let will_retry = retry_count < MAX_COMMIT_ATTEMPTS && start.elapsed() < MAX_COMMIT_TIME;
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             let commit = match super::probe::injected_throttle(batch.priority) {
                 Some(err) => {
                     trx.cancel();
@@ -350,7 +350,7 @@ impl FdbStore {
                 }
                 None => self.try_commit(trx).await,
             };
-            #[cfg(not(stalwart_tests))]
+            #[cfg(not(uumail_tests))]
             let commit = self.try_commit(trx).await;
             match commit? {
                 Ok(()) => return Ok(()),
@@ -360,7 +360,7 @@ impl FdbStore {
                 }
                 Err(err) => {
                     retry_not_committed(err, will_retry, retry_count)?;
-                    #[cfg(stalwart_tests)]
+                    #[cfg(uumail_tests)]
                     crate::write::record_retry(retry_count);
                     tokio::time::sleep(commit_backoff(retry_count)).await;
                     retry_count += 1;
@@ -385,7 +385,7 @@ impl FdbStore {
         } else if !err.is_retryable() {
             Err(into_error(err))
         } else if *retry_count < MAX_COMMIT_ATTEMPTS && start.elapsed() < MAX_COMMIT_TIME {
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             crate::write::record_retry(*retry_count);
             let trx = trx.on_error(err).await.map_err(into_error)?;
             *retry_count += 1;
@@ -412,14 +412,14 @@ impl FdbStore {
     async fn try_commit(&self, trx: Transaction) -> trc::Result<Result<(), FdbError>> {
         match trx.commit().await {
             Ok(result) => {
-                #[cfg(stalwart_tests)]
+                #[cfg(uumail_tests)]
                 super::probe::commit_ok();
                 let commit_version = result.committed_version().map_err(into_error)?;
                 self.version.raise_floor(commit_version);
                 Ok(Ok(()))
             }
             Err(err) => {
-                #[cfg(stalwart_tests)]
+                #[cfg(uumail_tests)]
                 super::probe::commit_failed(&err).await;
                 Ok(Err(FdbError::from(err)))
             }
@@ -535,7 +535,7 @@ impl FdbStore {
                 return Ok(());
             }
 
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             crate::write::record_retry(retry_count);
             tokio::time::sleep(commit_backoff(retry_count)).await;
             retry_count += 1;
@@ -556,7 +556,7 @@ impl FdbStore {
                 return Ok(());
             }
 
-            #[cfg(stalwart_tests)]
+            #[cfg(uumail_tests)]
             crate::write::record_retry(retry_count);
             tokio::time::sleep(commit_backoff(retry_count)).await;
             retry_count += 1;

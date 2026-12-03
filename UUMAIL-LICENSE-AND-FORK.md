@@ -82,6 +82,7 @@ cargo run --release -p uumail
 
 ## 6. 注意事项
 
-- 数据库 schema 版本：原代码用 `DATABASE_SCHEMA_VERSION_BASE | OSS_FLAG`（无 enterprise feature 时）区分社区版 schema。本 fork 已固定为社区版 schema，与上游 Community Edition 数据格式兼容。
+- 数据库 schema 版本：原代码用 `DATABASE_SCHEMA_VERSION_BASE | OSS_FLAG`（无 enterprise feature 时）区分社区版 schema。本 fork 已固定为社区版 schema，与上游 Community Edition 的**数据库 key 布局兼容**；`verify_schema_version` 遇到仅 OSS flag 不同的旧数据目录会自动改写版本标记后打开。
+- 但兼容不等于"整个数据格式不变"：本 fork 改了 blob key 派生 salt（`stalwart-blob-v1` → `uumail-blob-v1`）和缓存前缀（`UUMAIL_APP_` / `UUMAIL_SWAP_`）。未加密的 blob 仍可直接读（mail2 已实测原地升级成功，邮件完好）；**若旧实例启用了 blob 加密，salt 变化会让加密 blob 解不开**，这种情况要先备份并重建数据目录，或保留兼容映射。WebUI bundle 缓存、swap 缓存和垃圾邮件训练模型会按新前缀自动重建，贝叶斯分类器需重新训练。
 - 现有 Stalwart 企业版数据（tenant、archived items、dashboard 配置等）在本 fork 中不再支持。
 - 上游后续版本的更新需要手动 rebase 到 `upstream/main`，并重新执行企业代码移除脚本。

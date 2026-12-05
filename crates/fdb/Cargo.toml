@@ -16,7 +16,7 @@ hashify = "0.3"
 memchr = "2.8"
 parking_lot = "0.13"
 pin-project-lite = "0.2"
-rustls = { version = "0.23.46", default-features = false, features = ["std", "aws_lc_rs", "tls12"] }
+rustls = { version = "0.23.46", default-features = false, features = ["std", "aws_lc_rs", "tls12", "prefer-post-quantum"] }
 rustls-pki-types = { version = "1", features = ["std"] }
 rustls-webpki = { version = "0.103", default-features = false, features = ["std", "aws-lc-rs"] }
 tokio = { version = "1.54", features = ["net", "rt", "time", "sync", "io-util", "macros", "parking_lot"] }

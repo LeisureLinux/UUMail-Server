@@ -27,7 +27,7 @@ mail-builder = { version = "2.0" }
 smtp-proto = { path = "../smtp-proto", features = ["rkyv", "serde"] }
 sieve-rs = { path = "../sieve" }
 ahash = { version = "0.8" }
-rustls = { version = "0.23.46", default-features = false, features = ["std", "aws_lc_rs", "tls12"] }
+rustls = { version = "0.23.46", default-features = false, features = ["std", "aws_lc_rs", "tls12", "prefer-post-quantum"] }
 rustls-pki-types = { version = "1", features = ["std"] }
 rustls-webpki = { version = "0.103", default-features = false, features = ["std", "aws-lc-rs"] }
 tokio = { version = "1.54", features = ["full"] }

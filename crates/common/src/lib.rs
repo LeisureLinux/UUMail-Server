@@ -76,6 +76,7 @@ use utils::{
 };
 
 
+pub mod ai;
 pub mod auth;
 pub mod cache;
 pub mod config;

@@ -30,7 +30,7 @@ use common::{
     config::telemetry::PrometheusAuth,
     ipc::PushEvent,
     manager::{
-        app_client::APP_CLIENT_DOCUMENT,
+        app_client::{APP_CLIENT_DOCUMENT, is_safe_authority},
         application::{AppClientDocument, Resource},
     },
     network::{
@@ -109,6 +109,43 @@ const UI_ASSET_PREFIX: &str = concat!(
 );
 
 const _: () = assert!(UI_ASSET_PREFIX.len() == "ui-".len() + 12);
+
+/// The base URL advertised in the JMAP session resource.
+///
+/// One deployment can serve several domains, but `UUMAIL_PUBLIC_URL` can only name one host. When
+/// a client asked for a host this server actually serves, that host is echoed back, so uploads,
+/// downloads and the event source stay on the name the client connected to. Anything else - an
+/// unknown host, a plaintext connection, a missing or malformed `Host` - keeps the configured
+/// public URL, which is also what every release did before this change.
+async fn session_base_url(server: &Server, req: &HttpRequest, session: &HttpSessionData) -> String {
+    let authority = request_origin(req, session).authority;
+
+    if !session.is_tls || !is_safe_authority(authority) {
+        return server.core.network.http.url_https.clone();
+    }
+
+    if server.core.network.resources.is_trusted_host(authority) {
+        return format!("https://{authority}");
+    }
+
+    // `mail.example.internal` is the mail host named by `example.internal`'s MX record, so walk up
+    // the labels looking for a domain this server serves. A single-label name cannot be one.
+    let host = authority.split(':').next().unwrap_or(authority);
+    if !host.contains('.') {
+        return server.core.network.http.url_https.clone();
+    }
+
+    let mut candidate = host;
+    loop {
+        if server.domain(candidate).await.is_ok_and(|found| found.is_some()) {
+            return format!("https://{authority}");
+        }
+        match candidate.split_once('.') {
+            Some((_, parent)) if parent.contains('.') => candidate = parent,
+            _ => return server.core.network.http.url_https.clone(),
+        }
+    }
+}
 
 pub trait ParseHttp: Sync + Send {
     fn parse_http_request(
@@ -210,7 +247,25 @@ impl ParseHttp for Server {
                             path.next().and_then(BlobId::from_base32),
                             path.next(),
                         ) {
-                            return match self.blob_contents(&blob_id, &access_token).await? {
+                            // A message whose stored metadata cannot be restored is gone, not a
+                            // server failure: say so instead of answering 500.
+                            let contents = match self.blob_contents(&blob_id, &access_token).await {
+                                Ok(contents) => contents,
+                                Err(err)
+                                    if matches!(
+                                        err.as_ref(),
+                                        trc::EventType::Store(trc::StoreEvent::DecompressError)
+                                    ) =>
+                                {
+                                    trc::error!(err.details(
+                                        "A stored message could not be restored; it cannot be downloaded."
+                                    ));
+                                    return Ok(JsonProblemResponse(StatusCode::NOT_FOUND)
+                                        .into_http_response());
+                                }
+                                Err(err) => return Err(err),
+                            };
+                            return match contents {
                                 Some(contents) => {
                                     let (prefix, blob) = contents.into_http_parts()?;
                                     Ok(DownloadResponse {
@@ -302,6 +357,7 @@ impl ParseHttp for Server {
                             .await;
                     }
                     ("session", &Method::GET) => {
+                        let base_url = session_base_url(&self, &req, &session).await;
                         return if req.headers().contains_key(header::AUTHORIZATION) {
                             // Authenticate request
                             let HttpAuthenticated {
@@ -310,18 +366,12 @@ impl ParseHttp for Server {
                                 ..
                             } = self.authenticate_headers(&req, &session).await?;
 
-                            self.handle_session_resource(
-                                self.core.network.http.url_https.to_string(),
-                                &access_token,
-                            )
-                            .await
-                            .map(|s| s.into_http_response())
+                            self.handle_session_resource(base_url, &access_token)
+                                .await
+                                .map(|s| s.into_http_response())
                         } else {
-                            Ok(Session::new(
-                                &self.core.network.http.url_https,
-                                &self.core.jmap.capabilities,
-                            )
-                            .into_http_response())
+                            Ok(Session::new(&base_url, &self.core.jmap.capabilities)
+                                .into_http_response())
                         };
                     }
                     (_, &Method::OPTIONS) => {

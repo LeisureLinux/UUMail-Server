@@ -8,6 +8,7 @@ use super::ingest::{EmailIngest, IngestEmail, IngestSource};
 use crate::{mailbox::INBOX_ID, sieve::ingest::SieveScriptIngest};
 use common::{
     Server,
+    ai,
     auth::BuildAccessToken,
     gateway::harvest::KeyHarvest,
     ipc::{EmailPush, PushNotification},
@@ -177,6 +178,21 @@ impl MailDelivery for Server {
             .is_some_and(|parsed| self.harvest_candidate(parsed));
 
         for rcpt in message.recipients {
+            // A bot mailbox is fed by its owner only; anything else is refused here, before the
+            // account is even looked up (docs/ai-bots.md). Deriving the owner from the address
+            // rather than from the bot configuration keeps the rule in force even when a bot has
+            // no profile yet or the configuration file was removed.
+            let bot_owner = ai::bot_owner(&rcpt.address);
+            if let Some(bot_owner) = &bot_owner
+                && !bot_owner.eq_ignore_ascii_case(message.sender_address.trim())
+            {
+                result.status.push(LocalDeliveryStatus::PermanentFailure {
+                    code: [7, 1, 0],
+                    reason: "Bot mailboxes accept mail from their owner only.".into(),
+                });
+                continue;
+            }
+
             let account_id = match self.account_id_from_email(&rcpt.address, false).await {
                 Ok(Some(account_id)) => account_id,
                 Ok(None) => {
@@ -314,7 +330,7 @@ impl MailDelivery for Server {
                     };
 
                     trc::error!(
-                        err.ctx(trc::Key::To, rcpt.address)
+                        err.ctx(trc::Key::To, rcpt.address.clone())
                             .span_id(message.session_id)
                     );
 
@@ -324,6 +340,20 @@ impl MailDelivery for Server {
 
             // Cache response for UID to avoid duplicate deliveries
             account_ids.insert(account_id, result.status.len());
+
+            // The instruction is in the bot's inbox now; answering happens in the background so a
+            // slow model never holds up SMTP delivery.
+            if matches!(status, LocalDeliveryStatus::Success)
+                && let Some(bot_owner) = &bot_owner
+            {
+                crate::message::bot::spawn(
+                    self,
+                    &rcpt.address,
+                    bot_owner,
+                    &raw_message,
+                    message.session_id,
+                );
+            }
 
             result.status.push(status);
         }

@@ -5,7 +5,7 @@
  */
 
 use crate::{
-    Server,
+    Server, ai,
     auth::{
         AccessToken, AuthRequest, DomainCache, TokenScope,
         credential::{ApiKey, AppPassword},
@@ -50,6 +50,15 @@ pub struct Username {
 
 impl Server {
     pub async fn authenticate(&self, req: &AuthRequest) -> trc::Result<Authenticated> {
+        // Bot mailboxes never sign in: the server drives them, and letting them authenticate would
+        // let a bot talk to the world instead of only to its owner (docs/ai-bots.md).
+        if req.username().is_some_and(|username| ai::bot_owner(username).is_some()) {
+            let err = trc::AuthEvent::Failed
+                .into_err()
+                .details("Bot mailboxes cannot be used to sign in.");
+            return Err(self.reject_authentication(err, req.remote_ip, req.username()).await);
+        }
+
         let result = match &req.credentials {
             Credentials::Basic {
                 username,

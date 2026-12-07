@@ -5,6 +5,7 @@
  */
 
 pub mod body;
+pub mod bot;
 pub mod copy;
 pub mod delete;
 pub mod delivery;

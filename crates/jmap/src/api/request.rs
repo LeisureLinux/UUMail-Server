@@ -809,6 +809,20 @@ impl RequestHandler for Server {
 
                 self.blob_upload_many(*req, access_token).await?.into()
             }
+            RequestMethod::Assist(req) => match *req {
+                jmap_proto::request::assist::AssistRequest::Compose(req) => {
+                    crate::api::assist::compose(self, req).await?.into()
+                }
+                jmap_proto::request::assist::AssistRequest::ProviderGet(req) => {
+                    crate::api::assist::provider_get(self, req).await?.into()
+                }
+                jmap_proto::request::assist::AssistRequest::ProviderSet(req) => {
+                    crate::api::assist::provider_set(self, *req).await?.into()
+                }
+                jmap_proto::request::assist::AssistRequest::ProviderModels(req) => {
+                    crate::api::assist::provider_models(self, req).await?.into()
+                }
+            },
             RequestMethod::Echo(req) => req.into(),
             RequestMethod::Error(error) => return Err(error),
         };

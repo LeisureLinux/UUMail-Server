@@ -403,6 +403,26 @@ impl<'de> DeserializeSeed<'de> for MethodArguments {
             (MethodFunction::Echo, MethodObject::Core) => {
                 RequestMethod::Echo(Deserialize::deserialize(deserializer)?)
             }
+            (MethodFunction::Compose, MethodObject::Assist) => RequestMethod::Assist(Box::new(
+                crate::request::assist::AssistRequest::Compose(Deserialize::deserialize(
+                    deserializer,
+                )?),
+            )),
+            (MethodFunction::Get, MethodObject::AssistProvider) => RequestMethod::Assist(
+                Box::new(crate::request::assist::AssistRequest::ProviderGet(Deserialize::deserialize(
+                    deserializer,
+                )?)),
+            ),
+            (MethodFunction::Set, MethodObject::AssistProvider) => RequestMethod::Assist(
+                Box::new(crate::request::assist::AssistRequest::ProviderSet(Box::new(
+                    Deserialize::deserialize(deserializer)?,
+                ))),
+            ),
+            (MethodFunction::Models, MethodObject::AssistProvider) => RequestMethod::Assist(
+                Box::new(crate::request::assist::AssistRequest::ProviderModels(
+                    Deserialize::deserialize(deserializer)?,
+                )),
+            ),
             _ => {
                 IgnoredAny::deserialize(deserializer)?;
                 RequestMethod::Error(

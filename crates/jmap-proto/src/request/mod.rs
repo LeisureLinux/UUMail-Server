@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+pub mod assist;
 pub mod capability;
 pub mod deserialize;
 pub mod method;
@@ -93,6 +94,8 @@ pub enum RequestMethod<'x> {
     LookupBlob(Box<BlobLookupRequest>),
     UploadBlob(Box<BlobUploadRequest>),
     Echo(Value<'x, Null, Null>),
+    /// `AssistProvider/get|set|models`: the server's assistant providers.
+    Assist(Box<assist::AssistRequest>),
     Error(trc::Error),
 }
 

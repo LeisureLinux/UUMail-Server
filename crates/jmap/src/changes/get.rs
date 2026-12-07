@@ -732,6 +732,8 @@ impl IntermediateChangesResponse {
             | MethodObject::Principal
             | MethodObject::Quota
             | MethodObject::Mdn
+            | MethodObject::AssistProvider
+            | MethodObject::Assist
             | MethodObject::Registry(_) => unreachable!(),
         })
     }

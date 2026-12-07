@@ -44,6 +44,10 @@ pub enum MethodObject {
     ParticipantIdentity,
     ShareNotification,
     Mdn,
+    /// The server's assistant: its providers, and the models they offer.
+    AssistProvider,
+    /// The server's assistant itself: `Assist/compose`.
+    Assist,
     Registry(ObjectType),
 }
 
@@ -68,6 +72,7 @@ impl MethodObject {
             MethodObject::AddressBook | MethodObject::ContactCard => Capability::Contacts,
             MethodObject::FileNode => Capability::FileNode,
             MethodObject::Mdn => Capability::Mdn,
+            MethodObject::AssistProvider | MethodObject::Assist => Capability::Assist,
             MethodObject::Registry(_) => Capability::UUMail,
         }
     }
@@ -90,6 +95,10 @@ pub enum MethodFunction {
     GetAvailability,
     RegistrationOptions,
     Send,
+    /// `AssistProvider/models`: ask a provider which models it has.
+    Models,
+    /// `Assist/compose`: write or rewrite a draft.
+    Compose,
 }
 
 impl Display for MethodName {
@@ -376,6 +385,11 @@ impl MethodName {
 
             "Core/echo" => (MethodObject::Core, MethodFunction::Echo),
 
+            "AssistProvider/get" => (MethodObject::AssistProvider, MethodFunction::Get),
+            "AssistProvider/set" => (MethodObject::AssistProvider, MethodFunction::Set),
+            "AssistProvider/models" => (MethodObject::AssistProvider, MethodFunction::Models),
+            "Assist/compose" => (MethodObject::Assist, MethodFunction::Compose),
+
         ).copied().or_else(|| {
             let (obj, fnc) = s.strip_prefix("x:")?.split_once('/')?;
             let obj = ObjectType::parse(obj)?;
@@ -411,6 +425,8 @@ impl Display for MethodObject {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(match self {
             MethodObject::Blob => "Blob",
+            MethodObject::Assist => "Assist",
+            MethodObject::AssistProvider => "AssistProvider",
             MethodObject::EmailSubmission => "EmailSubmission",
             MethodObject::SearchSnippet => "SearchSnippet",
             MethodObject::Identity => "Identity",
@@ -457,6 +473,8 @@ impl MethodFunction {
             MethodFunction::Echo => "echo",
             MethodFunction::GetAvailability => "getAvailability",
             MethodFunction::RegistrationOptions => "registrationOptions",
+            MethodFunction::Models => "models",
+            MethodFunction::Compose => "compose",
             MethodFunction::Send => "send",
         }
     }

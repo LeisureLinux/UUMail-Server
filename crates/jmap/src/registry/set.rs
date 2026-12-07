@@ -267,6 +267,13 @@ async fn registry_object_set(
             }
             ObjectInner::SmimeTrustAnchor(anchor) => server.validate_trust_anchor(anchor).await?,
             ObjectInner::Account(account) => {
+                // Bot mailboxes have naming and ownership rules of their own (docs/ai-bots.md).
+                if let Account::User(user) = account.as_ref()
+                    && let Err(err) = validate_bot_account(server, user).await?
+                {
+                    set.failed(modification, err);
+                    continue 'outer;
+                }
                 match validate_account(server, access_token, account, modification.as_account())
                     .await?
                 {
@@ -1062,3 +1069,57 @@ pub(crate) fn map_write_error(err: RegistryWriteResult) -> SetError<Property> {
     }
 }
 
+/// A bot mailbox has to be named `bot-<owner>-<nickname>@<domain>`, its owner has to exist, and a
+/// human may own at most [`common::ai::MAX_BOTS_PER_OWNER`] of them (docs/ai-bots.md).
+///
+/// The count comes from the bot configuration, which is what actually makes a bot answer: an
+/// account without a profile is inert.
+async fn validate_bot_account(
+    server: &Server,
+    user: &UserAccount,
+) -> trc::Result<Result<(), SetError<Property>>> {
+    let invalid = |message: String| {
+        Ok(Err(SetError::invalid_properties()
+            .with_property(Property::Name)
+            .with_description(message)))
+    };
+
+    if !user.name.to_ascii_lowercase().starts_with(common::ai::BOT_PREFIX) {
+        return Ok(Ok(()));
+    }
+    // A restore may bring bots back before their owners.
+    if server.registry().is_bootstrap_mode() || server.registry().is_recovery_mode() {
+        return Ok(Ok(()));
+    }
+    let Some(domain) = server.domain_by_id(user.domain_id.document_id()).await? else {
+        return Ok(Ok(()));
+    };
+    let Some(domain_name) = domain.names.first().map(|name| name.to_string()) else {
+        return Ok(Ok(()));
+    };
+    let address = format!("{}@{domain_name}", user.name);
+    let Some((owner, _)) = common::ai::parse_bot_address(&address, &domain_name) else {
+        return invalid(format!(
+            "A bot mailbox has to be named bot-<owner>-<nickname>@{domain_name}, not `{}`.",
+            user.name
+        ));
+    };
+    let owner_address = format!("{owner}@{domain_name}");
+    if server.account_id_from_email(&owner_address, false).await?.is_none() {
+        return invalid(format!(
+            "A bot mailbox needs its owner, and `{owner_address}` does not exist."
+        ));
+    }
+    let config = common::ai::config();
+    let owned = config
+        .bots_of(&owner_address)
+        .filter(|bot| !bot.address.eq_ignore_ascii_case(&address))
+        .count();
+    if owned >= common::ai::MAX_BOTS_PER_OWNER {
+        return invalid(format!(
+            "`{owner_address}` already owns {owned} bots, the maximum is {}.",
+            common::ai::MAX_BOTS_PER_OWNER
+        ));
+    }
+    Ok(Ok(()))
+}

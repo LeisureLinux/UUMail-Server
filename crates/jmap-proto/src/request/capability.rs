@@ -107,6 +107,8 @@ pub enum Capability {
     Metadata = 1 << 20,
     #[serde(rename(serialize = "urn:ietf:params:jmap:mdn"))]
     Mdn = 1 << 21,
+    #[serde(rename(serialize = "urn:uumail:jmap:assist"))]
+    Assist = 1 << 22,
 }
 
 #[derive(Debug, Clone, Copy, Default)]
@@ -147,7 +149,17 @@ pub enum Capabilities {
     FileNode(FileNodeCapabilities),
     WebPush(WebPushCapabilities),
     Metadata(MetadataCapabilities),
+    Assist(AssistCapabilities),
     Empty(EmptyCapabilities),
+}
+
+/// What a session says about the server's assistant: the per-account options and where the
+/// streamed answers live (the shapes the desktop client reads in `assist/server.rs`).
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct AssistCapabilities {
+    pub options: serde_json::Value,
+    #[serde(rename(serialize = "streamUrl"), skip_serializing_if = "Option::is_none")]
+    pub stream_url: Option<String>,
 }
 
 #[derive(Debug, Clone, serde::Serialize)]
@@ -366,6 +378,7 @@ impl Capability {
             Capability::EmailPush => "urn:ietf:params:jmap:emailpush",
             Capability::Metadata => "urn:ietf:params:jmap:metadata",
             Capability::Mdn => "urn:ietf:params:jmap:mdn",
+            Capability::Assist => "urn:uumail:jmap:assist",
         }
     }
 
@@ -403,6 +416,7 @@ impl Capability {
             Capability::EmailPush,
             Capability::Metadata,
             Capability::Mdn,
+            Capability::Assist,
         ]
     }
 }
@@ -577,6 +591,7 @@ impl Capability {
             "urn:ietf:params:jmap:emailpush" => Capability::EmailPush,
             "urn:ietf:params:jmap:metadata" => Capability::Metadata,
             "urn:ietf:params:jmap:mdn" => Capability::Mdn,
+            "urn:uumail:jmap:assist" => Capability::Assist,
         )
         .copied()
     }

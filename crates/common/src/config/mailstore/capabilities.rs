@@ -19,7 +19,8 @@ use jmap_proto::{
         file_node::{FileNodeComparator, FileNodeNodeType},
     },
     request::capability::{
-        BlobCapabilities, CalendarCapabilities, Capabilities, Capability, ContactsCapabilities,
+        AssistCapabilities, BlobCapabilities, CalendarCapabilities, Capabilities, Capability,
+        ContactsCapabilities,
         CoreCapabilities, DataTypeMetadataInfo, EmptyCapabilities, FileNodeCapabilities,
         MailCapabilities, MetadataCapabilities, PrincipalAvailabilityCapabilities,
         PrincipalCapabilities, SieveAccountCapabilities, SieveSessionCapabilities,
@@ -58,6 +59,40 @@ impl JmapConfig {
                 ],
             }),
         );
+
+        // The assistant capability is opt-in: advertising it makes the desktop client stop using
+        // its own AI configuration for this account, so it is only added when the deployment says
+        // it wants that (`assistForHumans` in the assistant configuration, off by default).
+        if crate::ai::config().assist_for_humans {
+            self.capabilities.session.append(
+            Capability::Assist,
+            Capabilities::Assist(AssistCapabilities {
+                options: {
+                    // Only the features this deployment can actually answer; a false one keeps
+                    // the client from showing a button that would fail.
+                    let offered = crate::ai::config().offered_features();
+                    let features: serde_json::Map<String, serde_json::Value> =
+                        crate::ai::AssistFeature::ALL
+                            .into_iter()
+                            .map(|feature| {
+                                (
+                                    feature.as_str().to_string(),
+                                    serde_json::Value::Bool(offered.contains(&feature)),
+                                )
+                            })
+                            .collect();
+                    serde_json::json!({
+                    "features": features,
+                    "mayAddProviders": true,
+                    "maxProviders": 10,
+                    "maxInstructionChars": 2000,
+                    "maxTextChars": 20000,
+                    })
+                },
+                    stream_url: None,
+                }),
+            );
+        }
 
         // Add email capabilities
         let email = bp.setting_infallible::<Email>().await;

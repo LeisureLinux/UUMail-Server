@@ -188,9 +188,10 @@ impl AccountCapabilities for AccessToken {
             .iter()
             .filter(move |capability| {
                 let permission = match capability {
-                    Capability::Mail | Capability::MailShare | Capability::EmailPush => {
-                        Permission::JmapEmailGet
-                    }
+                    Capability::Mail
+                    | Capability::MailShare
+                    | Capability::EmailPush
+                    | Capability::Assist => Permission::JmapEmailGet,
                     Capability::Submission | Capability::Mdn => {
                         Permission::JmapEmailSubmissionCreate
                     }
@@ -230,7 +231,9 @@ impl AccountCapabilities for AccessToken {
 
 pub fn capability_scopes(capability: Capability) -> OAuthScopes {
     match capability {
-        Capability::Core => OAuthScopes::INTEROPERABLE | OAuthScopes::UUMAIL,
+        Capability::Core | Capability::Assist => {
+            OAuthScopes::INTEROPERABLE | OAuthScopes::UUMAIL
+        }
         Capability::Blob
         | Capability::Quota
         | Capability::Principals

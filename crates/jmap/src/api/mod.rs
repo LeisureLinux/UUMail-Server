@@ -21,6 +21,7 @@ use types::{id::Id, type_state::DataType};
 use utils::map::vec_map::VecMap;
 
 pub mod acl;
+pub mod assist;
 pub mod auth;
 pub mod budget;
 pub mod event_source;

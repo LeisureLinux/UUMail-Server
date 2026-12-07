@@ -78,6 +78,8 @@ impl JmapAuthorization for AccessToken {
         object: MethodObject,
     ) -> trc::Result<()> {
         let permission = match request {
+            // Managing assistant providers is an account-level setting, guarded like email access.
+            RequestMethod::Assist(_) => Permission::JmapEmailGet,
             RequestMethod::Get(m) => match &m {
                 GetRequestMethod::Email(_) => Permission::JmapEmailGet,
                 GetRequestMethod::Mailbox(_) => Permission::JmapMailboxGet,
@@ -250,7 +252,9 @@ impl JmapAuthorization for AccessToken {
                 | MethodObject::VacationResponse
                 | MethodObject::SieveScript
                 | MethodObject::Mdn
-                | MethodObject::Registry(_) => Permission::JmapEmailChanges,
+                | MethodObject::Registry(_)
+                | MethodObject::AssistProvider
+                | MethodObject::Assist => Permission::JmapEmailChanges,
             },
             RequestMethod::Copy(m) => match &m {
                 CopyRequestMethod::Email(_) => Permission::JmapEmailCopy,

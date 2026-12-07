@@ -612,7 +612,7 @@ impl<T: SessionStream> Session<T> {
                 )
                 .await
             {
-                SpamFilterAction::Allow(score) => {
+                SpamFilterAction::Allow(mut score) => {
                     // Add headers
                     headers.extend_from_slice(score.headers.as_bytes());
                     train_spam = score.train_spam.map(|is_spam| {
@@ -622,6 +622,25 @@ impl<T: SessionStream> Session<T> {
                         )
                     });
                     let scores = &self.server.core.spam.scores;
+
+                    // A second opinion from a model on the mail the classifier was unsure about.
+                    // It can only raise the score, so the worst case is a mail filed as junk
+                    // that a person moves back; it never rejects or discards (docs/ai-bots.md).
+                    if let Some((raised, header)) = super::spam::ai_spam_second_opinion(
+                        &parsed_message,
+                        score.score,
+                        scores.spam_threshold,
+                    )
+                    .await
+                    {
+                        score.score = raised;
+                        // Delivery files each recipient by its own score, so raise those too.
+                        for user_score in score.results.iter_mut() {
+                            *user_score = user_score.max(raised);
+                        }
+                        headers.extend_from_slice(header.as_bytes());
+                    }
+
                     spam_result = Some((score.score, scores.spam_percentage(score.score)));
 
                     // Add scores for local recipients

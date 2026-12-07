@@ -100,3 +100,125 @@ impl<T: SessionStream> Session<T> {
         }
     }
 }
+
+/// A second opinion on a mail the built-in classifier was unsure about.
+///
+/// Returns the score to use and a header to add, or `None` when the guard is off, the mail is
+/// outside the band worth asking about, no provider is configured, or the budget is spent. A
+/// `spam` verdict only ever raises the score (mail lands in Junk, it is never rejected or
+/// discarded), and only at the configured confidence.
+pub(super) async fn ai_spam_second_opinion(
+    message: &mail_parser::Message<'_>,
+    score: f32,
+    spam_threshold: f32,
+) -> Option<(f32, String)> {
+    let config = common::ai::config();
+    let guard = &config.spam;
+    if !guard.enable || guard.escalate_at <= 0.0 {
+        return None;
+    }
+    if score < guard.min_score || score >= guard.max_score {
+        return None;
+    }
+    let provider = config.provider_for("", guard.provider_id.as_deref())?;
+
+    // Budget: one shared pot for the deployment, so a spam wave cannot cost a fortune.
+    let mut probe = provider.clone();
+    probe.daily_requests = guard.daily_requests;
+    probe.daily_tokens = 0;
+    if common::ai::usage::allowed("spam-guard", &probe).is_err() {
+        return None;
+    }
+
+    let digest = spam_digest(message, guard.max_chars);
+    let (verdict, tokens) = common::ai::spam_verdict(provider, guard, &digest)
+        .await
+        .map_err(|err| {
+            trc::event!(
+                Spam(trc::SpamEvent::Classify),
+                Result = "ai-error",
+                Reason = err.to_string(),
+            );
+            err
+        })
+        .ok()?;
+    common::ai::usage::record_success("spam-guard", tokens);
+
+    trc::event!(
+        Spam(trc::SpamEvent::Classify),
+        Result = if verdict.spam { "ai-spam" } else { "ai-ham" },
+        Reason = format!("{} (score {score:.1}, confidence {:.2})", verdict.reason, verdict.confidence),
+    );
+
+    if verdict.spam && verdict.confidence >= guard.escalate_at {
+        // Just enough that `is_spam` turns true, so delivery files it under Junk.
+        let raised = score.max(spam_threshold + 0.5);
+        Some((
+            raised,
+            format!(
+                "X-UUMail-AI-Spam: spam; confidence={:.2}; reason={}\r\n",
+                verdict.confidence,
+                header_safe(&verdict.reason)
+            ),
+        ))
+    } else {
+        None
+    }
+}
+
+/// The parts of a mail a spam model needs, cut to `max_chars`.
+fn spam_digest(message: &mail_parser::Message<'_>, max_chars: usize) -> String {
+    let addresses = |list: Option<mail_parser::AddressList<'_>>| {
+        list.map(|list| {
+            list.iter()
+                .map(|address| match address {
+                    mail_parser::Address::Mailbox(mailbox) => {
+                        mailbox.address().unwrap_or_default().to_string()
+                    }
+                    mail_parser::Address::Group(group) => group
+                        .mailboxes()
+                        .filter_map(|mailbox| mailbox.address())
+                        .collect::<Vec<_>>()
+                        .join(", "),
+                })
+                .filter(|address| !address.is_empty())
+                .collect::<Vec<_>>()
+                .join(", ")
+        })
+        .unwrap_or_default()
+    };
+    let mut digest = String::with_capacity(512);
+    for (name, value) in [
+        ("From", addresses(message.from())),
+        ("To", addresses(message.to())),
+        ("Reply-To", addresses(message.reply_to())),
+        ("Subject", message.subject().unwrap_or_default().to_string()),
+    ] {
+        if !value.is_empty() {
+            digest.push_str(name);
+            digest.push_str(": ");
+            digest.push_str(&value);
+            digest.push('\n');
+        }
+    }
+    let limit = if max_chars == 0 { 3000 } else { max_chars };
+    let mut left = limit.saturating_sub(digest.len());
+    for part in message.text_bodies() {
+        if left == 0 {
+            break;
+        }
+        let text: String = part.chars().take(left).collect();
+        left = left.saturating_sub(text.chars().count());
+        digest.push_str(&text);
+        digest.push('\n');
+    }
+    digest
+}
+
+/// Header values cannot hold control characters or newlines.
+fn header_safe(text: &str) -> String {
+    text.chars()
+        .map(|c| if c.is_control() { ' ' } else { c })
+        .take(160)
+        .collect()
+}

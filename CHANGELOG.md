@@ -2,6 +2,66 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [26.12.3] - 2026-12-07
+
+### 新增：AI bot 邮箱
+
+一个域名下的人类账号可以拥有 `bot-<用户名>-<昵称>@<域名>` 形式的 bot 邮箱（每个账号最多 5 个）。
+人类把指令写成邮件发给它，服务端调用模型后回信 —— 整条链路在服务端，不需要任何客户端参与。
+
+- 只有 owner 能给它写信，它也只能回信给 owner；违反者在投递阶段被拒（`550 5.7.1`）
+- bot 邮箱**不能登录**：IMAP / SMTP / JMAP / POP3 的认证路径一律拒绝
+- 收到的信带 `X-UUMail-Bot` 或 `Auto-Submitted` 时不回复（两个 bot 不会对轰）
+- 每个 bot 有独立的提示词、能力开关、回复模式（`reply` / `draft` / `silent`），
+  以及每日请求数与 token 上限；连续失败 3 次当天熔断
+
+### 新增：AI 反垃圾第二道判定
+
+在贝叶斯/规则打分之后、投递决定 Inbox 还是 Junk 之前，可选择让模型对"拿不准"的邮件给出第二意见。
+
+- **默认关闭**；按部署显式开启，且必须有日请求上限
+- 只处理分数落在 `[minScore, maxScore)` 区间的邮件，干净邮件不产生费用
+- **只能抬高分数，不能降低**：AI 说 ham 不会把已判定的垃圾放回收件箱
+- **永不删除、永不拒收**：最坏结果是进 Junk，用户拖回来即可
+- 模型必须回固定的 JSON（`verdict` / `confidence` / `reason`），解析失败一律当作没答
+- 判定结果写入 `X-UUMail-AI-Spam` 头并记审计日志
+
+### 新增：`urn:uumail:jmap:assist`（默认不宣告）
+
+服务端可选的 AI 能力，供桌面客户端管理 provider 与撰写邮件。
+
+- **默认不宣告**：客户端会继续使用它自己配置的 AI（provider、密钥、模型、价格全部照旧）
+- 打开 `assistForHumans` 才会宣告，此后该账号的客户端 AI 全部改由服务端回答 ——
+  这是显式取舍，不是默认行为
+- 已实现：`AssistProvider/get|set|models`（客户端里管理 provider）、`Assist/compose`（撰写/改写）
+- session 里的 `features` 只报告**已实现且有可用 provider** 的项，没实现的功能客户端不会显示按钮
+
+### 行为变更
+
+- **`bot-` 开头的邮箱地址不能登录**（IMAP / SMTP / JMAP / POP3 一律拒绝）。
+  这是给 AI bot 邮箱用的保留前缀；如果某个部署确实有以 `bot-` 开头的真人账号，升级后会被锁死。
+
+### 配置
+
+- 新增 `/var/lib/uumail/ai-bots.json`（provider、bot、反垃圾开关；`axu` 属主，服务需要可写）
+- 新增 `/var/lib/uumail/ai-usage.json`（按 UTC 日切分的用量计数）
+- 新增环境变量 `UUMAIL_AI_CONFIG`，默认指向上面的配置文件
+- 两个配置文件都缺省时，所有 AI 功能静默关闭
+- **registry schema 无变化**，`config.json` 无变化，数据目录无需迁移
+
+### 修复
+
+- 邮件元数据行损坏（lz4 校验和对不上）时，下载接口返回 **404** 并记录明确日志，而不是 500。
+  这类行通常是写入过程中服务被非正常终止留下的，此前表现为"打开某封邮件后端 500"。
+
+### 其他
+
+- `crates/common/src/ai/`：provider 配置与热加载、LLM 客户端（OpenAI 兼容 / Anthropic / Gemini）、
+  用量与配额、bot 地址解析与归属校验
+- `crates/email/src/message/bot.rs`：bot 的投递钩子与回信构造
+- `crates/jmap/src/api/assist.rs`：assist 的三个 JMAP 方法
+- `docs/ai-bots.md`：设计文档（含架构取舍与实测记录）
+
 ## [26.12.2] - 2026-12-04
 
 ### 破坏性变更

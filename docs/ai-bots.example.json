@@ -1,0 +1,48 @@
+{
+  "providers": [
+    {
+      "id": "freelamp-local",
+      "description": "freelamp.com · 本机 ollama（无密钥、不出网）",
+      "domain": "freelamp.com",
+      "kind": "ollama",
+      "host": "http://192.168.68.218:11434/v1",
+      "modelChat": "qwen3:14b",
+      "modelCheap": "qwen3:14b",
+      "maxTokens": 1024,
+      "dailyRequests": 200,
+      "dailyTokens": 500000,
+      "showCost": false,
+      "enable": true,
+      "allowHttp": true
+    },
+    {
+      "id": "freelamp-openai",
+      "description": "freelamp.com · OpenAI 兼容网关（填自己的地址与密钥）",
+      "domain": "freelamp.com",
+      "kind": "openaiCompatible",
+      "host": "https://api.example.invalid/v1",
+      "apiKey": "PUT-KEY-HERE",
+      "modelChat": "gpt-4o-mini",
+      "modelCheap": "gpt-4o-mini",
+      "maxTokens": 1024,
+      "dailyRequests": 100,
+      "dailyTokens": 300000,
+      "showCost": true,
+      "enable": false,
+      "allowHttp": false
+    }
+  ],
+  "bots": [
+    {
+      "address": "bot-albertxu-editor@freelamp.com",
+      "owner": "albertxu@freelamp.com",
+      "nickname": "editor",
+      "providerId": "freelamp-local",
+      "prompt": "你是 albertxu 的邮件编辑助手。只用中文回复。收到指令后直接给出可发送的邮件正文，不要解释过程，不要编造事实；信息不足时明确说缺少什么。",
+      "features": ["reply"],
+      "contextLimit": 3,
+      "replyMode": "reply",
+      "enable": true
+    }
+  ]
+}

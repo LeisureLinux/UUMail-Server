@@ -9,7 +9,7 @@ OUT="$3"
 ARCH="${DEB_ARCH:-amd64}"
 
 NAME="uumail"
-VERSION="${UUMAIL_VERSION:-26.12.3}"
+VERSION="${UUMAIL_VERSION:-26.12.4}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 WORK="$(mktemp -d)"

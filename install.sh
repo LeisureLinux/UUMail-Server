@@ -13,7 +13,7 @@ set -e
 set -u
 
 readonly BASE_URL="https://github.com/LeisureLinux/UUMail-Server/releases/latest/download"
-readonly UUMAIL_VERSION="26.12.3"
+readonly UUMAIL_VERSION="26.12.4"
 
 main() {
     local _arg

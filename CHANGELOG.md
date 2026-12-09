@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [26.12.4] - 2026-12-09
+
+### 新增
+
+- `.well-known/assetlinks.json` 与 `.well-known/apple-app-site-association`：Passkey 登录要求
+  app 与域名绑定，Android 需要前者（包名 + 签名证书 SHA-256），iOS 需要后者。两个文件从本地读取，
+  换 app 身份不用重编：
+  - `UUMAIL_ASSETLINKS`，默认 `/var/lib/uumail/assetlinks.json`
+  - `UUMAIL_APPLE_APP_SITE_ASSOCIATION`，默认 `/var/lib/uumail/apple-app-site-association`
+  - 文件不存在时保持原来的 404；不经过匿名限流（应用商店抓取被限流会导致关联校验失败）
+
+### 说明
+
+- JMAP 本身没有登录这一步：Passkey 用于 **换取 bearer token**（`POST /api/auth` 的
+  `passkeyOptions` / `authCodePasskey` / `authDevicePasskey`），之后照常带
+  `Authorization: Bearer` 调 JMAP。服务端的注册（`Passkey/registrationOptions` + `Passkey/set`）
+  与断言校验此前已实现，本版只补上域名绑定文件的托管。
+
 ## [26.12.3] - 2026-12-07
 
 ### 新增：AI bot 邮箱

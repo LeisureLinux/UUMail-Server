@@ -17,7 +17,7 @@ env:
   CARGO_TERM_COLOR: always
   CARGO_NET_RETRY: 10
   CARGO_NET_GIT_FETCH_WITH_CLI: true
-  UUMAIL_VERSION: "26.12.3"
+  UUMAIL_VERSION: "26.12.4"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

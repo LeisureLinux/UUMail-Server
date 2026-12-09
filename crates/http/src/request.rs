@@ -147,6 +147,21 @@ async fn session_base_url(server: &Server, req: &HttpRequest, session: &HttpSess
     }
 }
 
+/// Optional files the app stores fetch to bind a domain to an app: `assetlinks.json` for Android
+/// (Passkey sign-in needs it under the RP ID's domain) and `apple-app-site-association` for iOS.
+/// Read from a file, so a deployment can change its app identity without a rebuild; a missing file
+/// keeps the plain 404 that a server with no app has always answered.
+fn well_known_asset(name: &str) -> Option<String> {
+    let path = match name {
+        "assetlinks.json" => std::env::var("UUMAIL_ASSETLINKS")
+            .unwrap_or_else(|_| "/var/lib/uumail/assetlinks.json".to_string()),
+        "apple-app-site-association" => std::env::var("UUMAIL_APPLE_APP_SITE_ASSOCIATION")
+            .unwrap_or_else(|_| "/var/lib/uumail/apple-app-site-association".to_string()),
+        _ => return None,
+    };
+    std::fs::read_to_string(path).ok()
+}
+
 pub trait ParseHttp: Sync + Send {
     fn parse_http_request(
         &self,
@@ -481,6 +496,15 @@ impl ParseHttp for Server {
                                 .into_http_response()),
                             None => Err(trc::ResourceEvent::NotFound.into_err()),
                         };
+                    }
+                }
+                // App-to-domain binding for Passkey sign-in (Android) and the iOS equivalent.
+                // Not behind the anonymous rate limit: the app stores fetch them rarely, and a
+                // throttled answer makes the association check fail.
+                (name @ ("assetlinks.json" | "apple-app-site-association"), &Method::GET) => {
+                    if let Some(body) = well_known_asset(name) {
+                        return Ok(Resource::new("application/json", body.into_bytes())
+                            .into_http_response());
                     }
                 }
                 ("mta-sts.txt", &Method::GET) => {
